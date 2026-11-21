@@ -217,3 +217,6 @@ details.ans[open] { min-width: 280px; }
 .result-card { border-left: 6px solid var(--primary); }
 .grade-card.off { opacity: .5; box-shadow: none; cursor: default; }
 .grade-card.off:hover { transform: none; border-color: var(--line); }
+
+.objectives { background: var(--primary-soft); border-radius: 10px; padding: 10px 14px; font-size: .92rem; margin: 8px 0 4px; }
+.objectives div { margin-top: 4px; }

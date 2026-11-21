@@ -170,7 +170,7 @@ async function viewGrade(grade, subjectId) {
         <h3>${q !== '0' ? `${q}-тоқсан` : 'Тақырыптар'}</h3>
         ${byQuarter[q].map((t) => `
           <a class="topic-row" href="#/topic/${t.id}">
-            <div><div class="section">${esc(t.section || '')}</div><strong>${esc(t.title)}</strong></div>
+            <div><div class="section">${t.lesson ? `${t.lesson}-сабақ · ` : ''}${esc(t.section || '')}</div><strong>${esc(t.title)}</strong>${t.assessment ? ` <span class="pill warn">${esc(t.assessment)}</span>` : ''}</div>
             ${badges(t.ready)}
           </a>`).join('')}
       </div>`).join('')
@@ -194,9 +194,11 @@ async function viewTopic(id) {
   ];
   $app.innerHTML = `
     <div class="breadcrumbs"><a href="#/">Басты бет</a> / <a href="#/grade/${t.grade}?s=${t.subject}">${t.grade}-сынып, ${SUBJ[t.subject]}</a></div>
-    <div class="muted small">${esc(t.section || '')}${t.quarter ? ` · ${t.quarter}-тоқсан` : ''}</div>
+    <div class="muted small">${t.lesson ? `${t.lesson}-сабақ · ` : ''}${esc(t.section || '')}${t.quarter ? ` · ${t.quarter}-тоқсан` : ''}</div>
     <h1>${esc(t.title)}</h1>
     ${t.summary ? `<p class="muted">${esc(t.summary)}</p>` : ''}
+    ${t.assessment ? `<p><span class="pill warn">${esc(t.assessment)}</span> Бұл сабақта жиынтық бағалау өткізіледі</p>` : ''}
+    ${t.objectives?.length ? `<div class="objectives"><strong>Оқу мақсаты:</strong>${t.objectives.map((o) => `<div>${esc(o)}</div>`).join('')}</div>` : ''}
     <div class="tabs" role="tablist">
       ${tabs.map(([k, label]) => `<button class="tab" role="tab" data-k="${k}">${label}</button>`).join('')}
       <button class="tab" id="ask-ai">ЖИ-ге сұрақ қою</button>
@@ -545,7 +547,8 @@ async function viewTeacherClass(id) {
   const c = data.class;
   const g = cat.find((x) => x.grade === c.grade);
   const topicOptions = (g?.subjects || []).map((s) => `<optgroup label="${esc(s.name)}">${s.topics.map((t) =>
-    `<option value="${t.id}">${esc(t.title)}${t.ready.test ? ' ✓тест' : ''}</option>`).join('')}</optgroup>`).join('');
+    `<option value="${t.id}">${t.lesson ? `${t.lesson}. ` : ''}${esc(t.title)}${t.ready.test ? ' ✓тест' : ''}${t.assessment ? ` (${esc(t.assessment)})` : ''}</option>`).join('')}</optgroup>`).join('');
+  const topicById = Object.fromEntries((g?.subjects || []).flatMap((s) => s.topics).map((t) => [t.id, t]));
 
   $app.innerHTML = `
     <div class="breadcrumbs"><a href="#/teacher">Мұғалім панелі</a> / ${esc(c.name)}</div>
@@ -592,6 +595,16 @@ async function viewTeacherClass(id) {
     </div>`;
 
   const form = $app.querySelector('#new-asg');
+  // Жазбаша түр таңдалса, тақырыптың дайын тапсырмасын нұсқаулыққа қоямыз (мұғалім өзгерте алады)
+  const instr = form.querySelector('[name=instructions]');
+  let autoFilled = '';
+  const suggest = () => {
+    const t = topicById[form.topic_id.value];
+    if (form.kind.value === 'written' && t?.task && (!instr.value || instr.value === autoFilled)) { instr.value = t.task; autoFilled = t.task; }
+    if (form.kind.value === 'quiz' && instr.value === autoFilled) { instr.value = ''; autoFilled = ''; }
+  };
+  form.topic_id.addEventListener('change', () => { if (instr.value === autoFilled) { instr.value = ''; autoFilled = ''; } suggest(); });
+  form.kind.addEventListener('change', suggest);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     try { await api('/api/teacher/assignments', { body: { ...formData(form), class_id: c.id } }); viewTeacherClass(id); }

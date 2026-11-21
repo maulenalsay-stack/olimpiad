@@ -22,6 +22,29 @@ export const SUBJECTS = [
   { id: 'adebiet', name: 'Қазақ әдебиеті' },
 ];
 
+// Жауап нұсқаларын араластыру. JSON-да дұрыс жауап көбіне бірінші тұрады — оқушы оны
+// байқап қоймауы үшін нұсқалар ретін ауыстырамыз. Тұрақты (seed бойынша): сервер қайта
+// қосылғанда да рет өзгермейді, сондықтан сақталған жауаптар бұзылмайды.
+function seededRandom(seed) {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^= h >>> 16) >>> 0) / 4294967296;
+  };
+}
+function shuffleQuestion(q, seed) {
+  if (q.shuffle === false) return q; // «Барлығы дұрыс» сияқты нұсқалар үшін
+  const rnd = seededRandom(seed);
+  const order = q.options.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+}
+
 const topics = new Map(); // id -> topic (жауаптарымен бірге)
 const index = {};         // grade -> subject -> [topic id]
 
@@ -43,6 +66,7 @@ export function loadContent() {
               throw new Error(`${topic.id}: ${set}[${i}] — answer дұрыс емес`);
             }
           }
+          topic[set] = (topic[set] || []).map((q, i) => shuffleQuestion(q, `${topic.id}/${set}/${i}`));
         }
         topics.set(topic.id, topic);
         index[g][s.id].push(topic.id);
@@ -71,7 +95,7 @@ export function catalog() {
       ...s,
       topics: index[g][s.id].map((id) => {
         const t = topics.get(id);
-        return { id, title: t.title, section: t.section || null, quarter: t.quarter || null, ready: readiness(t) };
+        return { id, title: t.title, section: t.section || null, quarter: t.quarter || null, lesson: t.lesson || null, assessment: t.assessment || null, task: t.task || null, ready: readiness(t) };
       }),
     })),
   }));

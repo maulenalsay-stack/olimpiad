@@ -36,14 +36,14 @@
 .chalk{position:absolute;left:330px;top:250px;font-family:'Lora',serif;font-style:italic;font-weight:500;font-size:70px;line-height:1.45;color:#F4F1E6;text-shadow:0 0 2px rgba(255,255,255,.4)}
 </style>
   <div id="root" data-composition-id="s15" data-width="1920" data-height="1080">
-    <div id="s15-kb" class="kb"><img id="s15-img" src="assets/frames/f15.png"></div>
+    <video id="s15-v" class="clip" src="assets/clips/c15.mp4" muted playsinline data-start="0" data-duration="7" data-playback-rate="0.72" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
     <div id="s15-lab" class="lab teal">ҚАНАҒАТ</div>
     
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo('#root', {opacity:0}, {opacity:1, duration:0.4, ease:'power1.inOut'}, 0);
-    tl.fromTo('#s15-kb', {scale:1, x:0}, {scale:1.12, x:0, duration:7, ease:'none'}, 0);
+    
     tl.fromTo('#s15-lab', {opacity:0, scale:1.5, rotation:0}, {opacity:1, scale:1, rotation:-4, duration:.25, ease:'power4.out'}, 1.35);
     
     tl.set({}, {}, 7);

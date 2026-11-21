@@ -67,3 +67,24 @@ CREATE TABLE IF NOT EXISTS ai_questions (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 `);
+
+// Жаңа бағандар (бұрыннан бар дерекқорды бұзбай қосамыз)
+function addColumn(table, column, type) {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name);
+  if (!cols.includes(column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+}
+// ai_status: none (ЖИ жоқ / тест) · pending (тексерілуде) · done · error
+addColumn('submissions', 'ai_status', "TEXT NOT NULL DEFAULT 'none'");
+addColumn('submissions', 'ai_score', 'INTEGER');
+addColumn('submissions', 'ai_result', 'TEXT');
+addColumn('submissions', 'needs_review', 'INTEGER NOT NULL DEFAULT 0');
+addColumn('submissions', 'marked_at', 'TEXT');
+
+// Қорытынды пайыз: мұғалім бағасы > ЖИ бағасы > тесттің автоматты нәтижесі
+export const FINAL_PERCENT = `COALESCE(s.teacher_mark, s.ai_score,
+  CASE WHEN s.max_score > 0 THEN CAST(ROUND(s.auto_score * 100.0 / s.max_score) AS INTEGER) END)`;
+
+// Қазақстан уақыты (UTC+5) бойынша күн
+const tzEnv = process.env.TZ_OFFSET || '+5 hours';
+export const TZ = /^[+-]\d{1,2} hours$/.test(tzEnv) ? tzEnv : '+5 hours';
+export const LOCAL_DAY = (col) => `date(${col}, '${TZ}')`;

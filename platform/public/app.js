@@ -1,6 +1,6 @@
 // «Туған өлке» — бір беттік қосымша (hash-маршруттау, фреймворксіз)
 const $app = document.getElementById('app');
-const state = { me: null, catalog: null, topic: null };
+const state = { me: null, config: { grades: [7], ai: false }, catalog: null, topic: null };
 
 // ───────────── Көмекші функциялар ─────────────
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,7 +33,9 @@ function showError(el, err) {
 }
 
 async function loadMe() {
-  state.me = (await api('/api/me')).user;
+  const r = await api('/api/me');
+  state.me = r.user;
+  state.config = r.config;
   renderNav();
 }
 
@@ -49,6 +51,7 @@ function renderNav() {
     <a class="btn btn-ghost hide-sm" href="#/">Сыныптар</a>
     ${me ? `
       <a class="btn btn-ghost" href="#/${me.role}">${me.role === 'teacher' ? 'Мұғалім панелі' : 'Менің тапсырмаларым'}</a>
+      ${me.role === 'teacher' ? '<a class="btn btn-ghost hide-sm" href="#/teacher/daily">Бүгінгі бағалар</a>' : ''}
       <span class="muted small hide-sm">${esc(me.full_name)}</span>
       <button class="btn" id="logout">Шығу</button>`
     : `<a class="btn btn-primary" href="#/login">Кіру</a>`}`;
@@ -69,6 +72,8 @@ const routes = [
   [/^\/teacher\/class\/(\d+)$/, viewTeacherClass],
   [/^\/teacher\/assignment\/(\d+)$/, viewTeacherAssignment],
   [/^\/teacher\/ai-log$/, viewAiLog],
+  [/^\/teacher\/daily$/, viewTeacherDaily],
+  [/^\/teacher\/student\/(\d+)$/, viewTeacherStudent],
   [/^\/student$/, viewStudent],
   [/^\/student\/assignment\/(\d+)$/, viewStudentAssignment],
 ];
@@ -120,7 +125,10 @@ async function viewHome() {
     </section>
     <h2>Сыныпты таңдаңыз</h2>
     <div class="grid grid-grades">
-      ${cat.map((g) => {
+      ${[5, 6, 7, 8, 9, 10, 11].map((grade) => {
+        const g = cat.find((x) => x.grade === grade);
+        if (!g) return `<div class="card grade-card off" aria-disabled="true">
+          <div class="grade-num">${grade}</div><div><strong>${grade}-сынып</strong></div><div class="muted">Жақында</div></div>`;
         const n = g.subjects.reduce((s, x) => s + x.topics.length, 0);
         return `<a class="card grade-card" href="#/grade/${g.grade}">
           <div class="grade-num">${g.grade}</div>
@@ -251,7 +259,7 @@ function paneVideo(pane, t) {
     : notReady(t.video?.note?.includes('мультфильм') ? 'Анимациялық мультфильм' : 'Анимациялық видео');
 }
 
-function renderQuiz(container, quiz, { onSubmit, submitLabel = 'Тексеру', result = null, locked = false }) {
+function renderQuiz(container, quiz, { onSubmit, submitLabel = 'Тексеру', result = null, locked = false, confirmText = null }) {
   container.innerHTML = `
     <form id="quiz">
       ${quiz.map((q) => `
@@ -288,7 +296,10 @@ function renderQuiz(container, quiz, { onSubmit, submitLabel = 'Тексеру',
       return v ? Number(v.value) : null;
     });
     if (answers.includes(null) && !confirm('Барлық сұраққа жауап берілген жоқ. Сонда да жіберу керек пе?')) return;
-    try { paint(await onSubmit(answers)); } catch (err) { showError(form.querySelector('#quiz-msg'), err); }
+    if (confirmText && !answers.includes(null) && !confirm(confirmText)) return;
+    const btn = form.querySelector('[type=submit]');
+    if (btn) btn.disabled = true; // екі рет басылып кетпеуі үшін
+    try { paint(await onSubmit(answers)); } catch (err) { if (btn) btn.disabled = false; showError(form.querySelector('#quiz-msg'), err); }
   });
 }
 
@@ -349,13 +360,93 @@ async function viewLogin() {
   draw();
 }
 
+// ───────────── Баға көрсету көмекшілері ─────────────
+const SRC = { teacher: 'Мұғалім', ai: 'ЖИ', auto: 'Авто' };
+function markBadge(percent, mark5) {
+  if (percent == null) return '<span class="mark mark-none">—</span>';
+  return `<span class="mark mark-${mark5}" title="${percent}%">${mark5}</span> <span class="muted small">${percent}%</span>`;
+}
+function statusCell(r) {
+  if (r.ai_status === 'pending') return '<span class="pill todo">ЖИ тексеруде…</span>';
+  const parts = [markBadge(r.percent, r.mark5)];
+  if (r.graded_by) parts.push(`<span class="src src-${r.graded_by}">${SRC[r.graded_by]}</span>`);
+  if (r.needs_review && r.teacher_mark == null) parts.push('<span class="pill warn" title="ЖИ бұл жауапты мұғалімнің қарағанын сұрайды">⚠ Қараңыз</span>');
+  if (r.ai_status === 'error') parts.push('<span class="pill warn">ЖИ тексере алмады</span>');
+  return parts.join(' ');
+}
+function aiBlock(ai) {
+  if (!ai) return '';
+  return `<div class="ai-review">
+    ${ai.criteria?.length ? `<div class="crit">${ai.criteria.map((c) => `<div><strong>${esc(c.name)}:</strong> ${c.points}/${c.max}${c.comment ? ` <span class="muted">— ${esc(c.comment)}</span>` : ''}</div>`).join('')}</div>` : ''}
+    ${ai.feedback ? `<div><strong>Пікір:</strong> ${esc(ai.feedback)}</div>` : ''}
+    ${ai.teacher_note ? `<div class="muted small"><strong>Мұғалімге:</strong> ${esc(ai.teacher_note)}</div>` : ''}
+  </div>`;
+}
+// Жауапты қарау + бағаны өзгерту панелі (бүгінгі бағалар, тапсырма, оқушы беттерінде ортақ)
+function answerDetails(r, qs) {
+  let body = '';
+  if (r.kind === 'quiz' || Array.isArray(r.answers)) {
+    body = qs?.length ? qs.map((q) => {
+      const g = r.answers?.[q.n];
+      const ok = g === q.answer;
+      return `<div class="small">${q.n + 1}. ${ok ? '✅' : '❌'} ${esc(g == null ? 'жауап жоқ' : q.options[g])}${ok ? '' : ` <span class="muted">(дұрысы: ${esc(q.options[q.answer])})</span>`}</div>`;
+    }).join('') : `<div class="small">Дұрыс жауап: ${r.auto_score} / ${r.max_score}</div>`;
+  } else {
+    body = `<div class="answer-text">${esc(r.answers?.text)}</div>${aiBlock(r.ai_result)}`;
+  }
+  return `<details class="ans"><summary>Жауапты көру</summary>${body}
+    <form class="mark-form" data-id="${r.id ?? r.submission_id}">
+      <input name="mark" type="number" min="0" max="100" placeholder="Балл %" value="${r.teacher_mark ?? ''}" title="Бос қалдырсаңыз, ЖИ/автоматты баға қолданылады">
+      <input name="comment" placeholder="Мұғалім пікірі" value="${esc(r.teacher_comment || '')}">
+      <button class="btn small">Бағаны сақтау</button>
+      ${r.needs_review && r.teacher_mark == null ? '<button type="button" class="btn small" data-approve>ЖИ бағасы дұрыс ✓</button>' : ''}
+      ${!Array.isArray(r.answers) && state.config?.ai ? '<button type="button" class="btn btn-ghost small" data-regrade>ЖИ қайта тексерсін</button>' : ''}
+      <span class="small saved"></span>
+    </form></details>`;
+}
+function bindMarkForms(root, reload) {
+  root.querySelectorAll('form.mark-form').forEach((f) => {
+    const out = f.querySelector('.saved');
+    const done = (msg, ok = true) => { out.textContent = msg; out.style.color = ok ? 'var(--ok)' : 'var(--bad)'; };
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try { await api(`/api/teacher/submissions/${f.dataset.id}/mark`, { body: formData(f) }); done('Сақталды ✓'); const h = location.hash; setTimeout(() => { if (location.hash === h) reload(); }, 600); }
+      catch (err) { done(err.message, false); }
+    });
+    f.querySelector('[data-approve]')?.addEventListener('click', async () => {
+      try { await api(`/api/teacher/submissions/${f.dataset.id}/approve`, { body: {} }); reload(); } catch (err) { done(err.message, false); }
+    });
+    f.querySelector('[data-regrade]')?.addEventListener('click', async () => {
+      try { await api(`/api/teacher/submissions/${f.dataset.id}/regrade`, { body: {} }); done('ЖИ қайта тексеруде…'); const h = location.hash; setTimeout(() => { if (location.hash === h) reload(); }, 4000); } catch (err) { done(err.message, false); }
+    });
+  });
+}
+function autoRefreshWhilePending(rows, reload) {
+  if (rows.some((r) => r.ai_status === 'pending')) {
+    const hash = location.hash;
+    setTimeout(() => { if (location.hash === hash) reload(); }, 5000);
+  }
+}
+
 // ───────────── Мұғалім панелі ─────────────
 async function viewTeacher() {
   if (!needRole('teacher')) return;
-  const classes = await api('/api/teacher/classes');
+  const [classes, daily] = await Promise.all([api('/api/teacher/classes'), api('/api/teacher/daily')]);
+  const sm = daily.summary;
   $app.innerHTML = `
     <h1>Мұғалім панелі</h1>
-    <div class="grid grid-2">
+    ${!state.config.ai ? '<div class="alert" style="margin-bottom:16px">ЖИ қосылмаған: жазбаша жұмыстарды ЖИ тексермейді, оларды өзіңіз бағалайсыз. Қосу үшін серверде ANTHROPIC_API_KEY орнатыңыз.</div>' : ''}
+    <a class="card today-card" href="#/teacher/daily">
+      <div>
+        <h2 style="margin:0">Бүгінгі бағалар</h2>
+        <div class="muted">${sm.total ? `${sm.total} жұмыс тапсырылды${sm.avg != null ? ` · орташа ${sm.avg}%` : ''}` : 'Бүгін әзірге жұмыс тапсырылған жоқ'}</div>
+      </div>
+      <div class="today-stats">
+        ${[5, 4, 3, 2].map((m) => `<div><span class="mark mark-${m}">${m}</span><div class="small">${sm.dist[m]}</div></div>`).join('')}
+        ${sm.to_review ? `<div><span class="pill warn">⚠ ${sm.to_review}</span><div class="small">қарау</div></div>` : ''}
+      </div>
+    </a>
+    <div class="grid grid-2" style="margin-top:16px">
       <div class="card">
         <h2>Менің сыныптарым</h2>
         ${classes.length ? classes.map((c) => `
@@ -370,8 +461,8 @@ async function viewTeacher() {
           <h2>Жаңа сынып</h2>
           <form class="form" id="new-class">
             <div class="row">
-              <label>Атауы <input name="name" required placeholder="5 «Ә»"></label>
-              <label>Сынып <select name="grade">${[5, 6, 7, 8, 9, 10, 11].map((g) => `<option>${g}</option>`).join('')}</select></label>
+              <label>Атауы <input name="name" required placeholder="7 «А»"></label>
+              <label>Сынып <select name="grade">${state.config.grades.map((g) => `<option>${g}</option>`).join('')}</select></label>
             </div>
             <button class="btn btn-primary">Қосу</button>
             <div id="msg"></div>
@@ -393,50 +484,99 @@ async function viewTeacher() {
   });
 }
 
+async function viewTeacherDaily() {
+  if (!needRole('teacher')) return;
+  const params = new URLSearchParams(location.hash.split('?')[1] || '');
+  const q = new URLSearchParams();
+  if (params.get('date')) q.set('date', params.get('date'));
+  if (params.get('class')) q.set('class_id', params.get('class'));
+  const [d, classes] = await Promise.all([api(`/api/teacher/daily?${q}`), api('/api/teacher/classes')]);
+  const sm = d.summary;
+  const reload = () => viewTeacherDaily();
+  $app.innerHTML = `
+    <div class="breadcrumbs"><a href="#/teacher">Мұғалім панелі</a> / Күнделікті бағалар</div>
+    <h1>${d.date === d.today ? 'Бүгінгі бағалар' : `${d.date.split('-').reverse().join('.')} күнгі бағалар`}</h1>
+    <form class="row" id="filter" style="max-width:560px;margin-bottom:16px">
+      <label class="small">Күні <input type="date" name="date" value="${d.date}" max="${d.today}"></label>
+      <label class="small">Сынып <select name="class"><option value="">Барлық сынып</option>${classes.map((c) => `<option value="${c.id}" ${String(c.id) === params.get('class') ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+    </form>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">${sm.total}</div><div class="muted small">жұмыс тапсырылды</div></div>
+      <div class="stat"><div class="stat-num">${sm.avg ?? '—'}${sm.avg != null ? '%' : ''}</div><div class="muted small">орташа нәтиже</div></div>
+      <div class="stat">${[5, 4, 3, 2].map((m) => `<span class="mark mark-${m}">${m}</span>×${sm.dist[m]}`).join(' ')}<div class="muted small">бағалар</div></div>
+      <div class="stat"><div class="stat-num">${sm.to_review}</div><div class="muted small">қарауды қажет етеді</div></div>
+    </div>
+    ${sm.pending ? `<p class="muted">ЖИ ${sm.pending} жұмысты тексеріп жатыр, бет өзі жаңарады…</p>` : ''}
+    ${d.rows.length ? `<div class="table-wrap"><table>
+      <thead><tr><th>Оқушы</th><th>Тапсырма</th><th>Баға</th><th>Жауабы</th></tr></thead>
+      <tbody>${d.rows.map((r) => `<tr class="${r.needs_review && r.teacher_mark == null ? 'row-warn' : ''}">
+        <td><a href="#/teacher/student/${r.student_id}"><strong>${esc(r.full_name)}</strong></a><div class="muted small">${esc(r.class_name)} · ${fmtDate(r.created_at).split(', ')[1]}</div></td>
+        <td><a href="#/teacher/assignment/${r.assignment_id}">${esc(r.title)}</a><div class="muted small">${r.kind === 'quiz' ? 'Тест' : 'Жазбаша'}</div></td>
+        <td style="white-space:nowrap">${statusCell(r)}</td>
+        <td>${answerDetails(r)}</td>
+      </tr>`).join('')}</tbody></table></div>` : '<div class="placeholder">Бұл күні жұмыс тапсырылған жоқ.</div>'}`;
+  const f = $app.querySelector('#filter');
+  f.addEventListener('change', () => {
+    const v = formData(f);
+    const p = new URLSearchParams();
+    if (v.date && v.date !== d.today) p.set('date', v.date);
+    if (v.class) p.set('class', v.class);
+    location.hash = `#/teacher/daily${p.toString() ? `?${p}` : ''}`;
+  });
+  bindMarkForms($app, reload);
+  autoRefreshWhilePending(d.rows, reload);
+}
+
 async function viewTeacherClass(id) {
   if (!needRole('teacher')) return;
   const [data, cat] = await Promise.all([api(`/api/teacher/classes/${id}`), getCatalog()]);
   const c = data.class;
   const g = cat.find((x) => x.grade === c.grade);
-  const topicOptions = g.subjects.map((s) => `<optgroup label="${esc(s.name)}">${s.topics.map((t) =>
-    `<option value="${t.id}" data-quiz="${t.ready.quiz}">${esc(t.title)}${t.ready.quiz ? ' ✓тест' : ''}</option>`).join('')}</optgroup>`).join('');
+  const topicOptions = (g?.subjects || []).map((s) => `<optgroup label="${esc(s.name)}">${s.topics.map((t) =>
+    `<option value="${t.id}">${esc(t.title)}${t.ready.test ? ' ✓тест' : ''}</option>`).join('')}</optgroup>`).join('');
 
   $app.innerHTML = `
     <div class="breadcrumbs"><a href="#/teacher">Мұғалім панелі</a> / ${esc(c.name)}</div>
     <h1>${esc(c.name)} <span class="muted" style="font-size:1rem">${c.grade}-сынып</span></h1>
-    <p>Оқушыларды тіркеу коды: <span class="code">${esc(c.join_code)}</span></p>
-    <div class="grid grid-2">
+    <p>Оқушыларды тіркеу коды: <span class="code">${esc(c.join_code)}</span> · <a href="#/teacher/daily?class=${c.id}">Сыныптың бүгінгі бағалары</a></p>
+    <div class="card">
+      <h2>Оқушылар (${data.students.length})</h2>
+      ${data.students.length ? `<div class="table-wrap"><table>
+        <thead><tr><th>Оқушы</th><th>Орташа баға</th><th>Білім деңгейі</th><th>Орындады</th><th>Соңғы жұмыс</th></tr></thead>
+        <tbody>${data.students.map((s) => `<tr>
+          <td><a href="#/teacher/student/${s.id}"><strong>${esc(s.full_name)}</strong></a>${s.to_review ? ` <span class="pill warn">⚠ ${s.to_review}</span>` : ''}</td>
+          <td>${markBadge(s.percent, s.mark5)}</td>
+          <td>${s.percent != null ? `<span class="level level-${s.mark5}">${esc(s.level)}</span>` : '<span class="muted">—</span>'}</td>
+          <td>${s.done} / ${s.total}</td>
+          <td class="muted small">${s.last_at ? fmtDate(s.last_at) : '—'}</td>
+        </tr>`).join('')}</tbody></table></div>`
+      : '<p class="muted">Әзірге оқушы тіркелмеген. Кодты оқушыларға беріңіз.</p>'}
+    </div>
+    <div class="grid grid-2" style="margin-top:16px">
       <div class="card">
         <h2>Тапсырма беру</h2>
         <form class="form" id="new-asg" style="max-width:none">
           <label>Тақырып <select name="topic_id" required>${topicOptions}</select></label>
           <label>Түрі
-            <select name="kind"><option value="quiz">Тест (автоматты тексеріледі)</option><option value="written">Жазбаша жауап (мұғалім бағалайды)</option></select>
+            <select name="kind"><option value="quiz">Бақылау тесті (автоматты тексеріледі)</option><option value="written">Жазбаша жауап (ЖИ тексереді)</option></select>
           </label>
           <label>Атауы (міндетті емес) <input name="title" placeholder="Автоматты түрде тақырып атымен аталады"></label>
-          <label>Нұсқаулық <textarea name="instructions" style="min-height:90px" placeholder="Мысалы: «Ер Төстік» ертегісінен ұнаған үзіндіні тауып, неге ұнағанын 5–7 сөйлеммен жаз."></textarea></label>
+          <label>Нұсқаулық <textarea name="instructions" style="min-height:90px" placeholder="Жазбаша тапсырмаға міндетті. Мысалы: «Көксерек» әңгімесіндегі Құрмаштың қателігі неде? 5–7 сөйлеммен дәлелдеп жаз."></textarea></label>
           <label>Мерзімі <input name="due_date" type="date"></label>
           <button class="btn btn-primary">Тапсырманы жіберу</button>
           <div id="msg"></div>
         </form>
+        <p class="muted small">Оқушы әр тапсырманы тек бір рет орындай алады.</p>
       </div>
       <div class="card">
-        <h2>Оқушылар (${data.students.length})</h2>
-        ${data.students.length ? data.students.map((s) => `<div class="list-item"><span>${esc(s.full_name)}</span><span class="muted small">${esc(s.login)}</span></div>`).join('')
-          : '<p class="muted">Әзірге оқушы тіркелмеген. Кодты оқушыларға беріңіз.</p>'}
+        <h2>Берілген тапсырмалар</h2>
+        ${data.assignments.length ? data.assignments.map((a) => `
+          <div class="list-item">
+            <div><a href="#/teacher/assignment/${a.id}"><strong>${esc(a.title)}</strong></a>
+              <div class="muted small">${a.kind === 'quiz' ? 'Тест' : 'Жазбаша'}${a.due_date ? ` · мерзімі ${esc(a.due_date)}` : ''} · ${a.done}/${data.students.length} орындады</div></div>
+            <button class="btn btn-ghost btn-danger small" data-del="${a.id}">Жою</button>
+          </div>`).join('') : '<p class="muted">Әзірге тапсырма берілмеген.</p>'}
       </div>
-    </div>
-    <div class="card" style="margin-top:16px">
-      <h2>Берілген тапсырмалар</h2>
-      ${data.assignments.length ? `<div class="table-wrap"><table>
-        <thead><tr><th>Тапсырма</th><th>Түрі</th><th>Мерзімі</th><th>Орындады</th><th></th></tr></thead>
-        <tbody>${data.assignments.map((a) => `<tr>
-          <td><a href="#/teacher/assignment/${a.id}">${esc(a.title)}</a></td>
-          <td>${a.kind === 'quiz' ? 'Тест' : 'Жазбаша'}</td>
-          <td>${esc(a.due_date || '—')}</td>
-          <td>${a.done} / ${data.students.length}</td>
-          <td><button class="btn btn-ghost btn-danger small" data-del="${a.id}">Жою</button></td>
-        </tr>`).join('')}</tbody></table></div>` : '<p class="muted">Әзірге тапсырма берілмеген.</p>'}
     </div>`;
 
   const form = $app.querySelector('#new-asg');
@@ -454,46 +594,84 @@ async function viewTeacherClass(id) {
 
 async function viewTeacherAssignment(id) {
   if (!needRole('teacher')) return;
-  const { assignment: a, topic: t, rows } = await api(`/api/teacher/assignments/${id}`);
+  const { assignment: a, topic: t, questions: qs, rows } = await api(`/api/teacher/assignments/${id}`);
   const done = rows.filter((r) => r.submission_id);
-  const avg = a.kind === 'quiz' && done.length ? (done.reduce((s, r) => s + r.auto_score / r.max_score, 0) / done.length * 100).toFixed(0) : null;
-
-  const quizDetail = (r) => {
-    if (!t?.quiz?.length || !Array.isArray(r.answers)) return '';
-    return t.quiz.map((q) => {
-      const g = r.answers[q.n];
-      const ok = g === q.answer;
-      return `<div class="small">${q.n + 1}. ${ok ? '✅' : '❌'} ${esc(g == null ? 'жауап жоқ' : q.options[g])}${ok ? '' : ` <span class="muted">(дұрысы: ${esc(q.options[q.answer])})</span>`}</div>`;
-    }).join('');
-  };
-
+  const graded = done.filter((r) => r.percent != null);
+  const avg = graded.length ? Math.round(graded.reduce((s, r) => s + r.percent, 0) / graded.length) : null;
+  const reload = () => viewTeacherAssignment(id);
   $app.innerHTML = `
     <div class="breadcrumbs"><a href="#/teacher">Мұғалім панелі</a> / <a href="#/teacher/class/${a.class_id}">Сынып</a> / Тапсырма</div>
     <h1>${esc(a.title)}</h1>
-    <p class="muted">${a.kind === 'quiz' ? 'Тест' : 'Жазбаша жұмыс'} · ${t ? `<a href="#/topic/${t.id}">${esc(t.title)}</a>` : ''}${a.due_date ? ` · мерзімі: ${esc(a.due_date)}` : ''}</p>
+    <p class="muted">${a.kind === 'quiz' ? 'Бақылау тесті' : 'Жазбаша жұмыс · ЖИ тексереді'} · ${t ? `<a href="#/topic/${t.id}">${esc(t.title)}</a>` : ''}${a.due_date ? ` · мерзімі: ${esc(a.due_date)}` : ''}</p>
     ${a.instructions ? `<div class="card" style="margin-bottom:16px"><strong>Нұсқаулық:</strong> ${esc(a.instructions)}</div>` : ''}
     <p><strong>${done.length}</strong> / ${rows.length} оқушы орындады${avg !== null ? ` · орташа нәтиже: <strong>${avg}%</strong>` : ''}</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Оқушы</th><th>Күйі</th><th>Жауабы</th><th>Баға / пікір</th></tr></thead>
-      <tbody>${rows.map((r) => `<tr>
-        <td><strong>${esc(r.full_name)}</strong>${r.created_at ? `<div class="muted small">${fmtDate(r.created_at)}</div>` : ''}</td>
-        <td>${r.submission_id ? '<span class="pill done">Орындады</span>' : '<span class="pill todo">Күтілуде</span>'}</td>
-        <td>${!r.submission_id ? '—' : a.kind === 'quiz'
-          ? `<details><summary><strong>${r.auto_score} / ${r.max_score}</strong></summary>${quizDetail(r)}</details>`
-          : `<div class="answer-text">${esc(r.answers?.text)}</div>`}</td>
-        <td>${r.submission_id ? `<form class="mark" data-id="${r.submission_id}" style="display:grid;gap:6px;min-width:180px">
-            <input name="mark" type="number" min="0" max="100" placeholder="Балл" value="${r.teacher_mark ?? ''}">
-            <input name="comment" placeholder="Пікір" value="${esc(r.teacher_comment || '')}">
-            <button class="btn small">Сақтау</button><span class="small saved"></span></form>` : ''}</td>
+      <thead><tr><th>Оқушы</th><th>Баға</th><th>Жауабы</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr class="${r.needs_review && r.teacher_mark == null ? 'row-warn' : ''}">
+        <td><a href="#/teacher/student/${r.student_id}"><strong>${esc(r.full_name)}</strong></a>${r.created_at ? `<div class="muted small">${fmtDate(r.created_at)}</div>` : ''}</td>
+        <td style="white-space:nowrap">${r.submission_id ? statusCell(r) : '<span class="pill todo">Орындамады</span>'}</td>
+        <td>${r.submission_id ? answerDetails({ ...r, kind: a.kind }, qs) : '—'}</td>
       </tr>`).join('')}</tbody>
     </table></div>`;
+  bindMarkForms($app, reload);
+  autoRefreshWhilePending(rows, reload);
+}
 
-  $app.querySelectorAll('form.mark').forEach((f) => f.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const out = f.querySelector('.saved');
-    try { await api(`/api/teacher/submissions/${f.dataset.id}/mark`, { body: formData(f) }); out.textContent = 'Сақталды ✓'; out.style.color = 'var(--ok)'; }
-    catch (err) { out.textContent = err.message; out.style.color = 'var(--bad)'; }
-  }));
+function progressChart(days) {
+  if (!days.length) return '<div class="placeholder">Әзірге бағаланған жұмыс жоқ.</div>';
+  const list = days.slice(-30);
+  const W = 640, H = 200, P = 28;
+  const step = list.length > 1 ? (W - P * 2) / (list.length - 1) : 0;
+  const y = (p) => H - P - (p / 100) * (H - P * 2);
+  const pts = list.map((d, i) => [P + i * step + (list.length === 1 ? (W - P * 2) / 2 : 0), y(d.percent)]);
+  const bands = [[85, 100, 'var(--m5)'], [65, 85, 'var(--m4)'], [40, 65, 'var(--m3)'], [0, 40, 'var(--m2)']];
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Күнделікті орташа нәтиже">
+    ${bands.map(([a, b, c]) => `<rect x="${P}" y="${y(b)}" width="${W - P * 2}" height="${y(a) - y(b)}" fill="${c}" opacity=".12"/>`).join('')}
+    ${[0, 40, 65, 85, 100].map((v) => `<text x="${P - 6}" y="${y(v) + 4}" text-anchor="end" class="axis">${v}</text>`).join('')}
+    <polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+    ${pts.map(([px, py], i) => `<circle cx="${px}" cy="${py}" r="5" fill="var(--primary)"><title>${list[i].day.split('-').reverse().join('.')}: ${list[i].percent}% (${list[i].mark5})</title></circle>`).join('')}
+  </svg>`;
+}
+
+async function viewTeacherStudent(id) {
+  if (!needRole('teacher')) return;
+  const d = await api(`/api/teacher/students/${id}`);
+  const st = d.student, sm = d.summary;
+  const reload = () => viewTeacherStudent(id);
+  const trend = sm.trend == null ? '' : sm.trend > 3 ? `<span class="trend up">▲ ${sm.trend}%</span>` : sm.trend < -3 ? `<span class="trend down">▼ ${Math.abs(sm.trend)}%</span>` : '<span class="trend">тұрақты</span>';
+  $app.innerHTML = `
+    <div class="breadcrumbs"><a href="#/teacher">Мұғалім панелі</a> / <a href="#/teacher/class/${st.class_id}">${esc(st.class_name)}</a> / Оқушы</div>
+    <h1>${esc(st.full_name)}</h1>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">${sm.mark5 ? `<span class="mark mark-${sm.mark5} big">${sm.mark5}</span>` : '—'}</div><div class="muted small">орташа баға${sm.percent != null ? ` (${sm.percent}%)` : ''}</div></div>
+      <div class="stat"><div class="stat-num">${sm.percent != null ? `<span class="level level-${sm.mark5}">${esc(sm.level)}</span>` : '—'}</div><div class="muted small">білім деңгейі ${trend}</div></div>
+      <div class="stat"><div class="stat-num">${sm.done}</div><div class="muted small">орындаған жұмыс</div></div>
+      <div class="stat"><div class="stat-num ${sm.missing ? 'bad' : ''}">${sm.missing}</div><div class="muted small">орындалмаған</div></div>
+      <div class="stat"><div class="stat-num">${sm.ai_questions}</div><div class="muted small">ЖИ-ге сұрақ</div></div>
+    </div>
+    <div class="grid grid-2" style="align-items:start">
+      <div class="card"><h2>Күн сайынғы нәтиже</h2>${progressChart(d.days)}</div>
+      <div class="card">
+        <h2>Пәндер бойынша</h2>
+        ${Object.keys(d.subjects).length ? Object.entries(d.subjects).map(([k, v]) => `<div class="list-item"><span>${SUBJ[k] || k}</span><span>${markBadge(v.percent, v.mark5)} <span class="muted small">· ${v.count} жұмыс</span></span></div>`).join('') : '<p class="muted">Дерек жоқ</p>'}
+        <h3 style="margin-top:16px">Күнделік</h3>
+        ${d.days.length ? [...d.days].reverse().slice(0, 10).map((x) => `<div class="list-item"><span>${x.day.split('-').reverse().join('.')}</span><span>${markBadge(x.percent, x.mark5)} <span class="muted small">· ${x.count} жұмыс</span></span></div>`).join('') : '<p class="muted">Дерек жоқ</p>'}
+      </div>
+    </div>
+    ${d.missing.length ? `<div class="card" style="margin-top:16px"><h2>Орындалмаған тапсырмалар</h2>${d.missing.map((m) => `<div class="list-item"><a href="#/teacher/assignment/${m.id}">${esc(m.title)}</a><span class="muted small">${m.due_date ? `мерзімі ${esc(m.due_date)}` : fmtDate(m.created_at)}</span></div>`).join('')}</div>` : ''}
+    <div class="card" style="margin-top:16px">
+      <h2>Барлық жұмыстары</h2>
+      ${d.submissions.length ? `<div class="table-wrap"><table>
+        <thead><tr><th>Күні</th><th>Тапсырма</th><th>Баға</th><th>Жауабы</th></tr></thead>
+        <tbody>${d.submissions.map((r) => `<tr class="${r.needs_review && r.teacher_mark == null ? 'row-warn' : ''}">
+          <td class="small">${fmtDate(r.created_at)}</td>
+          <td><a href="#/teacher/assignment/${r.assignment_id}">${esc(r.title)}</a></td>
+          <td style="white-space:nowrap">${statusCell(r)}</td>
+          <td>${answerDetails(r)}</td>
+        </tr>`).join('')}</tbody></table></div>` : '<p class="muted">Әзірге жұмыс жоқ.</p>'}
+    </div>`;
+  bindMarkForms($app, reload);
+  autoRefreshWhilePending(d.submissions, reload);
 }
 
 async function viewAiLog() {
@@ -505,7 +683,7 @@ async function viewAiLog() {
     ${rows.length ? `<div class="table-wrap"><table>
       <thead><tr><th>Оқушы</th><th>Тақырып</th><th>Сұрақ</th><th>Жауап</th></tr></thead>
       <tbody>${rows.map((r) => `<tr>
-        <td><strong>${esc(r.full_name)}</strong><div class="muted small">${esc(r.class_name)} · ${fmtDate(r.created_at)}</div></td>
+        <td><a href="#/teacher/student/${r.student_id}"><strong>${esc(r.full_name)}</strong></a><div class="muted small">${esc(r.class_name)} · ${fmtDate(r.created_at)}</div></td>
         <td>${r.topic_title ? `<a href="#/topic/${r.topic_id}">${esc(r.topic_title)}</a>` : '—'}</td>
         <td>${r.via_voice ? '🎤 ' : ''}${esc(r.question)}</td>
         <td><details><summary class="small">Көрсету</summary><div class="answer-text">${esc(r.answer)}</div></details></td>
@@ -517,45 +695,58 @@ async function viewStudent() {
   if (!needRole('student')) return;
   const list = await api('/api/student/assignments');
   const cls = state.me.class;
+  const todo = list.filter((a) => !a.submission_id), done = list.filter((a) => a.submission_id);
+  const item = (a) => `
+    <div class="list-item">
+      <div>
+        <a href="#/student/assignment/${a.id}"><strong>${esc(a.title)}</strong></a>
+        <div class="muted small">${a.kind === 'quiz' ? 'Тест' : 'Жазбаша'}${a.due_date ? ` · мерзімі: ${esc(a.due_date)}` : ''}</div>
+      </div>
+      <div>${a.submission_id
+        ? (a.ai_status === 'pending' ? '<span class="pill todo">Тексерілуде…</span>' : markBadge(a.percent, a.mark5))
+        : `<a class="btn btn-primary" href="#/student/assignment/${a.id}">Орындау</a>`}</div>
+    </div>`;
   $app.innerHTML = `
     <h1>Сәлем, ${esc(state.me.full_name.split(' ')[0])}!</h1>
-    <p class="muted">${cls ? `${esc(cls.name)} сыныбы · ` : ''}<a href="#/grade/${cls?.grade || 5}">Сабақ материалдарын қарау</a></p>
+    <p class="muted">${cls ? `${esc(cls.name)} сыныбы · ` : ''}<a href="#/grade/${cls?.grade || state.config.grades[0]}">Сабақ материалдарын қарау</a></p>
     <div class="card">
-      <h2>Менің тапсырмаларым</h2>
-      ${list.length ? list.map((a) => `
-        <div class="list-item">
-          <div>
-            <a href="#/student/assignment/${a.id}"><strong>${esc(a.title)}</strong></a>
-            <div class="muted small">${a.kind === 'quiz' ? 'Тест' : 'Жазбаша'}${a.due_date ? ` · мерзімі: ${esc(a.due_date)}` : ''}</div>
-          </div>
-          <div>${a.submission_id
-            ? `<span class="pill done">Орындалды${a.kind === 'quiz' ? `: ${a.auto_score}/${a.max_score}` : ''}</span>${a.teacher_mark != null ? ` <span class="pill">Баға: ${a.teacher_mark}</span>` : ''}`
-            : `<a class="btn btn-primary" href="#/student/assignment/${a.id}">Орындау</a>`}</div>
-        </div>`).join('') : '<p class="muted">Әзірге тапсырма жоқ. Мұғалімің тапсырма бергенде осы жерде пайда болады.</p>'}
-    </div>`;
+      <h2>Орындалатын тапсырмалар (${todo.length})</h2>
+      ${todo.length ? todo.map(item).join('') : '<p class="muted">Барлық тапсырма орындалған. Жарайсың!</p>'}
+    </div>
+    ${done.length ? `<div class="card" style="margin-top:16px"><h2>Орындалғандар</h2>${done.map(item).join('')}</div>` : ''}`;
 }
 
 async function viewStudentAssignment(id) {
   if (!needRole('student')) return;
-  const { assignment: a, topic: t, submission: s, result } = await api(`/api/student/assignments/${id}`);
+  const { assignment: a, topic: t, questions: qs, submission: s, result } = await api(`/api/student/assignments/${id}`);
   state.topic = t;
+  const reload = () => viewStudentAssignment(id);
   $app.innerHTML = `
     <div class="breadcrumbs"><a href="#/student">Менің тапсырмаларым</a></div>
     <h1>${esc(a.title)}</h1>
     <p class="muted">${t ? `Тақырып: <a href="#/topic/${t.id}">${esc(t.title)}</a>` : ''}${a.due_date ? ` · мерзімі: ${esc(a.due_date)}` : ''}</p>
     ${a.instructions ? `<div class="card" style="margin-bottom:16px">${esc(a.instructions)}</div>` : ''}
-    ${s && (s.teacher_mark != null || s.teacher_comment) ? `<div class="alert ok" style="margin-bottom:16px">Мұғалім бағасы: <strong>${s.teacher_mark ?? '—'}</strong>${s.teacher_comment ? ` · ${esc(s.teacher_comment)}` : ''}</div>` : ''}
-    <div id="work"></div>`;
+    ${!s ? '<div class="alert warn-box" style="margin-bottom:16px">⚠ Бұл тапсырманы <strong>тек бір рет</strong> орындауға болады. Жібергеннен кейін жауапты өзгерту мүмкін емес.</div>' : ''}
+    ${s ? `<div class="card result-card">
+      ${s.ai_status === 'pending' ? '<strong>Жұмысың тексерілуде…</strong> <span class="muted">Бірнеше секундтан кейін баға шығады.</span>'
+        : s.percent != null ? `Бағаң: ${markBadge(s.percent, s.mark5)} ${s.graded_by === 'teacher' ? '<span class="muted small">(мұғалім қойды)</span>' : s.graded_by === 'ai' ? '<span class="muted small">(ЖИ тексерді, мұғалім өзгертуі мүмкін)</span>' : ''}`
+        : '<strong>Жұмысың қабылданды.</strong> <span class="muted">Мұғалім бағалайды.</span>'}
+      ${s.ai_result ? aiBlock(s.ai_result) : ''}
+      ${s.teacher_comment ? `<div style="margin-top:8px"><strong>Мұғалім пікірі:</strong> ${esc(s.teacher_comment)}</div>` : ''}
+    </div>` : ''}
+    <div id="work" style="margin-top:16px"></div>`;
   const work = $app.querySelector('#work');
   if (a.kind === 'quiz') {
-    renderQuiz(work, t.quiz, {
+    renderQuiz(work, qs, {
       submitLabel: 'Жауапты жіберу',
       result,
       locked: Boolean(s),
-      onSubmit: async (answers) => (await api(`/api/student/assignments/${a.id}/submit`, { body: { answers } })).result,
+      confirmText: 'Жауапты жібергеннен кейін өзгерту мүмкін емес. Жіберу керек пе?',
+      onSubmit: async (answers) => { const r = (await api(`/api/student/assignments/${a.id}/submit`, { body: { answers } })).result; const h = location.hash; setTimeout(() => { if (location.hash === h) reload(); }, 1500); return r; },
     });
   } else if (s) {
     work.innerHTML = `<h3>Сенің жауабың</h3><div class="answer-text">${esc(s.answers.text)}</div>`;
+    if (s.ai_status === 'pending') setTimeout(() => { if (location.hash === `#/student/assignment/${id}`) reload(); }, 4000);
   } else {
     work.innerHTML = `<form class="form" style="max-width:none" id="wr">
       <label>Жауабың <textarea name="text" required></textarea></label>
@@ -563,8 +754,10 @@ async function viewStudentAssignment(id) {
     const f = work.querySelector('#wr');
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      try { await api(`/api/student/assignments/${a.id}/submit`, { body: formData(f) }); viewStudentAssignment(id); }
-      catch (err) { showError(f.querySelector('#msg'), err); }
+      if (!confirm('Жауапты жібергеннен кейін өзгерту мүмкін емес. Жіберу керек пе?')) return;
+      f.querySelector('button').disabled = true;
+      try { await api(`/api/student/assignments/${a.id}/submit`, { body: formData(f) }); reload(); }
+      catch (err) { f.querySelector('button').disabled = false; showError(f.querySelector('#msg'), err); }
     });
   }
 }

@@ -1,0 +1,28 @@
+# Render.com баптауы: Dashboard → New → Blueprint → осы репозиторийді таңдаңыз
+services:
+  - type: web
+    name: tugan-olke
+    runtime: node
+    plan: free
+    rootDir: platform
+    branch: claude/affectionate-curie-ul9ckh
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/me
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: ACTIVE_GRADES
+        value: "7"
+      - key: AI_ASSIST_MODEL
+        value: claude-haiku-5-5
+      - key: AI_GRADE_MODEL
+        value: claude-sonnet-5-5
+      - key: AI_DAILY_LIMIT
+        value: "30"
+      # API кілтін Render өзі сұрайды (бос қалдыруға болады — сонда ЖИ өшірулі тұрады)
+      - key: ANTHROPIC_API_KEY
+        sync: false

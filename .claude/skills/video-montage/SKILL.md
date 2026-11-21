@@ -22,6 +22,19 @@ AI Video Editor/
 ffmpeg -version | head -1
 python3 -c "import faster_whisper" || pip install faster-whisper
 ```
+Бұлттық ортада тексерілген тәсіл (Whisper):
+- Модель жүктеу үшін `HF_HUB_DISABLE_XET=1` орнат (Xet сервері желіде жабық; рұқсат етілген хосттар: huggingface.co, us.aws.cdn.hf.co).
+- `av` кітапханасы нұсқасы сәйкес келмеуі мүмкін — аудионы ffmpeg-пен өзің декодта да, numpy массив бер:
+```python
+import subprocess, numpy as np
+from faster_whisper import WhisperModel
+raw = subprocess.run(['ffmpeg','-v','error','-i',VIDEO,'-f','s16le','-ac','1','-ar','16000','-'], capture_output=True).stdout
+audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+segs, info = WhisperModel('small', compute_type='int8').transcribe(audio, beam_size=5, word_timestamps=True, vad_filter=True)
+```
+- Тіл: орысша/ағылшынша үшін `small` жеткілікті. Қазақша үшін `medium` немесе `large-v3` қолдан және `language='kk'` деп нақты көрсет.
+- Whisper соңында ойдан жол қосуы мүмкін («Редактор субтитров…», «Продолжение следует…») — үнсіз жерлерде пайда болған мұндай жолдарды өшір. Атаулар мен терминдерді (бренд, тегі) транскрипттен соң қолмен тексер.
+
 Сілтемеден видео жүктеу керек болса — `yt-dlp` (тек пайдаланушының өз видеолары немесе рұқсаты бар материал үшін).
 Орнату мүмкін болмаса (желі жабық) — пайдаланушыға нақты не жетіспейтінін айт.
 

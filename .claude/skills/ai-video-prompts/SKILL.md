@@ -28,7 +28,19 @@ description: Әдеби шығарма, сабақ тақырыбы немесе
 - Тарихи дәлдік: кезеңге сай киім, үй, құрал (мысалы 1940-жылдар — киіз үй/тоқал там, шұғыл киім, байлаулы өгіз).
 - Негатив промпт: `no text, no subtitles, no modern objects, no logos, no extra fingers, no speech` — ЖИ-клиптердегі мағынасыз сөйлеуді болдырмау үшін "no dialogue, ambient sound only" қос.
 
-## 5. Нәтиже
+## 5. Шынайылық — "ЖИ жасаған" көрінбеуі үшін
+ЖИ белгілері: пластик тері, тым қанық түс, мінсіз симметрия, жалтыраған беттер, бәрі фокуста, "постер" композиция, мағынасыз мәтін/сөйлеу.
+Әр промптқа қос (стиль паспортына бір рет жаз):
+- Камера мен оптика: `shot on 35mm film, Kodak Portra 400` немесе `ARRI Alexa, 35mm lens, f/2.8`; таяз фокус тереңдігі, табиғи боке.
+- Табиғи жарық: `overcast soft daylight`, `golden hour backlight`, `single oil lamp practical light` — "studio lighting" емес.
+- Текстура: `natural skin texture, visible pores, weathered hands, dust in the air, worn fabric, mud on boots`.
+- Кемшіліктер: `subtle handheld camera shake, slight motion blur, natural film grain, imperfect framing`.
+- Түс: `muted desaturated palette, earthy tones` (кезеңге сай), `low contrast, soft highlights`.
+- Адамдар: шынайы этникалық келбет, әр түрлі жас пен дене бітімі, сахналық емес табиғи қимыл, камераға қарамайды.
+Аулақ бол: `hyperrealistic, ultra detailed, 8k, masterpiece, perfect, flawless, trending on artstation` — бұл сөздер керісінше ЖИ көрінісін күшейтеді.
+Монтажда: барлық клипке бір түс (`booktrailer` 5-қадамы) — әр клип бөлек генерацияланғаны байқалмайды.
+
+## 6. Нәтиже
 - Кадр кестесі (қазақша) + әр кадрдың промпты (ағылшынша) бөлек көшіруге ыңғайлы блокта.
 - Клип файлдарын `01.mp4, 02.mp4...` деп атауды ұсын — кейін `booktrailer` скиллі ретін оңай анықтайды.
 - Диктор мәтінін кадрлармен бірге бер (пайдаланушы өзі оқиды).

@@ -48,11 +48,11 @@ Gemini / Grok сурет генераторына:
 
 **ref_fox.png**
 ```
-Character reference sheet, full body side view and front view of the Fox: a slender red fox with a bright rust-orange coat, white chest and white tip on a big fluffy tail, black stocking legs, narrow sly amber eyes, long pointed snout, slightly theatrical sweet smile. Plain warm paper background. 2D hand-drawn storybook illustration style, soft watercolor textures on paper, gentle ink line art, warm autumn palette. No text.
+Character reference sheet, full body side view and front view of the Fox standing on all four legs, natural quadruped fox anatomy, not standing upright, no human-like pose: a slender red fox with a bright rust-orange coat, white chest and white tip on a big fluffy tail, black stocking legs, narrow sly amber eyes, long pointed snout, slightly theatrical sweet smile. Plain warm paper background. 2D hand-drawn storybook illustration style, soft watercolor textures on paper, gentle ink line art, warm autumn palette. No text.
 ```
 **ref_pheasant.png**
 ```
-Character reference sheet, full body side view and front view of the Pheasant: a male ring-necked pheasant with a glossy emerald-green head, small red face patch, thin white collar ring around the neck, copper-golden speckled body and a long striped tail, round clever dark eyes, calm and wise expression. Plain warm paper background. 2D hand-drawn storybook illustration style, soft watercolor textures on paper, gentle ink line art, warm autumn palette. No text.
+Character reference sheet, full body side view and front view of the Pheasant standing on the ground, natural bird anatomy: a male ring-necked pheasant with a glossy emerald-green head, small red face patch, thin white collar ring around the neck, copper-golden speckled body and a long striped tail, round clever dark eyes, calm and wise expression. Plain warm paper background. 2D hand-drawn storybook illustration style, soft watercolor textures on paper, gentle ink line art, warm autumn palette. No text.
 ```
 **ref_birch.png** (локация эталоны)
 ```

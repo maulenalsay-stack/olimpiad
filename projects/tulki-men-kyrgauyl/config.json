@@ -1,0 +1,20 @@
+{
+  "clips": ["01.mp4","02.mp4","03.mp4","04.mp4","05.mp4","06.mp4","07.mp4","08.mp4",
+            "09.mp4","10.mp4","11.mp4","12.mp4","13.mp4","14.mp4","15.mp4","16.mp4"],
+  "out": "../../exports/tulki-men-kyrgauyl_v1.mp4",
+  "size": [1920, 1080],
+  "fps": 24,
+  "xfade": 0.4,
+  "grade": "clean",
+  "clip_audio": 0.35,
+  "music": "music.mp3", "music_vol": 0.45,
+  "voice": "voice.wav", "voice_start": 1.5, "voice_vol": 1.6,
+  "titles": [
+    {"text": "ТҮЛКІ МЕН ҚЫРҒАУЫЛ", "start": 0.8, "end": 5.5, "size": 0.095, "y": 0.42, "bold": true},
+    {"text": "Қазақ халық ертегісі", "start": 1.2, "end": 5.5, "size": 0.045, "y": 0.56}
+  ],
+  "font": "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
+  "font_bold": "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+  "fade": 0.8,
+  "crf": 22
+}

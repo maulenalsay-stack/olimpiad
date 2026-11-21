@@ -5,6 +5,7 @@
   "size": [1920, 1080],
   "fps": 24,
   "xfade": 0.4,
+  "trim": {"04.mp4": [0, 6.0]},
   "grade": "clean",
   "clip_audio": 0.35,
   "music": "music.mp3", "music_vol": 0.45,

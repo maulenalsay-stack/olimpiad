@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { db, FINAL_PERCENT, LOCAL_DAY, TZ } from './db.js';
 import { hashPassword, checkPassword, createSession, destroySession, loadUser, requireRole } from './auth.js';
 import { loadContent, catalog, getTopic, publicTopic, questions, gradeQuiz, toFive, levelName, GRADES } from './content.js';
-import { askAssistant, gradeWritten, aiEnabled, Anthropic } from './ai.js';
+import { askAssistant, gradeWritten, aiEnabled, onUsage, estimateCost, ASSIST_MODEL, GRADE_MODEL, Anthropic } from './ai.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -14,6 +14,14 @@ app.use(loadUser);
 
 const count = loadContent();
 console.log(`Мазмұн жүктелді: ${count} тақырып (сыныптар: ${GRADES.join(', ')})`);
+
+// ЖИ шығынын есепке алу
+onUsage(({ kind, userId, model, usage }) => {
+  db.prepare('INSERT INTO ai_usage (user_id, kind, model, input_tokens, output_tokens, cost_usd) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(userId, kind, model, usage?.input_tokens || 0, usage?.output_tokens || 0, estimateCost(model, usage));
+});
+// Бір оқушының күніне қоя алатын сұрақ саны (шығынды шектеу үшін)
+const AI_DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT) || 30;
 
 const bad = (res, msg, code = 400) => res.status(code).json({ error: msg });
 const str = (v, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -100,7 +108,7 @@ async function runAiGrading(submissionId) {
     if (!s) return;
     const a = db.prepare('SELECT * FROM assignments WHERE id = ?').get(s.assignment_id);
     const text = JSON.parse(s.answers).text;
-    const result = await gradeWritten({ topic: getTopic(a.topic_id), assignment: a, text });
+    const result = await gradeWritten({ topic: getTopic(a.topic_id), assignment: a, text, userId: s.student_id });
     db.prepare(`UPDATE submissions SET ai_status = 'done', ai_score = ?, ai_result = ?, needs_review = ? WHERE id = ?`)
       .run(result.score, JSON.stringify(result), result.needs_review ? 1 : 0, submissionId);
   } catch (err) {
@@ -319,6 +327,23 @@ app.get('/api/teacher/students/:id', teacher, (req, res) => {
   });
 });
 
+// Мұғалімнің сыныптары бойынша осы айдағы ЖИ шығыны (шамамен)
+app.get('/api/teacher/ai-usage', teacher, (req, res) => {
+  const rows = db.prepare(`
+    SELECT kind, COUNT(*) AS calls, SUM(cost_usd) AS cost FROM ai_usage
+    WHERE strftime('%Y-%m', created_at, '${TZ}') = strftime('%Y-%m', 'now', '${TZ}')
+      AND (user_id = ? OR user_id IN (SELECT u.id FROM users u JOIN classes c ON c.id = u.class_id WHERE c.teacher_id = ?))
+    GROUP BY kind`).all(req.user.id, req.user.id);
+  const by = Object.fromEntries(rows.map((r) => [r.kind, { calls: r.calls, cost: r.cost }]));
+  res.json({
+    month_cost: rows.reduce((x, r) => x + r.cost, 0),
+    ask: by.ask || { calls: 0, cost: 0 },
+    grade: by.grade || { calls: 0, cost: 0 },
+    models: { assist: ASSIST_MODEL, grade: GRADE_MODEL },
+    daily_limit: AI_DAILY_LIMIT,
+  });
+});
+
 app.get('/api/teacher/ai-log', teacher, (req, res) => {
   res.json(db.prepare(`SELECT q.id, q.topic_id, q.question, q.answer, q.via_voice, q.created_at, u.id AS student_id, u.full_name, c.name AS class_name
                        FROM ai_questions q JOIN users u ON u.id = q.user_id JOIN classes c ON c.id = u.class_id
@@ -400,11 +425,15 @@ app.post('/api/ai/ask', requireRole(null), async (req, res) => {
   const hits = (aiHits.get(req.user.id) || []).filter((t) => now - t < 60_000);
   if (hits.length >= 10) return bad(res, 'Тым көп сұрақ. Бір минуттан кейін қайталап көр', 429);
   aiHits.set(req.user.id, [...hits, now]);
+  if (req.user.role === 'student' && aiEnabled()) {
+    const used = db.prepare(`SELECT COUNT(*) AS n FROM ai_questions WHERE user_id = ? AND ${LOCAL_DAY('created_at')} = ?`).get(req.user.id, today()).n;
+    if (used >= AI_DAILY_LIMIT) return bad(res, `Бүгінгі сұрақ шегі (${AI_DAILY_LIMIT}) бітті. Ертең қайта сұрай аласың`, 429);
+  }
 
   const topic = req.body.topic_id ? getTopic(str(req.body.topic_id, 80)) : null;
   const grade = req.user.class_id ? db.prepare('SELECT grade FROM classes WHERE id = ?').get(req.user.class_id)?.grade : null;
   try {
-    const out = await askAssistant({ question, topic, grade, history: Array.isArray(req.body.history) ? req.body.history : [] });
+    const out = await askAssistant({ question, topic, grade, userId: req.user.id, history: Array.isArray(req.body.history) ? req.body.history : [] });
     if (!out.demo && req.user.role === 'student') {
       db.prepare('INSERT INTO ai_questions (user_id, topic_id, question, answer, via_voice) VALUES (?, ?, ?, ?, ?)')
         .run(req.user.id, topic?.id || null, question, out.text, req.body.via_voice ? 1 : 0);

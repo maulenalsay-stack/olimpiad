@@ -2,9 +2,43 @@
 // Дауысты мәтінге айналдыру браузерде жасалады (Web Speech API), мұнда тек мәтін келеді.
 import Anthropic from '@anthropic-ai/sdk';
 
-const MODEL = process.env.AI_MODEL || 'claude-opus-5-5';
+// Екі түрлі жұмысқа екі модель: шығынды азайту үшін
+//   AI_ASSIST_MODEL — оқушы сұрақтарына жауап (көп, қарапайым) → ең арзан модель
+//   AI_GRADE_MODEL  — жазба жұмысты бағалау (сирек, әділ болуы маңызды) → сапалырақ модель
+export const ASSIST_MODEL = process.env.AI_ASSIST_MODEL || process.env.AI_MODEL || 'claude-haiku-5-5';
+export const GRADE_MODEL = process.env.AI_GRADE_MODEL || process.env.AI_MODEL || 'claude-sonnet-5-5';
 const hasKey = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 const client = hasKey ? new Anthropic() : null;
+
+// Бағасы, $ / 1 млн токен [кіріс, шығыс]. Шығынды шамалап көрсету үшін ғана.
+const PRICES = {
+  'claude-haiku-5-5': [0.10, 0.50],
+  'claude-sonnet-5-5': [2, 10],
+  'claude-sonnet-5': [2, 10],
+  'claude-opus-5-5': [4, 20],
+  'claude-opus-5': [5, 25],
+  'claude-opus-4-8': [5, 25],
+  'claude-fable-5-2': [8, 40],
+};
+export function estimateCost(model, usage) {
+  const [inp, out] = PRICES[model] || PRICES['claude-opus-5-5'];
+  const input = (usage?.input_tokens || 0) + (usage?.cache_creation_input_tokens || 0) * 1.25 + (usage?.cache_read_input_tokens || 0) * 0.1;
+  return (input * inp + (usage?.output_tokens || 0) * out) / 1e6;
+}
+
+// Сервер жағындағы қайта жіберу (модель бас тартса, басқа модельмен қайталау) бұл модельдерде бар.
+// Haiku 5.5-те ол жоқ, сондықтан оған қарапайым сұрау жіберіледі.
+const HAS_FALLBACKS = new Set(['claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5', 'claude-fable-5-2', 'claude-fable-5-1']);
+let usageHook = () => {};
+export const onUsage = (fn) => { usageHook = fn; };
+
+async function callClaude(kind, userId, params) {
+  const response = HAS_FALLBACKS.has(params.model)
+    ? await client.beta.messages.create({ ...params, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' })
+    : await client.messages.create(params);
+  try { usageHook({ kind, userId, model: response.model, usage: response.usage }); } catch (e) { console.error('usage', e.message); }
+  return response;
+}
 
 const SYSTEM = `Сен — «Туған өлке» платформасындағы мектеп көмекшісісің. 5–11 сынып оқушыларына қазақ тілі мен қазақ әдебиеті пәндері бойынша көмектесесің.
 
@@ -16,7 +50,7 @@ const SYSTEM = `Сен — «Туған өлке» платформасында�
 - Нақты білмейтін дерегіңді (жыл, автор, шығарма мазмұны) ойдан құрастырма — «мұғаліміңнен немесе оқулықтан тексер» де.
 - Сабаққа қатысы жоқ немесе балаға жарамсыз тақырыптарды сыпайы түрде сабаққа бұр.`;
 
-export async function askAssistant({ question, topic, grade, history = [] }) {
+export async function askAssistant({ question, topic, grade, history = [], userId = null }) {
   if (!client) {
     return {
       demo: true,
@@ -38,14 +72,11 @@ export async function askAssistant({ question, topic, grade, history = [] }) {
   }
   messages.push({ role: 'user', content: question });
 
-  const response = await client.beta.messages.create({
-    model: MODEL,
+  const response = await callClaude('ask', userId, {
+    model: ASSIST_MODEL,
     max_tokens: 4000,
     system: `${SYSTEM}\n\n${context}`,
     output_config: { effort: 'low' },
-    // Модель бас тартқан жағдайда сервер өзі басқа модельмен қайталайды
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
     messages,
   });
 
@@ -103,7 +134,7 @@ const GRADE_SCHEMA = {
 
 export const aiEnabled = () => Boolean(client);
 
-export async function gradeWritten({ topic, assignment, text }) {
+export async function gradeWritten({ topic, assignment, text, userId = null }) {
   if (!client) throw new Error('ЖИ қосылмаған');
   const task = [
     `Сынып: ${topic?.grade ?? '?'}-сынып. Пән: ${topic?.subject === 'adebiet' ? 'қазақ әдебиеті' : 'қазақ тілі'}.`,
@@ -112,13 +143,11 @@ export async function gradeWritten({ topic, assignment, text }) {
     `Тапсырма: ${assignment.instructions || assignment.title}`,
   ].filter(Boolean).join('\n\n');
 
-  const response = await client.beta.messages.create({
-    model: MODEL,
+  const response = await callClaude('grade', userId, {
+    model: GRADE_MODEL,
     max_tokens: 6000,
     system: GRADE_SYSTEM,
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: GRADE_SCHEMA } },
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
     messages: [{
       role: 'user',
       content: `${task}\n\n<оқушы_жауабы>\n${text}\n</оқушы_жауабы>`,

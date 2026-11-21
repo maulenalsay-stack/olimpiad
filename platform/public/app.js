@@ -431,7 +431,12 @@ function autoRefreshWhilePending(rows, reload) {
 // ───────────── Мұғалім панелі ─────────────
 async function viewTeacher() {
   if (!needRole('teacher')) return;
-  const [classes, daily] = await Promise.all([api('/api/teacher/classes'), api('/api/teacher/daily')]);
+  const [classes, daily, usage] = await Promise.all([
+    api('/api/teacher/classes'), api('/api/teacher/daily'),
+    state.config.ai ? api('/api/teacher/ai-usage') : Promise.resolve(null),
+  ]);
+  // Аз сомалар $0.00 болып көрінбеуі үшін 1 центтен азын «< $0.01» деп көрсетеміз
+  const usd = (n) => (n > 0 && n < 0.01 ? '< $0.01' : '$' + n.toFixed(2));
   const sm = daily.summary;
   $app.innerHTML = `
     <h1>Мұғалім панелі</h1>
@@ -446,7 +451,7 @@ async function viewTeacher() {
         ${sm.to_review ? `<div><span class="pill warn">⚠ ${sm.to_review}</span><div class="small">қарау</div></div>` : ''}
       </div>
     </a>
-    <div class="grid grid-2" style="margin-top:16px">
+    <div class="grid grid-2" style="margin-top:16px;align-items:start">
       <div class="card">
         <h2>Менің сыныптарым</h2>
         ${classes.length ? classes.map((c) => `
@@ -474,6 +479,13 @@ async function viewTeacher() {
           <p class="muted small">Оқушылар қандай тақырыпта қиналатынын көріңіз.</p>
           <a class="btn" href="#/teacher/ai-log">Сұрақтар журналын ашу</a>
         </div>
+        ${usage ? `<div class="card">
+          <h2>ЖИ шығыны (осы ай)</h2>
+          <div class="stat-num">≈ ${usd(usage.month_cost)}</div>
+          <div class="list-item small"><span>Оқушы сұрақтары · ${usage.ask.calls}</span><span>${usd(usage.ask.cost)}</span></div>
+          <div class="list-item small"><span>Жазба жұмыс тексеру · ${usage.grade.calls}</span><span>${usd(usage.grade.cost)}</span></div>
+          <p class="muted small">Шамалап есептелген. Нақты сома — console.anthropic.com сайтында. Бір оқушыға күніне ${usage.daily_limit} сұрақ.</p>
+        </div>` : ''}
       </div>
     </div>`;
   const form = $app.querySelector('#new-class');

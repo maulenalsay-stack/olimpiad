@@ -145,7 +145,7 @@
      "answer": 1
     }
    ],
-   "quarter": null
+   "quarter": 2
   },
   {
    "id": "7-til-kosemshe",
@@ -289,7 +289,7 @@
      "answer": 0
     }
    ],
-   "quarter": null
+   "quarter": 2
   },
   {
    "id": "7-til-tuiyk-etistik",
@@ -431,7 +431,7 @@
      "answer": 0
     }
    ],
-   "quarter": null
+   "quarter": 2
   },
   {
    "id": "7-til-etis",
@@ -576,7 +576,7 @@
      "answer": 0
     }
    ],
-   "quarter": null
+   "quarter": 2
   },
   {
    "id": "7-til-etis-turleri",
@@ -731,7 +731,7 @@
      "answer": 1
     }
    ],
-   "quarter": null
+   "quarter": 2
   }
  ]
 }

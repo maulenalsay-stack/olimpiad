@@ -40,6 +40,28 @@ description: Әдеби шығарма, сабақ тақырыбы немесе
 Аулақ бол: `hyperrealistic, ultra detailed, 8k, masterpiece, perfect, flawless, trending on artstation` — бұл сөздер керісінше ЖИ көрінісін күшейтеді.
 Монтажда: барлық клипке бір түс (`booktrailer` 5-қадамы) — әр клип бөлек генерацияланғаны байқалмайды.
 
+## 5а. Модельдер бойынша (пайдаланушыда: Gemini Pro → Veo, SuperGrok → Grok Imagine)
+| Модель | Қашан | Промпт стилі |
+|---|---|---|
+| **Veo 3.x** (Gemini қосымшасы / Flow) — **басты** | Адамдар, эмоция, маңызды кадрлар; 8–10 с, 720p+ | Ұзын, кинолық сипаттама; камера, жарық, пленка; дыбысты сипатта ("Ambient sound only: wind, ..."). Gemini қосымшасында алдына "Create a video:" |
+| **Grok Imagine** — қосымша | Атмосфера, табиғат, көп нұсқа керек кадр, Veo бас тартқан кадр | Қысқарақ, нақты әрекет; 6 с |
+| **Kling** (қаласа) | Күрделі дене қимылы | Қысқа, бір әрекет |
+
+**Veo сынағынан сабақтар (2026-11):**
+- Қозғалысты анық сұра: `sliding fast down the slope, camera tracking alongside` — әйтпесе кейіпкер орнында тұрады.
+- Кезеңге жат нысандар шығады (электр бағаналары, қазіргі үйлер) → `1940s, no power lines, no modern buildings, no cars`.
+- "no dialogue" болса да күлкі/дыбыс шығуы мүмкін — мағыналы болса сақта, сөйлеу болса монтажда баяулат.
+- Veo сүзгісі қатаң: соғыс, жарақат, қару, жылаған бала — бас тартуы мүмкін. Жұмсарт ("thoughtful", "quiet", "looking into the distance") немесе Grok-қа бер.
+
+## 5б. Анимация стильдері (мультфильм, балаларға)
+Шынайылық ережелерінің (5-бөлім) орнына стиль паспортын қолдан — бір жобада бір стиль:
+- `stylized 3D animated family film look, soft rounded shapes, expressive eyes, warm pastel palette, soft global illumination`
+- `2D hand-drawn storybook illustration style, watercolor textures, gentle line art`
+- `claymation stop-motion look, handmade plasticine texture, miniature set`
+- `Kazakh ornament-inspired flat illustration, felt textures, shyrdak patterns`
+Белгілі студиялардың/мультфильмдердің атын, кейіпкерлерін промптқа жазба — жалпы стиль сипаттамасын қолдан.
+Кейіпкер тұрақтылығы: алдымен кейіпкердің эталон суреті → image-to-video (`ai-cartoon` скиллі).
+
 ## 6. Нәтиже
 - Кадр кестесі (қазақша) + әр кадрдың промпты (ағылшынша) бөлек көшіруге ыңғайлы блокта.
 - Клип файлдарын `01.mp4, 02.mp4...` деп атауды ұсын — кейін `booktrailer` скиллі ретін оңай анықтайды.

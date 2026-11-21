@@ -1,0 +1,17 @@
+{
+  "name": "tugan-olke-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "5–11 сынып қазақ тілі мен әдебиеті мұғаліміне көмекші платформа",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "express": "^4.21.2"
+  }
+}

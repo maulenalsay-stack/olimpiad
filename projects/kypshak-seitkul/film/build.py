@@ -38,7 +38,7 @@ def shot_html(s):
              f'data-duration="{L}" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>')
     extra = extra_js = ''
     if n == 1:
-        extra = ('<div id="s01-t" class="title"><div class="t0">Ыбырай Алтынсарин</div><div class="t1">Қыпшақ Сейітқұл</div></div>')
+        extra = ('<div id="s01-t" class="title"><div class="t0">Ыбырай Алтынсарин</div><div class="t1">Қыпшақ<br>Сейітқұл</div></div>')
         extra_js = ("tl.fromTo('#s01-t', {opacity:0, y:24}, {opacity:1, y:0, duration:1.0, ease:'expo.out'}, 0.2);"
                     f"tl.to('#s01-t', {{opacity:0, duration:.6, ease:'power2.in'}}, {L - 1.4});")
     if n == N:
@@ -49,9 +49,9 @@ def shot_html(s):
   <style>{FONTS}
 #root{{position:absolute;inset:0;overflow:hidden;background:#000;font-family:'Montserrat',sans-serif}}
 #root::after{{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%);pointer-events:none}}
-.title{{position:absolute;right:110px;top:330px;text-align:right;color:#F7EEDC;text-shadow:0 4px 30px rgba(0,0,0,.7);z-index:2}}
+.title{{position:absolute;right:90px;top:170px;text-align:right;color:#F7EEDC;text-shadow:0 4px 30px rgba(0,0,0,.7);z-index:2}}
 .title .t0{{font-family:'Lora',serif;font-style:italic;font-weight:500;font-size:48px;letter-spacing:.02em}}
-.title .t1{{font-weight:900;font-size:128px;letter-spacing:.04em;text-transform:uppercase;margin-top:6px}}
+.title .t1{{font-weight:900;font-size:96px;line-height:1.02;letter-spacing:.04em;text-transform:uppercase;margin-top:8px}}
 .moral{{position:absolute;left:120px;right:120px;top:140px;text-align:center;color:#F7EEDC;font-family:'Lora',serif;font-weight:700;font-size:64px;line-height:1.25;text-shadow:0 4px 30px rgba(0,0,0,.75);z-index:2}}
 </style>
   <div id="root" data-composition-id="{cid}" data-width="1920" data-height="1080">

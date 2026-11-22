@@ -30,15 +30,15 @@
 .title .t1{font-weight:900;font-size:104px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;margin-top:10px}
 </style>
   <div id="root" data-composition-id="s05c" data-width="1920" data-height="1080">
-    <video id="s05c-v" class="clip" src="assets/clips/c05.mp4" muted playsinline data-start="0" data-duration="7.73" data-playback-rate="0.775" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;transform-origin:45% 30%"></video>
+    <video id="s05c-v" class="clip" src="assets/clips/c05.mp4" muted playsinline data-start="0" data-duration="9.22" data-playback-rate="0.65" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;transform-origin:45% 30%"></video>
     
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo('#root', {opacity:0}, {opacity:1, duration:0.4, ease:'power1.inOut'}, 0);
-    tl.fromTo('#s05c-v', {scale:1.8}, {scale:1.89, duration:7.73, ease:'none'}, 0);
+    tl.fromTo('#s05c-v', {scale:1.8}, {scale:1.89, duration:9.22, ease:'none'}, 0);
     
-    tl.set({}, {}, 7.73);
+    tl.set({}, {}, 9.22);
     window.__timelines["s05c"] = tl;
   </script>
 </template>

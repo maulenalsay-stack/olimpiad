@@ -1,0 +1,62 @@
+<template>
+  <style>@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;src:url('assets/fonts/montserrat-400-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;src:url('assets/fonts/montserrat-400-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;src:url('assets/fonts/montserrat-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;src:url('assets/fonts/montserrat-500-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;src:url('assets/fonts/montserrat-500-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;src:url('assets/fonts/montserrat-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;src:url('assets/fonts/montserrat-700-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;src:url('assets/fonts/montserrat-700-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;src:url('assets/fonts/montserrat-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;src:url('assets/fonts/montserrat-800-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;src:url('assets/fonts/montserrat-800-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;src:url('assets/fonts/montserrat-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:900;src:url('assets/fonts/montserrat-900-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:900;src:url('assets/fonts/montserrat-900-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:900;src:url('assets/fonts/montserrat-900-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;src:url('assets/fonts/lora-500i-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;src:url('assets/fonts/lora-500i-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;src:url('assets/fonts/lora-500i-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;src:url('assets/fonts/lora-500-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;src:url('assets/fonts/lora-500-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;src:url('assets/fonts/lora-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:700;src:url('assets/fonts/lora-700-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:700;src:url('assets/fonts/lora-700-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:700;src:url('assets/fonts/lora-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+#root{position:absolute;inset:0}
+.cap{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);max-width:1600px;text-align:center;background:rgba(12,9,6,.68);color:#F6EBD3;padding:12px 28px;border-radius:10px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:36px;line-height:1.3}
+.cap.verse{font-family:'Lora',serif;font-style:italic;font-weight:600;font-size:46px;background:rgba(40,14,10,.72);border:2px solid rgba(232,176,74,.7)}
+.who{display:block;font-family:'Montserrat',sans-serif;font-style:normal;font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:#E8B04A;margin-bottom:4px}
+</style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-layout-allow-caption-zone>
+    <div class="clip cap" id="cap0" data-start="0.5" data-duration="2.27" data-track-index="0">1848 жылдың қоңыр күзі.</div>
+    <div class="clip cap" id="cap1" data-start="2.8" data-duration="4.36" data-track-index="0">Қырғыздың манабы Орманхан шешесіне ас берді.</div>
+    <div class="clip cap" id="cap2" data-start="8.09" data-duration="5.69" data-track-index="0">Асқа Тезек төре мен Бөлтірік шешен бастаған қазақтар жас ақын Сүйінбайды ала келді.</div>
+    <div class="clip cap" id="cap3" data-start="14.71" data-duration="4.33" data-track-index="0">Сүйінбай бауырлас қырғыз еліне сәлем беріп, асты құттықтады.</div>
+    <div class="clip cap" id="cap4" data-start="19.97" data-duration="4.49" data-track-index="0">Сол сәтте қомузын ала қырғыздың ақыны Қатаған қарғып тұрды.</div>
+    <div class="clip cap verse" id="cap5" data-start="25.64" data-duration="2.32" data-track-index="0"><span class="who">Қатаған</span>Ау, Сүйінбай, Сүйінбай,</div>
+    <div class="clip cap verse" id="cap6" data-start="27.99" data-duration="2.01" data-track-index="0"><span class="who">Қатаған</span>тоқтат енді сөзіңді!</div>
+    <div class="clip cap verse" id="cap7" data-start="30.03" data-duration="1.71" data-track-index="0"><span class="who">Қатаған</span>Ояйын ба көзіңді!</div>
+    <div class="clip cap verse" id="cap8" data-start="31.77" data-duration="2.11" data-track-index="0"><span class="who">Қатаған</span>Ақынмын деп ойлайсың,</div>
+    <div class="clip cap verse" id="cap9" data-start="33.91" data-duration="2.01" data-track-index="0"><span class="who">Қатаған</span>мен тұрғанда өзіңді!</div>
+    <div class="clip cap" id="cap10" data-start="37.25" data-duration="3.64" data-track-index="0">Қатаған қырғыздың көптігін, байлығын мақтады.</div>
+    <div class="clip cap" id="cap11" data-start="40.92" data-duration="1.85" data-track-index="0">Қазақ жағы үнсіз қалды.</div>
+    <div class="clip cap" id="cap12" data-start="42.79" data-duration="3.96" data-track-index="0">Сонда Бөлтірік шешен: «Сүйінжан, шығар даусыңды!»</div>
+    <div class="clip cap" id="cap13" data-start="46.79" data-duration="0.54" data-track-index="0">— деді.</div>
+    <div class="clip cap" id="cap14" data-start="48.26" data-duration="3.76" data-track-index="0">Сүйінбай бәйгеден оза шапқан жүйріктей толғап кетті.</div>
+    <div class="clip cap verse" id="cap15" data-start="53.2" data-duration="2.24" data-track-index="0"><span class="who">Сүйінбай</span>Топ бастаған бұлбұлмын,</div>
+    <div class="clip cap verse" id="cap16" data-start="55.46" data-duration="2.24" data-track-index="0"><span class="who">Сүйінбай</span>сөз бастаған жүйрікпін,</div>
+    <div class="clip cap verse" id="cap17" data-start="57.73" data-duration="2.24" data-track-index="0"><span class="who">Сүйінбай</span>судан шыққан сүйрікпін,</div>
+    <div class="clip cap verse" id="cap18" data-start="60.0" data-duration="2.43" data-track-index="0"><span class="who">Сүйінбай</span>бәйгеден озған дүлділмін!</div>
+    <div class="clip cap verse" id="cap19" data-start="62.46" data-duration="1.94" data-track-index="0"><span class="who">Сүйінбай</span>Есіңе сақта бүгінгі,</div>
+    <div class="clip cap verse" id="cap20" data-start="64.43" data-duration="2.24" data-track-index="0"><span class="who">Сүйінбай</span>қанатың сынған күніңді!</div>
+    <div class="clip cap" id="cap21" data-start="68.0" data-duration="4.02" data-track-index="0"><span class="who">Жантай</span>«Сүйінбай ботам! Сен жеңдің. Қатаған жеңілді.»</div>
+    <div class="clip cap" id="cap22" data-start="73.2" data-duration="2.72" data-track-index="0">Қара Бәйтік жеңімпазға сыйлық тартты.</div>
+    <div class="clip cap" id="cap23" data-start="75.95" data-duration="3.83" data-track-index="0">Бұл айтыс сөз өнерінің шыңы ретінде ел есінде қалды.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set({}, {}, 84.61);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

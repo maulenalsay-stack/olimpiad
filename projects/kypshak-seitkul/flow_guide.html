@@ -1,0 +1,143 @@
+<title>Қыпшақ Сейітқұл · Flow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: бір бағана, жоғарыда 3 қадам, сосын эталондар мен 10 кадр карточкалары, әрқайсысында «Көшіру» */
+:root{
+  --bg:#f6f2ea; --surface:#fffdf8; --fg:#2b241c; --muted:#6f6455; --line:#e3d9c8;
+  --accent:#a4572b; --accent-fg:#fffaf3; --chip:#efe5d3; --ok:#3f7a4a;
+  --display:'Lora',Georgia,serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1d1913; --surface:#26211a; --fg:#efe6d8; --muted:#b3a692; --line:#3a3228;
+  --accent:#e08a55; --accent-fg:#1d1913; --chip:#332b22; --ok:#7fc08a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d1913; --surface:#26211a; --fg:#efe6d8; --muted:#b3a692; --line:#3a3228;
+  --accent:#e08a55; --accent-fg:#1d1913; --chip:#332b22; --ok:#7fc08a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:24px;margin:0 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.facts span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:14px}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+ol.steps li{padding-left:4px}
+.note{background:var(--chip);border-radius:10px;padding:12px 14px;font-size:15px}
+.grid{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.num{font-family:var(--display);font-weight:700;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
+.ttl{font-weight:600;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;background:var(--chip);border-radius:6px;padding:2px 8px}
+.tag b{font-weight:600}
+.narr{color:var(--muted);font-size:15px;border-left:3px solid var(--line);padding-left:10px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:9.5em;overflow:auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:600 15px var(--body);background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+button.done{background:var(--ok)}
+.file{font-size:14px;color:var(--muted)}
+.file code{font-weight:600;color:var(--fg)}
+label.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted);margin-left:auto;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){button{transition:background .2s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Қыпшақ Сейітқұл</h1>
+    <p class="lead">Ыбырай Алтынсариннің әңгімесі бойынша 1 минуттық фильм. Бұл бетте Google Flow-ға керектің бәрі бар: әр промптты «Көшіру» батырмасымен алып, Flow-ға қоясыз.</p>
+    <div class="facts"><span>10 клип × 6 с ≈ 1 мин</span><span>16:9</span><span>Veo 3.1 Lite</span><span>≈ 100 Flow кредиті</span></div>
+  </header>
+
+  <section>
+    <h2>Қалай жасау керек</h2>
+    <ol class="steps">
+      <li><b>labs.google/flow</b> сайтын ашып, жаңа жоба (New project) жасаңыз.</li>
+      <li><b>1-қадам — эталон суреттер (5 дана).</b> Сурет жасау режимінде R1…R5 промпттарын кезекпен қойыңыз. Ұнаған нұсқасын сақтаңыз.</li>
+      <li><b>2-қадам — клиптер (10 дана).</b> <i>Ingredients to Video</i> режимін таңдаңыз, модель — <i>Veo 3.1 Lite</i>, ұзақтығы — <i>6 с</i>. Карточкадағы «Эталондар» тізіміндегі суреттерді қосып, промптты қойыңыз.</li>
+      <li><b>3-қадам — сақтау.</b> Әр клипті жүктеп алып, карточкада жазылған атпен (01.mp4 … 10.mp4) Google Drive-тағы <b>Kypshak Seitkul clips</b> папкасына салыңыз. Сосын маған «салдым» деп жазыңыз.</li>
+    </ol>
+  </section>
+  <p class="note">Клип ұнамаса — сол промптпен қайта жасаңыз. Ingredients режимі Lite-та болмаса, Veo 3.1 Fast таңдаңыз. Дыбыс керек емес: диктор мен музыканы монтажда мен қосамын. Белгіленген карточкалар осы құрылғыда есте қалады.</p>
+
+  <section>
+    <h2>1-қадам · Эталон суреттер</h2>
+    <div class="grid" id="refs"></div>
+  </section>
+
+  <section>
+    <h2>2-қадам · 10 клип</h2>
+    <div class="grid" id="shots"></div>
+  </section>
+</div>
+
+<script>
+const NEG = ' No text, no subtitles, no logos, no modern objects, no power lines, no fences, no cars, no dialogue, no speech, ambient sound only.';
+const S = 'white felt kalpak with black brim, dark brown chapan, short black beard';
+const REFS = [
+ ['R1','Сейітқұл','Character reference sheet, three full-body views side by side (front, three-quarter, side) on a plain light-grey background: Seyitkul, a 40-year-old Kazakh man, lean and sun-tanned, calm wise eyes, short black beard with a few grey hairs, dark brown quilted chapan robe with a wide leather belt, white felt kalpak hat with a black upturned brim, leather boots. Realistic 1830s Kazakh clothing, photographic, natural soft light, natural skin texture. No text, no logos.'],
+ ['R2','Ағасы','Character reference sheet, three full-body views side by side (front, three-quarter, side) on a plain light-grey background: a 45-year-old Kazakh man, stocky, harsh weathered face, thick black moustache, black chapan with a leather belt, fox-fur tymak hat, leather boots, holding a horse whip. Realistic 1830s Kazakh clothing, photographic, natural soft light. No text, no logos.'],
+ ['R3','Кедей ағайын','Group portrait of poor Kazakh families of the 1830s standing in front of old grey yurts with torn felt on a dry steppe: men in patched faded chapans, women in white kimeshek headdresses, barefoot children, an old man with a staff, two thin camels. Realistic, documentary feel, overcast soft daylight, muted earthy palette, 35mm film look. No text, no logos.'],
+ ['R4','Қабырға өзені','Wide landscape: the Kabyrga river in the Torgai steppe of Kazakhstan, a small winding river with reeds and willow bushes, green meadows, low rolling hills, wide open sky with soft clouds, late spring, golden morning light, no people, no buildings. Realistic, 35mm film look, muted natural colors. No text.'],
+ ['R5','Қорған-қоныс','Wide establishing view of a prosperous 1830s Kazakh farming settlement beside a small steppe river: many white yurts and a few flat-roofed mud-brick houses inside a high defensive wall built of cut turf sods with one wooden gate, irrigated wheat fields and a wooden water wheel outside the wall, herds of sheep and horses on the meadow, golden afternoon light. Realistic, 35mm film look, muted earthy palette. No text, no modern objects.'],
+];
+const ST = ' Cinematic historical drama, Kazakh steppe in the 1830s, shot on 35mm film, natural daylight, muted earthy palette, natural skin texture, dust in the air, natural film grain.';
+const SHOTS = [
+ ['Сейітқұл ойланады','R1, R3','Барымта заманында Қыпшақ Сейітқұл отыз үйлі кедей ағайынын қалай байытамын деп ойға қалды.',
+  'Medium close-up: Seyitkul, a 40-year-old Kazakh man, lean and sun-tanned, calm wise eyes, short black beard with a few grey hairs, dark brown quilted chapan robe with a wide leather belt, white felt kalpak hat with a black upturned brim, sits on a felt mat beside an old torn yurt at sunset, looking thoughtfully at the poor camp; barefoot children play in the background, out of focus. He slowly lifts his gaze toward the horizon. Static camera with slight handheld drift. Warm low sunlight.'],
+ ['Қабырға өзені','R1, R4','Ол Торғайдағы Қабырға өзенінің бойын жаңа мекен етіп таңдады.',
+  `Seyitkul (${S}) rides up a low hill, stops, dismounts and stands holding the reins, looking down at the Kabyrga river valley: a small winding river with reeds and willow bushes, green meadows, low hills. Camera starts behind him and slowly cranes up to reveal the valley. He smiles slightly. Golden morning light.`],
+ ['Ағасы қалады','R2','Барымтаны әдет еткен ағасы інісінің ақылына көнбей, ескі орнында қалды.',
+  'Medium wide shot on a dry yellow steppe: Seyitkul\'s elder brother, a 45-year-old stocky Kazakh man with a harsh weathered face, thick black moustache, black chapan and fox-fur tymak hat, sits on a dark horse with three other riders behind him; he shakes his head stubbornly, turns his horse around and rides away toward distant hazy mountains, dust rising. Harsh midday light. No weapons.'],
+ ['Арық қазу','R1, R3, R4','Сейітқұл кедейлерге кетпен беріп, жер тегістеп, арық қазып, егін екті.',
+  'Wide shot: Kazakh men in patched chapans and rolled-up sleeves dig a long shallow irrigation ditch with iron hoes from a small steppe river toward a flat field, others level the soil; Seyitkul works among them with a hoe. Women carry water in leather vessels. Slow dolly along the ditch. Bright soft daylight, mud, sweat on faces. No machines.'],
+ ['Орақ','R1, R3','Астықтың артығын көшпелі елге малға айырбастап, бай болды.',
+  'Wide shot of a ripe golden wheat field by a steppe river: Kazakh men and women in worn traditional clothes harvest with hand sickles and tie sheaves; Seyitkul in a white kalpak lifts a sheaf of wheat and looks at it with quiet satisfaction; children carry sheaves. Slow tracking through the wheat. Warm late-summer light, chaff in the air.'],
+ ['Ел өседі','R5','Мұны көрген жарлы-жақыбай қосылып, ел төрт жүз үйге таянды.',
+  'Very wide high-angle shot over a growing Kazakh farming settlement by a small steppe river: long lines of new families arrive from the open steppe with camels and carts, white yurts being raised among many others, green irrigated fields, herds of sheep and horses grazing. Slow crane movement. Soft afternoon light. No modern buildings, no roads.'],
+ ['Қорған','R1, R5','Адал еңбекпен тапқан дәулетті сақтау үшін шымнан қорған салдырып, қарауыл қойды.',
+  'Wide shot by the river: many Kazakh men build a high defensive wall from cut turf sods, stacking them layer by layer, a wooden gate frame stands; Seyitkul directs the work; mounted guards with long spears ride slowly along the finished part of the wall, herders drive sheep inside. Slow dolly along the wall. Soft daylight. No fighting.'],
+ ['Жәрмеңке','R1, R5','Жыл сайын қорғанда жәрмеңке болып, Сейітқұлдың елі жұрттан асқан бай болды.',
+  `Wide then medium shot inside a turf-walled settlement in autumn: a lively fair, nomads bring wool, hides and sheep, farmers exchange sacks of wheat and millet, merchants show colourful fabrics and copper kettles from Bukhara, children run between stalls; Seyitkul (${S}) walks through the crowd greeting people warmly. Handheld tracking. Warm autumn light. No signs.`],
+ ['Ағасының тағдыры','R2','Ал барымтамен бай боламын деген ағасы жат жерде қаза тапты.',
+  'Dusk on an empty dry steppe: a saddled dark horse stands alone without a rider, its reins hanging, wind moving its mane; a fox-fur tymak hat lies in the dry grass in the foreground, out of focus. Very slow push-in. Quiet, sad, gentle mood, nothing violent shown. Fading orange dusk light. No people, no blood, no weapons.'],
+ ['Финал','R1, R5','Ерінбей азаптанған адам бірнеше жылда түзеліп, халық қатарына қосылады.',
+  'Wide shot at golden sunset: Seyitkul, now with more grey in his beard (white kalpak, brown chapan), stands at the edge of wide golden wheat fields along a winding steppe river with several children beside him; behind them the prosperous turf-walled settlement with many white yurts and grazing herds; he puts a hand on a boy\'s shoulder and they look over the fields. Slow crane up and back. Warm golden backlight. Empty sky in the upper part for a title.'],
+];
+const KEY = 'seitkul-flow-done';
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function esc(s){ return s.replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function card(id, num, title, tags, narr, prompt, file){
+  const c = el('article','card');
+  const h = el('div','head'); h.append(el('span','num',num), el('span','ttl',esc(title))); c.append(h);
+  if (tags.length){ const m=el('div','meta'); tags.forEach(t=>m.append(el('span','tag',t))); c.append(m); }
+  if (narr) c.append(el('div','narr','Диктор: '+esc(narr)));
+  const pre = el('pre'); pre.textContent = prompt; c.append(pre);
+  const r = el('div','row'); const b = el('button',null,'Көшіру'); b.type='button';
+  b.addEventListener('click', ()=>{
+    const ok=()=>{ b.textContent='Көшірілді ✓'; b.classList.add('done'); setTimeout(()=>{b.textContent='Көшіру'; b.classList.remove('done');},1800); };
+    const fallback=()=>{ const s=window.getSelection(), rg=document.createRange(); rg.selectNodeContents(pre); s.removeAllRanges(); s.addRange(rg); b.textContent='Белгіленді — Ctrl+C басыңыз'; };
+    try { navigator.clipboard.writeText(prompt).then(ok, fallback); } catch(e){ fallback(); }
+  });
+  r.append(b);
+  if (file) r.append(el('span','file','Файл аты: <code>'+file+'</code>'));
+  const lab = el('label','chk'); const cb = el('input'); cb.type='checkbox'; cb.id='done-'+id; cb.checked=!!done[id];
+  cb.addEventListener('change', ()=>{ done[id]=cb.checked; save(); });
+  lab.append(cb, document.createTextNode('Жасалды')); r.append(lab);
+  c.append(r); return c;
+}
+const refs = document.getElementById('refs');
+REFS.forEach(([k,t,p])=> refs.append(card(k, k, t, ['Flow → сурет','16:9'], null, p, null)));
+const shots = document.getElementById('shots');
+SHOTS.forEach(([t,ing,narr,p],i)=>{
+  const n = String(i+1).padStart(2,'0');
+  shots.append(card('s'+n, n, t, ['<b>Эталондар:</b> '+ing,'6 с','Veo 3.1 Lite'], narr, p+ST+NEG, n+'.mp4'));
+});
+</script>

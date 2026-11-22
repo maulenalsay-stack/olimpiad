@@ -1,0 +1,65 @@
+<template>
+  <style>@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;src:url('assets/fonts/montserrat-400-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;src:url('assets/fonts/montserrat-400-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;src:url('assets/fonts/montserrat-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;src:url('assets/fonts/montserrat-500-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;src:url('assets/fonts/montserrat-500-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;src:url('assets/fonts/montserrat-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;src:url('assets/fonts/montserrat-700-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;src:url('assets/fonts/montserrat-700-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;src:url('assets/fonts/montserrat-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;src:url('assets/fonts/montserrat-800-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;src:url('assets/fonts/montserrat-800-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;src:url('assets/fonts/montserrat-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:900;src:url('assets/fonts/montserrat-900-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:900;src:url('assets/fonts/montserrat-900-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:900;src:url('assets/fonts/montserrat-900-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;src:url('assets/fonts/lora-500i-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;src:url('assets/fonts/lora-500i-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;src:url('assets/fonts/lora-500i-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;src:url('assets/fonts/lora-500-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;src:url('assets/fonts/lora-500-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;src:url('assets/fonts/lora-500-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:700;src:url('assets/fonts/lora-700-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:700;src:url('assets/fonts/lora-700-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:700;src:url('assets/fonts/lora-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+#root{position:absolute;inset:0}
+.cap{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);white-space:nowrap;background:rgba(20,12,10,.74);color:#F6EBD3;padding:12px 28px;border-radius:10px;font-family:'Montserrat',sans-serif;font-weight:600;font-size:36px}
+</style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-layout-allow-caption-zone>
+    <div class="clip cap" id="cap0" data-start="0.45" data-duration="2.05" data-track-index="0">Екінші тоқсан басталды.</div>
+    <div class="clip cap" id="cap1" data-start="2.35" data-duration="2.22" data-track-index="0">Сыныпқа жаңа оқушы келді.</div>
+    <div class="clip cap" id="cap2" data-start="6.05" data-duration="3.45" data-track-index="0">Мәулен ағай оны таныстырды: «Бұл — Ернар.</div>
+    <div class="clip cap" id="cap3" data-start="9.35" data-duration="2.65" data-track-index="0">Енді ол сендермен бірге оқиды».</div>
+    <div class="clip cap" id="cap4" data-start="12.9" data-duration="2.07" data-track-index="0">Айбар — сыныптың әзілқойы.</div>
+    <div class="clip cap" id="cap5" data-start="14.82" data-duration="2.67" data-track-index="0">Ол біреуді күлдірмей тұра алмайды.</div>
+    <div class="clip cap" id="cap6" data-start="18.5" data-duration="2.61" data-track-index="0">Ернардың үлкен көзілдірігін көріп,</div>
+    <div class="clip cap" id="cap7" data-start="20.96" data-duration="2.68" data-track-index="0">Айбар дәптерге күлкілі сурет салды.</div>
+    <div class="clip cap" id="cap8" data-start="24.54" data-duration="2.21" data-track-index="0">Сурет қолдан-қолға өтті.</div>
+    <div class="clip cap" id="cap9" data-start="26.6" data-duration="1.96" data-track-index="0">Бүкіл сынып ду күлді.</div>
+    <div class="clip cap" id="cap10" data-start="29.46" data-duration="4.12" data-track-index="0">Ернар суретті көрді де, үндемей басын төмен салды.</div>
+    <div class="clip cap" id="cap11" data-start="35.06" data-duration="1.87" data-track-index="0">Тек Дана күлген жоқ.</div>
+    <div class="clip cap" id="cap12" data-start="38.66" data-duration="4.02" data-track-index="0">Үзілісте Ернар ешкіммен сөйлеспей, жалғыз отырды.</div>
+    <div class="clip cap" id="cap13" data-start="44.26" data-duration="2.85" data-track-index="0">Айбар оның көзіндегі жасты көрді.</div>
+    <div class="clip cap" id="cap14" data-start="46.96" data-duration="2.44" data-track-index="0">Күлкі енді күлкілі емес еді.</div>
+    <div class="clip cap" id="cap15" data-start="50.3" data-duration="2.61" data-track-index="0">Дана: «Әзіл бәрін күлдіреді.</div>
+    <div class="clip cap" id="cap16" data-start="52.76" data-duration="3.57" data-track-index="0">Ал біреуді жылатса — ол мазақ», — деді.</div>
+    <div class="clip cap" id="cap17" data-start="57.23" data-duration="3.15" data-track-index="0">Сол кеші Айбар ұзақ ұйықтай алмады.</div>
+    <div class="clip cap" id="cap18" data-start="61.83" data-duration="4.28" data-track-index="0">Ертеңіне ол Ернарға келіп: «Кешір мені», — деді.</div>
+    <div class="clip cap" id="cap19" data-start="67.43" data-duration="2.48" data-track-index="0">Ернар үндемей блокнотын ашты.</div>
+    <div class="clip cap" id="cap20" data-start="69.76" data-duration="2.65" data-track-index="0">Ішінде ғажап суреттер бар екен.</div>
+    <div class="clip cap" id="cap21" data-start="73.31" data-duration="3.39" data-track-index="0">Енді бүкіл сынып оның өнеріне қызыға қарады.</div>
+    <div class="clip cap" id="cap22" data-start="77.91" data-duration="2.76" data-track-index="0">Үшеуі бірге сынып газетін шығарды.</div>
+    <div class="clip cap" id="cap23" data-start="80.52" data-duration="2.14" data-track-index="0">Бұл жолы бәрі бірге күлді.</div>
+    <div class="clip cap" id="cap24" data-start="83.56" data-duration="3.23" data-track-index="0">Мәулен ағай тақтаға Абайдың сөзін жазды.</div>
+    <div class="clip cap" id="cap25" data-start="88.16" data-duration="3.52" data-track-index="0">«Жігіттер, ойын арзан, күлкі қымбат».</div>
+    <div class="clip cap" id="cap26" data-start="91.53" data-duration="1.15" data-track-index="0">Ойнау оңай.</div>
+    <div class="clip cap" id="cap27" data-start="92.53" data-duration="3.33" data-track-index="0">Ал адамның көңілі — бәрінен қымбат.</div>
+    <div class="clip cap" id="cap28" data-start="96.76" data-duration="2.92" data-track-index="0">Ал сенің әзілің біреуді ренжітпей ме?</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set({}, {}, 103.91);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

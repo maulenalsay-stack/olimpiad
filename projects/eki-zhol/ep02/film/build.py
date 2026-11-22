@@ -33,7 +33,7 @@ shots, t = [], 0.0
 for n in range(1, len(SHOTS) + 1):
     sd, lab, col, kb = SHOTS[n]
     vo = f'assets/vo/v{n:02d}.mp3'; shutil.copy(f'../vo/v{n:02d}.mp3', vo)
-    fr = f'assets/frames/f{n:02d}.jpg'; shutil.copy(f'../frames/f{n:02d}.jpg', fr)
+    fr = f'assets/frames/f{n:02d}.jpg'; shutil.copy(f'../frames_hd/f{n:02d}.jpg', fr)
     vd = dur(vo)
     L = round(max(sd, LEAD + vd + TAIL), 2)
     clip = f'assets/clips/c{n:02d}.mp4'
@@ -43,8 +43,8 @@ for n in range(1, len(SHOTS) + 1):
     t += L - X
 T = round(t + X + 0.6, 2)   # соңғы кадр сәл ұзағырақ тұрады
 
-KB = {'in': ('1', '1.12', '0', '0'), 'out': ('1.12', '1', '0', '0'),
-      'left': ('1.08', '1.08', '40', '-40'), 'right': ('1.08', '1.08', '-40', '40')}
+KB = {'in': ('1', '1.05', '0', '0'), 'out': ('1.05', '1', '0', '0'),
+      'left': ('1.04', '1.04', '30', '-30'), 'right': ('1.04', '1.04', '-30', '30')}
 
 def shot_html(s):
     n = s['n']; cid = f's{n:02d}'

@@ -30,7 +30,7 @@ L = {
  'L4': 'a modern school library with white and light-wood shelves full of colorful books, a yellow accent wall, white tables, afternoon light',
  'L6': 'a school corridor with a wooden bench and lockers, soft daylight from windows',
 }
-RF = {'aibar': 'aibar_2.png', 'dana': 'dana_1.png', 'saule': 'teacher_1.png', 'ernar': 'ernar_1.png',
+RF = {'aibar': 'aibar_2.png', 'dana': 'dana_1.png', 'saule': 'teacher_1.jpg', 'ernar': 'ernar_1.jpg',
       'L1': 'school175/exterior.png', 'L2': 'school175/class_mountains.png', 'L3': 'L3_room_1.png', 'L4': 'school175/library.png', 'L6': 'L6_corridor_1.png'}
 
 # № : (кейіпкерлер, орын, кадр сипаттамасы)
@@ -89,7 +89,7 @@ def ernar():
                       f'Create a NEW character turnaround in exactly the same 3D style, materials, lighting and neutral light-grey background: '
                       f'{C["ernar"]}. Three full-body views side by side: front, three-quarter, side. He holds a small sketchbook. '
                       f'{STYLE}. {NEG}'}]
-    call(parts, f'{REF}/ernar_1.png')
+    call(parts, f'{REF}/ernar_1.jpg')
 
 def shot(n):
     chars, loc, desc = SHOTS[n]

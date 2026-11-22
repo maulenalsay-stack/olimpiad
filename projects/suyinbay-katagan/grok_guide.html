@@ -1,0 +1,142 @@
+<title>Сүйінбай мен Қатаған · Grok</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: бір бағана, жоғарыда 3 қадам, сосын эталондар мен 10 кадр карточкалары, әрқайсысында «Көшіру» */
+:root{
+  --bg:#f6f2ea; --surface:#fffdf8; --fg:#2b241c; --muted:#6f6455; --line:#e3d9c8;
+  --accent:#a4572b; --accent-fg:#fffaf3; --chip:#efe5d3; --ok:#3f7a4a;
+  --display:'Lora',Georgia,serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1d1913; --surface:#26211a; --fg:#efe6d8; --muted:#b3a692; --line:#3a3228;
+  --accent:#e08a55; --accent-fg:#1d1913; --chip:#332b22; --ok:#7fc08a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1d1913; --surface:#26211a; --fg:#efe6d8; --muted:#b3a692; --line:#3a3228;
+  --accent:#e08a55; --accent-fg:#1d1913; --chip:#332b22; --ok:#7fc08a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:24px;margin:0 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.facts span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:14px}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+ol.steps li{padding-left:4px}
+.note{background:var(--chip);border-radius:10px;padding:12px 14px;font-size:15px}
+.grid{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.num{font-family:var(--display);font-weight:700;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
+.ttl{font-weight:600;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;background:var(--chip);border-radius:6px;padding:2px 8px}
+.tag b{font-weight:600}
+.narr{color:var(--muted);font-size:15px;border-left:3px solid var(--line);padding-left:10px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:9.5em;overflow:auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:600 15px var(--body);background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+button.done{background:var(--ok)}
+.file{font-size:14px;color:var(--muted)}
+.file code{font-weight:600;color:var(--fg)}
+label.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted);margin-left:auto;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){button{transition:background .2s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Сүйінбай мен Қатаған</h1>
+    <p class="lead">XIX ғасырдағы қазақ пен қырғыз ақындарының атақты айтысы туралы 1 минуттық видео. Бұл бетте Grok Imagine-ге керектің бәрі бар: промптты «Көшіру» батырмасымен алып, Grok-қа қоясыз.</p>
+    <div class="facts"><span>10 клип × 6 с ≈ 1 мин</span><span>16:9</span><span>Grok Imagine</span><span>SuperGrok жазылымы</span></div>
+  </header>
+
+  <section>
+    <h2>Қалай жасау керек</h2>
+    <ol class="steps">
+      <li><b>Grok</b> қосымшасын (немесе grok.com) ашып, <b>Imagine</b> бөліміне кіріңіз.</li>
+      <li><b>1-қадам — эталон суреттер (3 дана).</b> R1, R2, R3 промпттарын кезекпен қойып, сурет жасаңыз. Ұнаған нұсқасын сақтаңыз (телефонға жүктеп алыңыз).</li>
+      <li><b>2-қадам — клиптер (10 дана).</b> Әр карточкада көрсетілген эталон суретті Grok-қа жүктеп (📎 / сурет қосу), промптты қойып, <b>видео</b> жасаңыз. Пішімі — 16:9 (көлденең). Ұзақтығы — 6 с.</li>
+      <li><b>3-қадам — сақтау.</b> Әр клипті карточкадағы атпен (01.mp4 … 10.mp4) Google Drive-тағы <b>Suyinbay Katagan clips</b> папкасына салып, папканы «сілтемесі бар кез келген адам» етіп ашыңыз. Маған «салдым» деп жазыңыз.</li>
+    </ol>
+  </section>
+  <p class="note">Клип ұнамаса — сол промптпен қайта жасаңыз. Дыбысы маңызды емес: диктор, домбыра әуені мен монтажды мен қосамын. Эталон сурет жүктеу мүмкін болмаса, промпттың өзі жеткілікті — онда кейіпкердің толық сипаттамасы бар. Белгіленген карточкалар осы құрылғыда есте қалады.</p>
+
+  <section>
+    <h2>1-қадам · Эталон суреттер</h2>
+    <div class="grid" id="refs"></div>
+  </section>
+
+  <section>
+    <h2>2-қадам · 10 клип</h2>
+    <div class="grid" id="shots"></div>
+  </section>
+</div>
+
+<script>
+const NEG = ' No text, no subtitles, no logos, no watermark, no modern objects, no power lines, no cars.';
+const ST = ' Cinematic historical drama, Central Asia in the mid-19th century, a mountain valley at the foot of snowy peaks, shot on 35mm film, natural light, muted earthy palette with touches of red and gold, natural skin texture, dust in the air, film grain.';
+const SU = 'Suyinbay, a 40-year-old Kazakh akyn (poet-singer), lean, sharp intelligent eyes, short black beard and moustache, black velvet chapan with gold embroidery, round Kazakh fur-trimmed borik hat, holding a two-string dombra';
+const KA = 'Katagan, a 55-year-old Kyrgyz akyn, broad-shouldered, proud weathered face, grey goatee, white felt Kyrgyz ak-kalpak hat with black brim, long dark-green chapan, holding a three-string komuz';
+const REFS = [
+ ['R1','Сүйінбай (қазақ ақыны)','Character reference portrait, waist-up, plain light-grey background: '+SU+'. Realistic 19th-century Kazakh clothing, photographic, soft natural light, natural skin texture. No text, no logos.'],
+ ['R2','Қатаған (қырғыз ақыны)','Character reference portrait, waist-up, plain light-grey background: '+KA+'. Realistic 19th-century Kyrgyz clothing, photographic, soft natural light, natural skin texture. No text, no logos.'],
+ ['R3','Айтыс алаңы','Wide establishing view of a large festive gathering (as) in a green mountain valley in the mid-19th century: many white yurts, horses tied in rows, hundreds of Kazakh and Kyrgyz people in traditional clothes sitting in a huge circle on carpets around an open space, respected white-bearded elders in the front row, snowy Tien Shan peaks behind, golden afternoon light. Realistic, 35mm film look. No text, no logos.'],
+];
+const SHOTS = [
+ ['Той алаңы','R3','XIX ғасырдың ортасы. Алатаудың етегінде үлкен ас өтіп жатыр. Қазақ пен қырғыз бір алаңға жиналды.',
+  'Slow aerial crane shot descending over a huge festive gathering in a green mountain valley: many white yurts, smoke from cooking fires, horsemen arriving, hundreds of Kazakh and Kyrgyz people gathering into a wide circle on carpets, snowy peaks behind.'],
+ ['Ел жиналды','R3','Ел күткен сәт — екі елдің ең мықты ақындары сөз сайысына шықпақ.',
+  'Medium wide shot of the crowd sitting in a circle on carpets: white-bearded elders in fur hats in the front row lean forward expectantly, women in white kimeshek headdresses and children behind them whisper and point toward the centre of the circle. Gentle handheld camera.'],
+ ['Қатаған шығады','R2','Алғашқы болып қырғыздың атақты ақыны Қатаған сөз бастады.',
+  'Medium shot: '+KA+', walks proudly into the centre of the circle, bows slightly to the elders, sits on a carpet and raises his komuz, looking confidently around the crowd. Camera slowly pushes in.'],
+ ['Қатаған жырлайды','R2','Ол өз елінің батырларын, байлығы мен жерін асқақтата жырлады.',
+  'Close-up: '+KA+', plays the komuz energetically and sings with passion, raising one hand toward the snowy mountains behind him, eyes shining with pride. Shallow depth of field, crowd blurred behind.'],
+ ['Қырғыздар қуанады','R3','Қырғыз жағы қошеметтеп, айтыс қыза түсті.',
+  'Medium shot of the Kyrgyz side of the crowd: men in white ak-kalpak hats laugh, nod and clap, an old man strokes his beard approvingly. Warm afternoon light, natural handheld camera.'],
+ ['Сүйінбай дайындалады','R1','Кезек қазақтың Сүйінбайына келді. Ол асықпай, домбырасын қолына алды.',
+  'Medium close-up: '+SU+', sits calmly on a carpet, slowly tunes his dombra, then lifts his gaze toward his opponent with a confident half-smile. Static camera with slight drift.'],
+ ['Сүйінбай жырлайды','R1','Сүйінбай ел бірлігін, батырлардың ерлігін, сөздің құдіретін жырлап, тапқыр жауап қатты.',
+  'Close-up: '+SU+', strums the dombra fast and sings powerfully, leaning forward, one hand rising in an expressive gesture, eyes burning with inspiration. Wind moves his chapan. Slow push-in.'],
+ ['Жұрт тамсанады','R3','Алқа топ тамсанып, ақсақалдар бас изеді.',
+  'Medium wide shot of the whole circle: elders nod slowly with respect, people from both sides exchange impressed glances, a boy in the front row stares wide-eyed with admiration. Golden light.'],
+ ['Құрмет','R1, R2','Айтыс — жеңіс пен жеңілістен бұрын, сөзге деген құрмет еді.',
+  'Medium two-shot in the centre of the circle: '+KA+' rises, puts his hand on his chest and bows respectfully to '+SU+', who stands and bows back; they clasp hands warmly. Crowd blurred behind.'],
+ ['Финал','R1, R2, R3','Сүйінбай мен Қатағанның айтысы — қазақ пен қырғыздың сөз өнеріндегі ортақ мұрасы.',
+  'Wide shot at golden sunset: the two akyns, the Kazakh with a dombra and the Kyrgyz with a komuz, sit side by side on a hill above the gathering, looking at the snowy peaks; yurts and campfires below. Slow crane up and back. Empty sky in the upper part for a title.'],
+];
+const KEY = 'suyinbay-katagan-grok-done';
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function esc(s){ return s.replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function card(id, num, title, tags, narr, prompt, file){
+  const c = el('article','card');
+  const h = el('div','head'); h.append(el('span','num',num), el('span','ttl',esc(title))); c.append(h);
+  if (tags.length){ const m=el('div','meta'); tags.forEach(t=>m.append(el('span','tag',t))); c.append(m); }
+  if (narr) c.append(el('div','narr','Диктор: '+esc(narr)));
+  const pre = el('pre'); pre.textContent = prompt; c.append(pre);
+  const r = el('div','row'); const b = el('button',null,'Көшіру'); b.type='button';
+  b.addEventListener('click', ()=>{
+    const ok=()=>{ b.textContent='Көшірілді ✓'; b.classList.add('done'); setTimeout(()=>{b.textContent='Көшіру'; b.classList.remove('done');},1800); };
+    const fallback=()=>{ const s=window.getSelection(), rg=document.createRange(); rg.selectNodeContents(pre); s.removeAllRanges(); s.addRange(rg); b.textContent='Белгіленді — Ctrl+C басыңыз'; };
+    try { navigator.clipboard.writeText(prompt).then(ok, fallback); } catch(e){ fallback(); }
+  });
+  r.append(b);
+  if (file) r.append(el('span','file','Файл аты: <code>'+file+'</code>'));
+  const lab = el('label','chk'); const cb = el('input'); cb.type='checkbox'; cb.id='done-'+id; cb.checked=!!done[id];
+  cb.addEventListener('change', ()=>{ done[id]=cb.checked; save(); });
+  lab.append(cb, document.createTextNode('Жасалды')); r.append(lab);
+  c.append(r); return c;
+}
+const refs = document.getElementById('refs');
+REFS.forEach(([k,t,p])=> refs.append(card(k, k, t, ['Grok Imagine → сурет','16:9'], null, p, null)));
+const shots = document.getElementById('shots');
+SHOTS.forEach(([t,ing,narr,p],i)=>{
+  const n = String(i+1).padStart(2,'0');
+  shots.append(card('s'+n, n, t, ['<b>Эталон сурет:</b> '+ing,'6 с','16:9'], narr, p+ST+NEG, n+'.mp4'));
+});
+</script>

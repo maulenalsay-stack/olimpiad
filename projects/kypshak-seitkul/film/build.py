@@ -49,7 +49,7 @@ def shot_html(s):
   <style>{FONTS}
 #root{{position:absolute;inset:0;overflow:hidden;background:#000;font-family:'Montserrat',sans-serif}}
 #root::after{{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%);pointer-events:none}}
-.title{{position:absolute;left:0;right:0;top:300px;text-align:center;color:#F7EEDC;text-shadow:0 4px 30px rgba(0,0,0,.7);z-index:2}}
+.title{{position:absolute;right:110px;top:330px;text-align:right;color:#F7EEDC;text-shadow:0 4px 30px rgba(0,0,0,.7);z-index:2}}
 .title .t0{{font-family:'Lora',serif;font-style:italic;font-weight:500;font-size:48px;letter-spacing:.02em}}
 .title .t1{{font-weight:900;font-size:128px;letter-spacing:.04em;text-transform:uppercase;margin-top:6px}}
 .moral{{position:absolute;left:120px;right:120px;top:140px;text-align:center;color:#F7EEDC;font-family:'Lora',serif;font-weight:700;font-size:64px;line-height:1.25;text-shadow:0 4px 30px rgba(0,0,0,.75);z-index:2}}
@@ -101,7 +101,13 @@ def chunks(t):
                 else: cur = (cur + ' ' + q).strip()
             if cur: out.append(cur)
         elif p: out.append(p)
-    return out
+    res = []                                  # әлі ұзын жолды сөз бойынша екіге бөлу
+    for c in out:
+        if len(c) > 56:
+            w = c.split(); best = min(range(1, len(w)), key=lambda i: abs(len(' '.join(w[:i])) - len(' '.join(w[i:]))))
+            res += [' '.join(w[:best]), ' '.join(w[best:])]
+        else: res.append(c)
+    return res
 subs = []
 for s in shots:
     cs = chunks(s['text']); tot = sum(len(c) for c in cs); t0 = s['start'] + LEAD

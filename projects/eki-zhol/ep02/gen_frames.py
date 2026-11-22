@@ -19,7 +19,7 @@ NEG = 'No text, no letters, no words, no subtitles, no logos, no watermarks anyw
 C = {
  'aibar': 'Aibar, a 12-year-old Kazakh boy, slim, short spiky black hair, confident grin, black-navy school blazer with a small maroon-and-gold shield emblem on the chest, white shirt, thin black tie, burgundy red backpack with a gold star keychain',
  'dana': 'Dana, a 12-year-old Kazakh girl, round face, long black hair in a single braid with a turquoise ribbon, round glasses, black-navy school vest with a small maroon-and-gold shield emblem on the chest over a white shirt, thin black tie, dark skirt, turquoise backpack',
- 'saule': 'the teacher (see teacher reference image): a young Kazakh man with short black hair, thin dark rectangular glasses and a friendly smile, dark navy suit jacket, white shirt, burgundy tie with a small gold tie clip',
+ 'saule': 'the teacher (see teacher reference image): a young Kazakh teacher with short black hair, thin dark rectangular glasses and a friendly smile, dark navy suit jacket, white shirt, burgundy tie with a small gold tie clip',
  'ernar': 'Ernar, a 12-year-old Kazakh boy, new student, small and thin, neatly combed short black hair with a side part, big round brown-framed glasses slightly too large for his face, shy gentle eyes, school blazer a little too big for him with a small maroon-and-gold shield emblem, white shirt, thin black tie, green backpack',
  'kids': 'Kazakh schoolchildren aged 12 in school uniforms: black-navy blazers or vests, white shirts, thin black ties',
 }

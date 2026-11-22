@@ -30,13 +30,13 @@
 .title .t1{font-weight:900;font-size:104px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;margin-top:10px}
 </style>
   <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
-    <video id="s01-v" class="clip" src="assets/clips/c01.mp4" muted playsinline data-start="0" data-duration="7.99" data-playback-rate="0.75" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
+    <video id="s01-v" class="clip" src="assets/clips/c01.mp4" muted playsinline data-start="0" data-duration="7.99" data-playback-rate="0.75" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;transform-origin:50% 50%"></video>
     <div id="s01-t" class="title"><div class="t0">1848 · Орманханның асы</div><div class="t1">Сүйінбай мен Қатаған<br>айтысы</div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     
-    tl.fromTo('#s01-v', {scale:1}, {scale:1.04, duration:7.99, ease:'none'}, 0);
+    tl.fromTo('#s01-v', {scale:1.0}, {scale:1.05, duration:7.99, ease:'none'}, 0);
     tl.fromTo('#s01-t', {opacity:0, y:24}, {opacity:1, y:0, duration:1.0, ease:'expo.out'}, 0.3);tl.to('#s01-t', {opacity:0, duration:.6, ease:'power2.in'}, 6.69);
     tl.set({}, {}, 7.99);
     window.__timelines["s01"] = tl;

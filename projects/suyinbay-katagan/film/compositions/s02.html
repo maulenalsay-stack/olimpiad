@@ -30,13 +30,13 @@
 .title .t1{font-weight:900;font-size:104px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;margin-top:10px}
 </style>
   <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
-    <video id="s02-v" class="clip" src="assets/clips/c02.mp4" muted playsinline data-start="0" data-duration="7.02" data-playback-rate="0.854" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
+    <video id="s02-v" class="clip" src="assets/clips/c02.mp4" muted playsinline data-start="0" data-duration="7.02" data-playback-rate="0.854" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;transform-origin:50% 50%"></video>
     
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo('#root', {opacity:0}, {opacity:1, duration:0.4, ease:'power1.inOut'}, 0);
-    tl.fromTo('#s02-v', {scale:1}, {scale:1.04, duration:7.02, ease:'none'}, 0);
+    tl.fromTo('#s02-v', {scale:1.0}, {scale:1.05, duration:7.02, ease:'none'}, 0);
     
     tl.set({}, {}, 7.02);
     window.__timelines["s02"] = tl;

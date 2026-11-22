@@ -14,11 +14,11 @@ GROUPS = [
  ([1], [1], ['1848 жылдың қоңыр күзі. Қырғыздың манабы Орманхан шешесіне ас берді.'], None),
  ([2], [2], ['Асқа Тезек төре мен Бөлтірік шешен бастаған қазақтар жас ақын Сүйінбайды ала келді.'], None),
  ([3], [3], ['Сүйінбай бауырлас қырғыз еліне сәлем беріп, асты құттықтады.'], None),
- ([4, 5], [4, 5], ['Сол сәтте қомузын ала қырғыздың ақыны Қатаған қарғып тұрды.',
-                   'Ау, Сүйінбай, Сүйінбай, | тоқтат енді сөзіңді! | Ояйын ба көзіңді! | Ақынмын деп ойлайсың, | мен тұрғанда өзіңді!'], 'Қатаған'),
+ ([4, 5, dict(c=1, z=1.7, fx=50, fy=60, id='b'), dict(c=5, z=1.8, fx=45, fy=30, id='c')], [4, 5],
+  ['Сол сәтте қомузын ала қырғыздың ақыны Қатаған қарғып тұрды.', '§REC'], 'Қатаған'),
  ([6], [6], ['Қатаған қырғыздың көптігін, байлығын мақтады. Қазақ жағы үнсіз қалды. Сонда Бөлтірік шешен: «Сүйінжан, шығар даусыңды!» — деді.'], None),
- ([7, 8], [7, 8], ['Сүйінбай бәйгеден оза шапқан жүйріктей толғап кетті.',
-                   'Топ бастаған бұлбұлмын, | сөз бастаған жүйрікпін, | судан шыққан сүйрікпін, | бәйгеден озған дүлділмін! | Есіңе сақта бүгінгі, | қанатың сынған күніңді!'], 'Сүйінбай'),
+ ([7, 8, dict(c=3, z=1.6, fx=45, fy=40, id='b'), dict(c=7, z=1.9, fx=55, fy=35, id='c'), dict(c=8, z=1.7, fx=30, fy=40, id='d')], [7, 8],
+  ['Сүйінбай бәйгеден оза шапқан жүйріктей толғап кетті.', '§REC'], 'Сүйінбай'),
  ([9], [9], ['«Сүйінбай ботам! Сен жеңдің. Қатаған жеңілді.»'], 'Жантай'),
  ([10], [10], ['Қара Бәйтік жеңімпазға сыйлық тартты. Бұл айтыс сөз өнерінің шыңы ретінде ел есінде қалды.'], None),
 ]
@@ -38,13 +38,18 @@ for shot_ids, vo_ids, texts, who in GROUPS:
     G = max(MIN_L * len(shot_ids), LEAD + sum(vds) + GAP * (len(vds) - 1) + TAIL)
     L = round(G / len(shot_ids), 2)
     g0 = t
-    for k, s in enumerate(shot_ids):
-        cd = dur(f'assets/clips/c{s:02d}.mp4')
-        shots.append(dict(n=s, start=round(t, 2), len=L, clip=f'assets/clips/c{s:02d}.mp4', rate=round(min(1.0, (cd - .05) / L), 3)))
+    for k, sp in enumerate(shot_ids):
+        sp = sp if isinstance(sp, dict) else dict(c=sp, z=1.0, fx=50, fy=50, id='')
+        cd = dur(f'assets/clips/c{sp["c"]:02d}.mp4')
+        shots.append(dict(n=sp['c'], cid=f's{sp["c"]:02d}{sp["id"]}', z=sp['z'], fx=sp['fx'], fy=sp['fy'], start=round(t, 2), len=L,
+                          clip=f'assets/clips/c{sp["c"]:02d}.mp4', rate=round(max(.5, min(1.0, (cd - .05) / L)), 3)))
         t += L - X if (k < len(shot_ids) - 1 or True) else L
     a = g0 + LEAD
     for v, vd, txt in zip(vo_ids, vds, texts):
         audios.append(dict(src=f'assets/vo/v{v:02d}.mp3', start=round(a, 2), dur=round(vd, 2)))
+        if txt == '§REC':   # нағыз айтыс жазбасы: тек кім айтып тұрғаны
+            subs.append(dict(start=round(a + .3, 2), dur=4.5, text='айтыстан үзінді', verse=True, who=who))
+            a += vd + GAP; continue
         is_verse = '|' in txt
         parts = [p.strip() for p in txt.split('|')] if is_verse else ([txt] if who else re.split(r'(?<=[.?!»])\s+', txt))
         parts = [p for p in parts if p]
@@ -58,13 +63,13 @@ for shot_ids, vo_ids, texts, who in GROUPS:
 END_START = round(t + X, 2); T = round(END_START + END_CARD, 2)
 
 def shot_html(s):
-    n, L = s['n'], s['len']; cid = f's{n:02d}'
+    n, L, cid = s['n'], s['len'], s['cid']
     extra = extra_js = ''
-    if n == 1:
+    if cid == 's01':
         extra = ('<div id="s01-t" class="title"><div class="t0">1848 · Орманханның асы</div><div class="t1">Сүйінбай мен Қатаған<br>айтысы</div></div>')
         extra_js = ("tl.fromTo('#s01-t', {opacity:0, y:24}, {opacity:1, y:0, duration:1.0, ease:'expo.out'}, 0.3);"
                     f"tl.to('#s01-t', {{opacity:0, duration:.6, ease:'power2.in'}}, {L - 1.3});")
-    fade = '' if n == 1 else f"tl.fromTo('#root', {{opacity:0}}, {{opacity:1, duration:{X}, ease:'power1.inOut'}}, 0);"
+    fade = '' if cid == 's01' else f"tl.fromTo('#root', {{opacity:0}}, {{opacity:1, duration:{X}, ease:'power1.inOut'}}, 0);"
     return f"""<template>
   <style>{FONTS}
 #root{{position:absolute;inset:0;overflow:hidden;background:#000;font-family:'Montserrat',sans-serif}}
@@ -74,20 +79,20 @@ def shot_html(s):
 .title .t1{{font-weight:900;font-size:104px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;margin-top:10px}}
 </style>
   <div id="root" data-composition-id="{cid}" data-width="1920" data-height="1080">
-    <video id="{cid}-v" class="clip" src="{s['clip']}" muted playsinline data-start="0" data-duration="{L}" data-playback-rate="{s['rate']}" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover"></video>
+    <video id="{cid}-v" class="clip" src="{s['clip']}" muted playsinline data-start="0" data-duration="{L}" data-playback-rate="{s['rate']}" data-track-index="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;transform-origin:{s['fx']}% {s['fy']}%"></video>
     {extra}
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
     {fade}
-    tl.fromTo('#{cid}-v', {{scale:1}}, {{scale:1.04, duration:{L}, ease:'none'}}, 0);
+    tl.fromTo('#{cid}-v', {{scale:{s['z']}}}, {{scale:{round(s['z'] * 1.05, 3)}, duration:{L}, ease:'none'}}, 0);
     {extra_js}
     tl.set({{}}, {{}}, {L});
     window.__timelines["{cid}"] = tl;
   </script>
 </template>
 """
-for s in shots: open(f'compositions/s{s["n"]:02d}.html', 'w').write(shot_html(s))
+for s in shots: open(f'compositions/{s["cid"]}.html', 'w').write(shot_html(s))
 
 open('compositions/endcard.html', 'w').write(f"""<template>
   <style>{FONTS}
@@ -98,7 +103,7 @@ open('compositions/endcard.html', 'w').write(f"""<template>
 </style>
   <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
     <div id="e-a" class="a">Ақындар айтысы · 1848</div><div id="e-b" class="b">Сүйінбай мен Қатаған</div>
-    <div id="e-c" class="c">Дереккөз: adebiportal.kz — Садық Смағұлов ақын Өмірзақтың аузынан жазып алған нұсқа</div>
+    <div id="e-c" class="c">Дереккөз: adebiportal.kz — Садық Смағұлов ақын Өмірзақтың аузынан жазып алған нұсқа<br>Айтыс жазбасы: «Асыл мұра» · Күй: «Ерке сылқым» («Алтын домбыра»)</div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
@@ -135,8 +140,8 @@ open('compositions/captions.html', 'w').write(f"""<template>
 """)
 
 hosts = '\n'.join(
-    f'      <div id="s{s["n"]:02d}" data-composition-id="s{s["n"]:02d}" data-composition-src="compositions/s{s["n"]:02d}.html" data-start="{s["start"]}" data-duration="{s["len"]}" '
-    f'data-track-index="{s["n"] % 2}" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:{s["n"]}"></div>' for s in shots)
+    f'      <div id="{s["cid"]}" data-composition-id="{s["cid"]}" data-composition-src="compositions/{s["cid"]}.html" data-start="{s["start"]}" data-duration="{s["len"]}" '
+    f'data-track-index="{i % 2}" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:{i + 1}"></div>' for i, s in enumerate(shots))
 auds = '\n'.join(f'      <audio id="vo{i:02d}" src="{a["src"]}" data-start="{a["start"]}" data-duration="{a["dur"]}" data-track-index="3" data-volume="1"></audio>' for i, a in enumerate(audios))
 open('index.html', 'w').write(f"""<!doctype html>
 <html lang="kk">
@@ -165,4 +170,4 @@ open('index.html', 'w').write(f"""<!doctype html>
 </html>
 """)
 json.dump(dict(T=T, shots=shots, audios=audios), open('timing.json', 'w'), indent=1, ensure_ascii=False)
-print('built', len(shots), 'shots; T =', T); [print(s['n'], s['start'], s['len'], s['rate']) for s in shots]
+print('built', len(shots), 'shots; T =', T); [print(s['cid'], s['start'], s['len'], s['rate']) for s in shots]

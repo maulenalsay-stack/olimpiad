@@ -59,7 +59,7 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut
     <ol class="steps">
       <li><b>Grok</b> қосымшасын (немесе grok.com) ашып, <b>Imagine</b> бөліміне кіріңіз.</li>
       <li><b>1-қадам — эталон суреттер (4 дана).</b> R1, R2, R3, R4 промпттарын кезекпен қойып, сурет жасаңыз. Ұнаған нұсқасын сақтаңыз (телефонға жүктеп алыңыз).</li>
-      <li><b>2-қадам — клиптер (10 дана).</b> Әр карточкада көрсетілген эталон суретті Grok-қа жүктеп (📎 / сурет қосу), промптты қойып, <b>видео</b> жасаңыз. Пішімі — 16:9 (көлденең). Ұзақтығы — 6 с.</li>
+      <li><b>2-қадам — клиптер (10 дана).</b> Әр карточкада көрсетілген эталон суретті Grok-қа жүктеп (📎 / сурет қосу), промптты қойып, <b>видео</b> жасаңыз. Пішімі — 16:9 (көлденең). Ұзақтығы — 6 с, ал «· 10 с» деп белгіленген 3 кадрды (05, 06, 08) мүмкін болса 10 с етіңіз. 🎤 белгісі — кейіпкердің өз дауысы (оны мен қосамын, Grok-та дыбыс керек емес).</li>
       <li><b>3-қадам — сақтау.</b> Әр клипті карточкадағы атпен (01.mp4 … 10.mp4) Google Drive-тағы <b>Suyinbay Katagan clips</b> папкасына салып, папканы «сілтемесі бар кез келген адам» етіп ашыңыз. Маған «салдым» деп жазыңыз.</li>
     </ol>
   </section>
@@ -91,21 +91,21 @@ const REFS = [
 const SHOTS = [
  ['Орманханның асы','R4','1848 жылдың қоңыр күзі. Қырғыздың манабы Орманхан шешесіне ас берді.',
   'Slow aerial crane shot descending over a huge memorial feast in an autumn mountain valley: many white yurts, smoke rising from cauldrons, horsemen arriving, hundreds of people gathering into a wide circle on carpets, golden-brown grass, snowy peaks behind.'],
- ['Қазақтар келеді','R3, R1','Асқа Тезек төре мен Бөлтірік шешен бастаған қазақтар келіп, жас ақын Сүйінбайды ала барды.',
+ ['Қазақтар келеді','R3, R1','Асқа Тезек төре мен Бөлтірік шешен бастаған қазақтар жас ақын Сүйінбайды ала келді.',
   'Wide tracking shot: a group of Kazakh horsemen in rich robes rides into the feast; at the front a white-bearded orator in a fox-fur hat, behind him a young akyn with a dombra slung on his back; Kyrgyz hosts stand up to greet them with hands on their chests.'],
- ['Сүйінбайдың сәлемі','R1, R4','Сүйінбай домбырасын қағып, бауырлас қырғыз еліне сәлем беріп, асты құттықтады.',
+ ['Сүйінбайдың сәлемі','R1, R4','Сүйінбай бауырлас қырғыз еліне сәлем беріп, асты құттықтады.',
   'Medium shot: '+SU+', sits on a carpet in the circle, bows his head respectfully with a hand on his chest, then strikes his dombra and begins to sing a greeting with a warm smile; elders listen. Slow push-in.'],
- ['Қатаған атып тұрады','R2, R4','Сол сәтте қырғыздың ақыны Қатаған қомузын ала қарғып тұрды.',
+ ['Қатаған атып тұрады','R2, R4','Сол сәтте қомузын ала қырғыздың ақыны Қатаған қарғып тұрды.',
   'Medium shot: '+KA+', suddenly springs up from behind the Kyrgyz elders, grips his komuz and strides into the centre of the circle with a fierce challenging look; the crowd turns toward him in surprise. Handheld camera.'],
- ['Қатағанның мақтаны','R2','Қатаған қырғыздың көптігін, байлығын, батырларын асқақтата мақтады.',
+ ['Қатағанның мақтаны','R2','🎤 ҚАТАҒАН (өз дауысы): «Ау, Сүйінбай, Сүйінбай, тоқтат енді сөзіңді! Ояйын ба көзіңді! Ақынмын деп ойлайсың, мен тұрғанда өзіңді!» · 10 с',
   'Close-up: '+KA+', plays the komuz wildly up and down and sings with fiery passion, face full of pride, pointing toward the crowd of Kyrgyz horsemen and the mountains, eyes blazing. Shallow depth of field.'],
- ['«Шығар даусыңды!»','R3, R1','Қазақ жағы үнсіз қалды. Сонда Бөлтірік шешен: «Сүйінжан, шығар даусыңды!» — деді.',
+ ['«Шығар даусыңды!»','R3, R1','Қатаған қырғыздың көптігін, байлығын мақтады. Қазақ жағы үнсіз қалды. Сонда Бөлтірік шешен: «Сүйінжан, шығар даусыңды!» — деді. · 10 с',
   'Medium shot on the Kazakh side of the circle: the Kazakh nobles sit silent and tense; the old white-bearded orator in a fox-fur hat leans to the young akyn beside him, grips his shoulder and urges him on; the young akyn lifts his dombra, eyes narrowing with resolve.'],
  ['Сүйінбай толғайды','R1','Сүйінбай бәйгеден оза шапқан жүйріктей толғап кетті.',
   'Close-up: '+SU+', strums the dombra fast and powerfully and sings with full voice, leaning forward, one hand rising in an expressive gesture, eyes burning with inspiration; wind moves his chapan. Slow push-in.'],
- ['Мақтанды басу','R1, R2, R4','Ол қазақтың ұлан-ғайыр жерін, үш жүздің руларын тізіп, Қатағанның мақтанын басты.',
+ ['Мақтанды басу','R1, R2, R4','🎤 СҮЙІНБАЙ (өз дауысы): «Топ бастаған бұлбұлмын, сөз бастаған жүйрікпін, судан шыққан сүйрікпін, бәйгеден озған дүлділмін! Есіңе сақта бүгінгі, қанатың сынған күніңді!» · 10 с (+ 7-кадр жалғасы)',
   'Medium wide shot of the circle: '+SU+' sings standing, sweeping his arm across the horizon; across the circle '+KA+' sits back down slowly, losing his confidence, looking at the ground; people on both sides murmur and exchange glances.'],
- ['Жантайдың үкімі','R3','Айтыстың соңында қырғыздың батыры Жантай: «Сүйінбай ботам! Сен жеңдің», — деді.',
+ ['Жантайдың үкімі','R3','🎤 ЖАНТАЙ (өз дауысы): «Сүйінбай ботам! Сен жеңдің. Қатаған жеңілді.»',
   'Medium shot: the Kyrgyz batyr Jantai, a broad grey-bearded elder in a white ak-kalpak and wolf-fur coat, rises from the front row, raises his hand and speaks firmly, declaring the winner; the crowd falls silent and then nods. Golden late-afternoon light.'],
  ['Сыйлық','R3, R1, R4','Қара Бәйтік жеңімпазға сыйлық тартты. Бұл айтыс сөз өнерінің шыңы ретінде ел есінде қалды.',
   'Wide shot at golden sunset: the Kyrgyz noble Kara Baitik leads a white horse with a golden saddle to the young Kazakh akyn holding his dombra; the akyn bows with a hand on his chest; the whole gathering stands, yurts and campfires behind, snowy peaks glowing pink. Slow crane up and back. Empty sky in the upper part for a title.'],

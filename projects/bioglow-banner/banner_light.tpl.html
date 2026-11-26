@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>BioGlow Forest — баннер 80×180</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Montserrat:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* 1px = 1 мм. 80×180 см + 3 мм bleed = 806×1806 */
+:root{--cream:#f4f0e3;--amber:#f3b23a;--glow:#86e3a6;--muted:#b7cdbf;--ink:#10261c}
+@page{size:806mm 1806mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:806px;height:1806px;background:#071a12}
+body{font-family:'Nunito',sans-serif;color:var(--cream);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:806px;height:1806px;overflow:hidden;
+  background:
+   radial-gradient(380px 300px at 82% 7%, rgba(243,178,58,.16), transparent 70%),
+   radial-gradient(520px 420px at 15% 55%, rgba(134,227,166,.10), transparent 70%),
+   linear-gradient(180deg,#0a2030 0%,#0c2a2a 22%,#0d2a1f 50%,#0b2418 80%,#071a12 100%)}
+.stars{position:absolute;left:0;top:0;width:806px;height:520px}
+.moon{position:absolute;right:70px;top:70px;width:96px;height:96px;border-radius:50%;
+  background:radial-gradient(circle at 38% 38%,#fff8de,#f3e2a8 60%,#d9c27e);}
+.moon:before{content:"";position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,.28),transparent)}
+.moon i{position:absolute;border-radius:50%;background:rgba(190,165,95,.35)}
+.foot{position:absolute;left:0;bottom:0;width:806px;height:170px}
+/* жақтау */
+.frame{position:absolute;inset:20px;border:2px solid rgba(243,178,58,.55);border-radius:26px;pointer-events:none}
+.frame:before{content:"";position:absolute;inset:7px;border:1px solid rgba(134,227,166,.25);border-radius:20px}
+.cn{position:absolute;width:46px;height:46px;border:5px solid var(--amber)}
+.cn.tl{left:12px;top:12px;border-right:0;border-bottom:0;border-radius:22px 0 0 0}
+.cn.tr{right:12px;top:12px;border-left:0;border-bottom:0;border-radius:0 22px 0 0}
+.cn.bl{left:12px;bottom:12px;border-right:0;border-top:0;border-radius:0 0 0 22px}
+.cn.br{right:12px;bottom:12px;border-left:0;border-top:0;border-radius:0 0 22px 0}
+
+.in{position:absolute;inset:0;padding:50px 50px 0}
+.school{display:inline-block;margin-bottom:12px;padding:9px 18px 10px;border:2px solid var(--amber);border-radius:30px;background:rgba(7,26,18,.55);font:800 19px/1.1 'Montserrat';color:var(--cream);letter-spacing:.01em}
+.kicker{display:inline-flex;gap:10px;align-items:center;font:800 17px/1 'Montserrat';letter-spacing:.12em;text-transform:uppercase;color:var(--glow)}
+.kicker b{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+h1{margin-top:16px;font:900 100px/.9 'Unbounded';letter-spacing:-.04em;color:var(--cream)}
+h1 .g{color:var(--glow)}
+h1 .f{display:block;color:var(--amber)}
+.sub{position:relative;z-index:2;margin-top:20px;display:inline-block;background:var(--cream);color:var(--ink);font:800 29px/1.15 'Montserrat';
+  padding:14px 24px 15px;border-radius:14px;transform:rotate(-1.2deg);box-shadow:8px 8px 0 var(--amber)}
+
+.scene{display:block;width:806px;height:270px;margin:-16px -50px 0;position:relative;z-index:0}
+
+/* полароид коллаж */
+.collage{position:relative;height:464px;margin-top:14px}
+.pol{position:absolute;background:#f7f3e8;padding:9px;border-radius:4px;box-shadow:0 14px 28px rgba(0,0,0,.5)}
+.pol img{display:block;width:100%;object-fit:cover}
+.pol .cap{font:900 19px/1 'Nunito';color:#1d3327;text-align:center;padding:12px 0 3px}
+.tape{position:absolute;top:-14px;left:50%;width:92px;height:26px;margin-left:-46px;background:rgba(243,178,58,.78);transform:rotate(-4deg)}
+.a{left:0;top:4px;width:432px;transform:rotate(-2.2deg)} .a img{height:264px}
+.b{left:452px;top:16px;width:254px;transform:rotate(3deg)} .b img{height:176px}
+.c{left:0;top:326px;width:226px;transform:rotate(2.5deg)} .c img{height:132px}
+.d{left:240px;top:334px;width:226px;transform:rotate(-2deg)} .d img{height:132px}
+.e{left:480px;top:324px;width:226px;transform:rotate(2deg)} .e img{height:132px}
+.badge{position:absolute;left:520px;top:206px;width:132px;height:132px;border-radius:50%;background:var(--amber);color:var(--ink);
+  display:grid;place-items:center;text-align:center;font:900 16px/1.15 'Montserrat';transform:rotate(-10deg);z-index:5;
+  border:4px dashed rgba(16,38,28,.55);outline:6px solid var(--amber)}
+
+/* мақсат */
+.goal{position:relative;margin-top:24px;padding:24px 28px 20px;border-radius:20px;background:rgba(134,227,166,.08);border:2px solid rgba(134,227,166,.35)}
+.goal .lab{position:absolute;left:26px;top:-17px;background:var(--glow);color:var(--ink);font:800 16px/1 'Montserrat';letter-spacing:.1em;padding:9px 16px;border-radius:30px}
+.goal p{font:700 24px/1.34 'Nunito'}
+.goal strong{color:var(--amber);font-weight:900}
+
+/* қалай жұмыс істейді */
+.h2{margin-top:22px;text-align:center;font:800 26px/1 'Montserrat';color:var(--cream)}
+.h2 span{color:var(--amber)}
+.flow{position:relative;margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr)}
+.flow:before{content:"";position:absolute;left:12%;right:12%;top:52px;border-top:4px dashed var(--amber);opacity:.8}
+.st{position:relative;text-align:center}
+.ci{width:104px;height:104px;margin:0 auto;border-radius:50%;background:#0b2219;border:4px solid var(--glow);display:grid;place-items:center;
+  box-shadow:0 0 0 8px rgba(134,227,166,.12),0 0 0 16px rgba(134,227,166,.05)}
+.ci svg{width:58px;height:58px;stroke:var(--cream);fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.ci .y{stroke:var(--amber)}
+.n{position:absolute;left:50%;top:-6px;margin-left:26px;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--ink);font:900 16px/34px 'Montserrat'}
+.st b{display:block;margin-top:14px;font:800 20px/1.1 'Montserrat'}
+.st small{display:block;margin-top:5px;font:700 15px/1.2 'Nunito';white-space:nowrap;color:var(--muted)}
+
+/* көрсеткіштер */
+.mets{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mt{background:var(--cream);color:var(--ink);border-radius:18px;padding:12px 8px 12px;text-align:center;position:relative}
+.mt svg{width:40px;height:40px;stroke:#10261c;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mt svg .y{stroke:#d8901a}
+.mt b{display:block;margin-top:6px;font:800 16px/1.18 'Montserrat'}
+.mt:first-child:before{content:"Тәжірибеде тексеріледі";position:absolute;left:0;top:-30px;white-space:nowrap;font:800 15px/1 'Montserrat';letter-spacing:.1em;text-transform:uppercase;color:var(--glow)}
+
+/* ===== АШЫҚ (КҮНДІЗГІ) НҰСҚА ===== */
+:root{--ink:#12301f;--green:#1f8f4e;--amber:#f2a516;--amberD:#c97800}
+html,body{background:#eef5e6}
+body{color:var(--ink)}
+.page{background:
+   radial-gradient(420px 340px at 84% 6%, rgba(255,205,90,.45), transparent 70%),
+   radial-gradient(520px 420px at 10% 58%, rgba(120,200,140,.18), transparent 70%),
+   linear-gradient(180deg,#bfe3f1 0%,#dff0f0 18%,#f6f3e6 42%,#f3f5e6 70%,#e1efd6 100%)}
+.moon{background:radial-gradient(circle at 40% 40%,#fff3b0,#ffcf3f 55%,#f4a91a);width:104px;height:104px;right:64px;top:64px}
+.moon:before{inset:-70px;background:radial-gradient(closest-side,rgba(255,200,60,.45),transparent)}
+.moon i{display:none}
+.frame{border-color:rgba(242,165,22,.8)}
+.frame:before{border-color:rgba(31,143,78,.35)}
+.school{background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(242,165,22,.5)}
+.kicker{color:var(--green)}
+h1{color:var(--ink)}
+h1 .g{color:#24a85c}
+h1 .f{color:var(--amber);text-shadow:5px 5px 0 var(--ink)}
+.sub{background:var(--ink);color:#fff;box-shadow:8px 8px 0 var(--amber)}
+.pol{background:#fff;box-shadow:0 12px 24px rgba(20,50,30,.25)}
+.goal{background:rgba(255,255,255,.8);border-color:rgba(31,143,78,.55)}
+.goal .lab{background:var(--green);color:#fff}
+.goal strong{color:var(--amberD)}
+.h2{color:var(--ink)} .h2 span{color:var(--amberD)}
+.ci{background:#fff;border-color:var(--green);box-shadow:0 0 0 8px rgba(31,143,78,.14),0 0 0 16px rgba(31,143,78,.06)}
+.ci svg{stroke:var(--ink)} .ci .y{stroke:#e89a10}
+.st small{color:#4a6655}
+.mt{background:var(--green);color:#fff}
+.mt svg{stroke:#fff} .mt svg .y{stroke:#ffd06a}
+.mt:first-child:before{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="page">
+  {{STARS}}
+  <div class="moon"><i style="left:22px;top:30px;width:16px;height:16px"></i><i style="left:54px;top:52px;width:11px;height:11px"></i><i style="left:44px;top:20px;width:8px;height:8px"></i></div>
+  {{FOOT}}
+  <div class="frame"></div>
+  <div class="cn tl"></div><div class="cn tr"></div><div class="cn bl"></div><div class="cn br"></div>
+
+  <div class="in">
+    <div class="school">«Көкөзек ауылындағы жайлы мектеп» КММ</div><br>
+    <div class="kicker">Экология <b></b> Робототехника <b></b> Arduino</div>
+    <h1>Bio<span class="g">Glow</span><span class="f">Forest</span></h1>
+    <div class="sub">Орман жолдарындағы<br>ақылды ескерту жүйесі</div>
+
+    {{SCENE}}
+
+    <div class="collage">
+      <div class="pol a"><div class="tape"></div><img src="img/model_hq.jpg" style="object-position:50% 72%" alt=""><div class="cap">Біздің макет: орман · өзен · жол</div></div>
+      <div class="pol b"><div class="tape" style="transform:rotate(5deg)"></div><img src="img/team_hq.jpg" style="object-position:46% 60%" alt=""></div>
+      <div class="badge">Күн<br>қуатымен<br>жұмыс<br>істейді</div>
+      <div class="pol c"><img src="img/process_hq.jpg" style="object-position:55% 55%" alt=""></div>
+      <div class="pol d"><div class="tape" style="transform:rotate(-2deg)"></div><img src="img/robot_hq.jpg" style="object-position:60% 50%" alt=""></div>
+      <div class="pol e"><img src="img/code_hq.jpg" style="object-position:40% 50%" alt=""></div>
+    </div>
+
+    <div class="goal"><span class="lab">МАҚСАТ</span>
+      <p>Жолға жақындаған жануарды <strong>автоматты анықтап</strong>, жүргізушіге <strong>дер кезінде ескерту</strong> беретін Arduino жүйесін жасау.</p>
+    </div>
+
+    <div class="h2">Жүйе <span>қалай</span> жұмыс істейді?</div>
+    <div class="flow">
+      <div class="st"><div class="ci"><svg viewBox="0 0 64 64"><circle cx="18" cy="32" r="7"/><path class="y" d="M30 22a14 14 0 0 1 0 20M38 15a24 24 0 0 1 0 34M46 8a34 34 0 0 1 0 48"/></svg></div><span class="n">1</span><b>Сенсор</b><small>жануарды анықтайды</small></div>
+      <div class="st"><div class="ci"><svg viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32" rx="4"/><rect class="y" x="25" y="25" width="14" height="14" rx="2"/><path d="M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8"/></svg></div><span class="n">2</span><b>Arduino</b><small>сигналды өңдейді</small></div>
+      <div class="st"><div class="ci"><svg viewBox="0 0 64 64"><path class="y" d="M32 7 59 54H5Z"/><path d="M32 24v14M32 46v.5"/></svg></div><span class="n">3</span><b>Белгі</b><small>жүргізушіні ескертеді</small></div>
+      <div class="st"><div class="ci"><svg viewBox="0 0 64 64"><circle class="y" cx="48" cy="13" r="6"/><path class="y" d="M48 2v2M59 13h-2M56 5l-1.5 1.5"/><path d="M8 26h36l-6 22H2Z M14 26l-6 22M26 26l-6 22M38 26l-6 22M5 37h36"/><path d="M22 48v10M14 58h16"/></svg></div><span class="n">4</span><b>Күн панелі</b><small>қуат береді</small></div>
+    </div>
+
+    <div class="mets">
+      <div class="mt"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle class="y" cx="24" cy="24" r="3"/></svg><b>Анықтау сенімділігі</b></div>
+      <div class="mt"><svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="16"/><path d="M20 5h8M24 5v6"/><path class="y" d="M24 27V17M24 27l7 5"/></svg><b>Реакция уақыты</b></div>
+      <div class="mt"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="32" height="20" rx="3"/><path d="M38 21h4v6h-4"/><path class="y" d="M24 17l-6 8h6l-3 7"/></svg><b>Энергия шығыны</b></div>
+      <div class="mt"><svg viewBox="0 0 48 48"><path d="M10 38C10 20 22 8 40 8c0 18-12 30-30 30Z"/><path class="y" d="M10 38L30 18"/></svg><b>Табиғатқа әсері</b></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

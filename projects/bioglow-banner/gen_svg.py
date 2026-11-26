@@ -87,7 +87,35 @@ footer=f'''<svg class="foot" viewBox="0 0 806 230" xmlns="http://www.w3.org/2000
 </svg>'''
 skystars=f'<svg class="stars" viewBox="0 0 806 520">{stars(90,520)}<defs><radialGradient id="flyS"><stop offset="0" stop-color="#e9f78a" stop-opacity=".7"/><stop offset="1" stop-color="#e9f78a" stop-opacity="0"/></radialGradient></defs>{flies(10,0,806,0,520).replace("url(#fly)","url(#flyS)")}</svg>'
 
-tpl=open('./banner.tpl.html').read()
+import sys
+LIGHT=len(sys.argv)>1 and sys.argv[1]=='light'
+if LIGHT:
+    import re as _re
+    def leaves(n,x0,x1,y0,y1):
+        o=[]
+        for _ in range(n):
+            x=random.uniform(x0,x1); y=random.uniform(y0,y1); r=random.uniform(5,9); a=random.uniform(0,180)
+            c=random.choice(['#6cbf5a','#9bcf4e','#f2b23a','#4fa866'])
+            o.append(f'<g transform="translate({x:.1f} {y:.1f}) rotate({a:.0f})"><path d="M0 {-r} C{r*.8} {-r*.4} {r*.8} {r*.4} 0 {r} C{-r*.8} {r*.4} {-r*.8} {-r*.4} 0 {-r}Z" fill="{c}" opacity=".85"/><path d="M0 {-r} V{r}" stroke="#2d6b3a" stroke-width=".8" opacity=".5"/></g>')
+        return ''.join(o)
+    def kill_flies(t):
+        return _re.sub(r'<circle cx="[^"]+" cy="[^"]+" r="[^"]+" fill="url\(#fly2?S?\)"/><circle cx="[^"]+" cy="[^"]+" r="[^"]+" fill="#f7f3c8"/>','',t)
+    rep={'#123a2c':'#5daa6e','#0c2b20':'#3f8c55','#0c2a1e':'#3f8c55','#103526':'#79bf83','#081c14':'#4c9a5f',
+         '#86e3a6':'#e8960f','#7fe3a0':'#5fd08a'}
+    for k,v in rep.items():
+        scene=scene.replace(k,v); footer=footer.replace(k,v)
+    scene=scene.replace('stroke="#9ff2b0" stroke-width="12" opacity=".14"','stroke="#fff" stroke-width="16" opacity=".55"')
+    scene=scene.replace('stroke="#9ff2b0" stroke-width="6" opacity=".22"','stroke="#0f5a2e" stroke-width="8" opacity="1"')
+    scene=scene.replace('stroke="#d8ffe0" stroke-width="2.8"','stroke="#fff" stroke-width="3.4"').replace('fill="#d8ffe0"','fill="#0f5a2e"')
+    scene=scene.replace('<ellipse cx="250" cy="170" rx="120" ry="90" fill="url(#deerglow)"/>','<ellipse cx="250" cy="170" rx="120" ry="90" fill="url(#deerglow)"/><ellipse cx="252" cy="160" rx="92" ry="78" fill="#fff" opacity=".35"/>')
+    scene=kill_flies(scene)+''; footer=kill_flies(footer)
+    scene=scene.replace('</svg>',leaves(8,0,806,40,190)+'</svg>')
+    footer=footer.replace('</svg>',leaves(8,0,806,30,120)+'</svg>')
+    def cloud(x,y,s):
+        return f'<g transform="translate({x} {y}) scale({s})" fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="46" ry="20"/><ellipse cx="-22" cy="-10" rx="24" ry="20"/><ellipse cx="14" cy="-18" rx="28" ry="24"/><ellipse cx="38" cy="-4" rx="20" ry="15"/></g>'
+    skystars='<svg class="stars" viewBox="0 0 806 520">'+cloud(560,230,1.1)+cloud(700,330,.8)+cloud(470,120,.6)+cloud(90,300,.55)+'</svg>'
+
+tpl=open('./banner_light.tpl.html' if LIGHT else './banner.tpl.html').read()
 out=tpl.replace('{{SCENE}}',scene).replace('{{FOOT}}',footer).replace('{{STARS}}',skystars)
-open('./banner.html','w').write(out)
+open('./banner_light.html' if LIGHT else './banner.html','w').write(out)
 print('ok')

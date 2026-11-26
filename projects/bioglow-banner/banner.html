@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>BioGlow Forest — баннер 80×180</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Nunito:wght@500;600;700;800&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+<style>
+/* 1px = 1 мм. Беті 80×180 см + әр жақтан 3 мм bleed = 806×1806 */
+:root{
+  --bg:#0d2a1f; --bg2:#113626; --cream:#f4f0e3; --muted:#b9cbb9;
+  --amber:#f3b23a; --leaf:#86c98a; --line:rgba(244,240,227,.18);
+}
+@page{size:806mm 1806mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:806px;height:1806px;background:var(--bg)}
+body{font-family:'Nunito',sans-serif;color:var(--cream);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:806px;height:1806px;overflow:hidden;
+  background:
+    radial-gradient(520px 420px at 85% 6%, rgba(134,201,138,.16), transparent 70%),
+    radial-gradient(600px 500px at 0% 62%, rgba(243,178,58,.07), transparent 70%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);}
+.in{position:absolute;inset:0;padding:46px 48px 44px}
+
+/* жоғарғы жолақ */
+.top{display:flex;justify-content:space-between;align-items:center;font:700 17px/1.2 'Montserrat';
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:18px;border-bottom:2px solid var(--line)}
+.top b{color:var(--amber);font-weight:800}
+
+/* тақырып */
+.kicker{margin-top:30px;font:800 22px/1 'Montserrat';letter-spacing:.2em;text-transform:uppercase;color:var(--leaf)}
+h1{margin-top:12px;font:900 122px/.88 'Montserrat';letter-spacing:-.035em}
+h1 span{color:var(--amber)}
+.sub{margin-top:16px;font:700 36px/1.15 'Montserrat';max-width:690px}
+
+/* басты фото */
+.hero{margin-top:28px;height:400px;display:grid;grid-template-columns:1.75fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.hero>div{position:relative;border-radius:18px;overflow:hidden}
+.hero .big{grid-row:1/3}
+.hero img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:20px;bottom:20px;background:var(--amber);color:#1b1a10;
+  font:800 19px/1 'Montserrat';padding:12px 18px;border-radius:10px;letter-spacing:.02em}
+
+/* мақсат */
+.sec{margin-top:26px}
+.h2{display:flex;align-items:center;gap:14px;font:800 26px/1 'Montserrat';letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.h2:after{content:"";flex:1;height:2px;background:var(--line)}
+.goal{margin-top:14px;font:600 26px/1.34 'Nunito'}
+.goal strong{color:var(--leaf);font-weight:800}
+
+/* қалай жұмыс істейді */
+.flow{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.step{background:rgba(244,240,227,.06);border:2px solid var(--line);border-radius:18px;padding:16px 12px 14px;text-align:center;position:relative}
+.step:not(:last-child):after{content:"";position:absolute;right:-13px;top:48px;width:12px;height:12px;
+  border-top:3px solid var(--amber);border-right:3px solid var(--amber);transform:rotate(45deg);z-index:2}
+.ic{width:62px;height:62px;margin:0 auto 8px}
+.ic svg{width:100%;height:100%;stroke:var(--cream);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ic .a{stroke:var(--amber)}
+.num{font:900 15px/1 'Montserrat';color:var(--amber);letter-spacing:.12em}
+.st{margin-top:7px;font:800 21px/1.15 'Montserrat'}
+.sd{margin-top:5px;font:600 16px/1.25 'Nunito';color:var(--muted)}
+
+/* көрсеткіштер */
+.metrics{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.m{display:flex;gap:16px;align-items:center;padding:12px 18px;border-radius:16px;background:var(--cream);color:#12301f}
+.m i{flex:none;width:52px;height:52px;border-radius:50%;background:#12301f;color:var(--amber);
+  display:grid;place-items:center;font:900 22px/1 'Montserrat';font-style:normal}
+.m b{display:block;font:800 20px/1.1 'Montserrat'}
+.m small{display:block;margin-top:4px;font:600 16px/1.25 'Nunito';color:#3e5a48}
+
+/* фотолар + авторлар */
+.photos{margin-top:30px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;height:230px}
+.photos div{border-radius:18px;overflow:hidden}
+.photos img{width:100%;height:100%;object-fit:cover}
+.team{margin-top:26px;padding-top:16px;border-top:2px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px;font:600 19px/1.35 'Nunito'}
+.team .l{font:800 15px/1 'Montserrat';letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.ph{color:var(--muted);border-bottom:2px dashed rgba(243,178,58,.55)}
+</style>
+</head>
+<body>
+<div class="page"><div class="in">
+
+  <div class="top"><span>[Мектеп атауы]</span><b>Ғылыми жоба · 2026</b></div>
+
+  <div class="kicker">Экология · Робототехника</div>
+  <h1>BioGlow<br><span>Forest</span></h1>
+  <p class="sub">Орман жолдарындағы ақылды ескерту жүйесі</p>
+
+  <div class="hero">
+    <div class="big"><img src="img/model.jpg" style="object-position:50% 70%" alt=""><div class="tag">Жүйенің макеті: орман, өзен, жол</div></div>
+    <div><img src="img/team.jpg" style="object-position:50% 50%;transform:scale(1.45);transform-origin:52% 52%" alt=""></div>
+    <div><img src="img/process.jpg" style="object-position:55% 60%;transform:scale(1.4);transform-origin:52% 50%" alt=""></div>
+  </div>
+
+  <div class="sec">
+    <div class="h2">Мақсаты</div>
+    <p class="goal">Орман маңындағы жолға жақындаған нысанды <strong>автоматты анықтап</strong>, жүргізушіге <strong>ескерту беретін</strong> Arduino жүйесінің прототипін әзірлеу.</p>
+  </div>
+
+  <div class="sec">
+    <div class="h2">Қалай жұмыс істейді</div>
+    <div class="flow">
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 64 64"><circle cx="18" cy="32" r="7"/><path class="a" d="M30 22a14 14 0 0 1 0 20M38 15a24 24 0 0 1 0 34M46 8a34 34 0 0 1 0 48"/></svg></div>
+        <div class="num">01</div><div class="st">Сенсор</div><div class="sd">жолға жақындаған нысанды анықтайды</div>
+      </div>
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="32" rx="4"/><rect class="a" x="25" y="25" width="14" height="14" rx="2"/><path d="M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8"/></svg></div>
+        <div class="num">02</div><div class="st">Arduino</div><div class="sd">сигналды өңдеп, шешім қабылдайды</div>
+      </div>
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 64 64"><path d="M32 7 59 54H5Z"/><path class="a" d="M32 24v14M32 46v.5"/></svg></div>
+        <div class="num">03</div><div class="st">Ескерту</div><div class="sd">жүргізушіге жарық белгі береді</div>
+      </div>
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 64 64"><circle class="a" cx="48" cy="13" r="6"/><path class="a" d="M48 2v2M59 13h-2M56 5l-1.5 1.5"/><path d="M8 26h36l-6 22H2Z M14 26l-6 22M26 26l-6 22M38 26l-6 22M5 37h36"/><path d="M22 48v10M14 58h16"/></svg></div>
+        <div class="num">04</div><div class="st">Күн батареясы</div><div class="sd">жүйені таза энергиямен қоректендіреді</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="h2">Тәжірибеде бағалаймыз</div>
+    <div class="metrics">
+      <div class="m"><i>1</i><div><b>Анықтау сенімділігі</b><small>нысанды қаншалық дәл табады</small></div></div>
+      <div class="m"><i>2</i><div><b>Реакция уақыты</b><small>ескерту қаншалық тез жанады</small></div></div>
+      <div class="m"><i>3</i><div><b>Энергия шығыны</b><small>күн қуаты жеткілікті ме</small></div></div>
+      <div class="m"><i>4</i><div><b>Табиғатқа әсері</b><small>жарық мекенге қанша таралады</small></div></div>
+    </div>
+  </div>
+
+  <div class="team">
+    <div><div class="l">Жоба авторлары</div><span class="ph">[Оқушылардың аты-жөні, сыныбы]</span></div>
+    <div><div class="l">Жетекшілері</div><span class="ph">[Мұғалімдердің аты-жөні]</span></div>
+  </div>
+
+</div></div>
+</body>
+</html>

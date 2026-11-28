@@ -378,7 +378,12 @@ async function route(){
     showLanding(false);
     if(h==="theory"||h.startsWith("theory-")) return viewTheory(h.slice(7));
     if(h.startsWith("th-")) return viewTheoryPage(h.slice(3));
-    if(S.role==="admin") return viewAdmin(h.startsWith("admin-")?h.slice(6):"teachers");
+    if(S.role==="admin"){
+      if(h==="dash") return viewAdminDash();
+      if(h==="quiz"&&QZ) return renderQuiz();
+      if(h.startsWith("rv-")) return viewReview(h.slice(3));
+      return viewAdmin(h.startsWith("admin-")?h.slice(6):"teachers");
+    }
     if(S.role==="teacher"){
       if(h.startsWith("st-")) return viewTeacherStudent(h.slice(3));
       if(h.startsWith("rv-")) return viewReview(h.slice(3));
@@ -786,6 +791,14 @@ async function viewStudent(){
     const st=$("#view .stack");if(st)st.insertBefore(b,st.children[1])}
 }
 
+async function viewAdminDash(){
+  await viewDash();
+  const st=$("#view .stack");if(!st)return;
+  const b=document.createElement("div");b.className="banner warn";
+  b.innerHTML=`<span class="grow">Әкімші режимі. Барлық сынып пен нұсқа ашық. Сіздің нәтижелеріңіз мұғалімдер мен жалпы статистикаға кірмейді.</span><a class="btn small" href="#admin">Панельге қайту</a>`;
+  st.insertBefore(b,st.children[1]);
+  const h=[...document.querySelectorAll("#view h2")].find(x=>x.textContent.includes("Менің нәтижелерім"));if(h)h.insertAdjacentHTML("beforebegin",theoryCard());
+}
 /* ---------- мұғалім ---------- */
 async function subBanner(me){
   const left=daysLeft(me.active_until), p=await pub();
@@ -871,7 +884,7 @@ async function viewAdmin(tab){
   const c=AD.counts;
   $("#view").innerHTML=`<div class="stack">
     <div class="row" style="align-items:flex-end"><div><div class="eyebrow">Әкімші панелі</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">Басқару</h1></div><span class="spacer"></span>
-      <button class="btn" id="adNew">+ Мұғалім қосу</button></div>
+      <a class="btn ghost" href="#dash">Тест тапсыру</a><a class="btn ghost" href="#theory">Теория</a><button class="btn" id="adNew">+ Мұғалім қосу</button></div>
     <div class="tiles">
       <div class="tile"><b>${c.active}<span style="font-size:18px;color:var(--muted)"> / ${c.teachers}</span></b><span>белсенді мұғалім</span></div>
       <div class="tile"><b>${c.students}</b><span>оқушы</span></div>

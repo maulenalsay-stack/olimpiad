@@ -1,0 +1,41 @@
+<template>
+<style>
+  @font-face{font-family:"Geologica";src:url('assets/fonts/Geologica_wght-800.ttf');font-weight:800}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-500.ttf');font-weight:500}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-700.ttf');font-weight:700}
+  @font-face{font-family:"Caveat";src:url('assets/fonts/Caveat_wght-700.ttf');font-weight:700}
+  #root{position:absolute;inset:0;font-family:"Golos Text";color:#18202e}
+  .h{font-family:"Geologica";font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .hand{font-family:"Caveat";font-weight:700;color:#d92d20}
+  .ink{color:#1f3fbf}
+  .muted{color:#5b6579}
+  .chip{position:absolute;padding:18px 40px;border:4px solid #18202e;border-radius:6px;background:#fff;
+        font-family:"Geologica";font-weight:800;font-size:84px;line-height:1;white-space:nowrap}
+  .chip.snd{border-color:#1f3fbf;color:#1f3fbf;box-shadow:10px 10px 0 #e6ecfb}
+  .chip.see{border-color:#d92d20;color:#d92d20;box-shadow:10px 10px 0 #fde8e6}
+  .hl{background:linear-gradient(transparent 55%,#ffe14d 55%);padding:0 6px}
+
+  .box{padding:22px 44px;border:4px solid #18202e;border-radius:6px;background:#fff;font-family:"Geologica";font-weight:800;font-size:64px}
+  .op{font-family:"Geologica";font-weight:800;font-size:80px}
+</style>
+<div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+
+<div id="s5-t" class="h" style="position:absolute;left:180px;top:150px;font-size:76px">Көбіне <span class="ink">«ет»</span> көмекші етістігімен тіркеседі</div>
+<div id="s5-f" style="position:absolute;left:180px;top:330px;display:flex;align-items:center;gap:36px">
+  <div class="box">еліктеу сөз</div><div class="op">+</div><div class="box ink" style="border-color:#1f3fbf">ет</div>
+</div>
+<div id="s5-e1" class="h" style="position:absolute;left:180px;top:600px;font-size:100px"><span class="ink">қарқ</span> <span class="hl">етті</span></div>
+<div id="s5-e2" class="h" style="position:absolute;left:900px;top:600px;font-size:100px"><span style="color:#d92d20">дір-дір</span> <span class="hl">етеді</span></div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s5-t",{opacity:0,y:20},{opacity:1,y:0,duration:.45,ease:"power3.out"},0.25);
+tl.fromTo("#s5-f",{opacity:0,x:-30},{opacity:1,x:0,duration:.5,ease:"power3.out"},2.4);
+tl.fromTo("#s5-e1",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"back.out(2)"},5.05);
+tl.fromTo("#s5-e2",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"back.out(2)"},6.55);
+
+window.__timelines["s5"] = tl;
+</script>
+</template>

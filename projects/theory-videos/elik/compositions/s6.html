@@ -1,0 +1,54 @@
+<template>
+<style>
+  @font-face{font-family:"Geologica";src:url('assets/fonts/Geologica_wght-800.ttf');font-weight:800}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-500.ttf');font-weight:500}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-700.ttf');font-weight:700}
+  @font-face{font-family:"Caveat";src:url('assets/fonts/Caveat_wght-700.ttf');font-weight:700}
+  #root{position:absolute;inset:0;font-family:"Golos Text";color:#18202e}
+  .h{font-family:"Geologica";font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .hand{font-family:"Caveat";font-weight:700;color:#d92d20}
+  .ink{color:#1f3fbf}
+  .muted{color:#5b6579}
+  .chip{position:absolute;padding:18px 40px;border:4px solid #18202e;border-radius:6px;background:#fff;
+        font-family:"Geologica";font-weight:800;font-size:84px;line-height:1;white-space:nowrap}
+  .chip.snd{border-color:#1f3fbf;color:#1f3fbf;box-shadow:10px 10px 0 #e6ecfb}
+  .chip.see{border-color:#d92d20;color:#d92d20;box-shadow:10px 10px 0 #fde8e6}
+  .hl{background:linear-gradient(transparent 55%,#ffe14d 55%);padding:0 6px}
+
+  .wd{position:relative;padding:0 8px;border-radius:6px}
+  .ans{position:absolute;width:760px;height:260px;border:4px solid;border-radius:6px;background:#fff;display:flex;align-items:center;gap:34px;padding:0 40px;font-size:50px;font-weight:700;line-height:1.35}
+  .ans b{font-family:"Geologica";font-weight:800}
+  .ans .ic{flex:none;width:130px;display:flex;justify-content:center}
+  .ans span{display:inline-block;font-family:"Geologica";font-weight:800;font-size:64px}
+</style>
+<div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+
+<div id="s6-t" class="hand" style="position:absolute;left:180px;top:110px;font-size:96px">Енді тексерейік!</div>
+<div id="s6-s" class="h" style="position:absolute;left:180px;top:300px;font-size:76px;line-height:1.35;width:1560px">
+  <span id="s6-p1">«Қарға <span id="s6-k" class="wd">қарқ</span> етті,</span>
+  <span id="s6-p2">ірімшік аузынан <span id="s6-z" class="wd">салп</span> етті».</span>
+</div>
+<div id="s6-a1" class="ans" style="left:180px;top:600px;border-color:#1f3fbf">
+  <div class="ic"><svg viewBox="0 0 120 150" width="90" height="112"><path d="M30 60 C30 25 55 8 78 12 C102 16 112 40 104 62 C98 78 84 82 80 98 C76 116 64 134 46 130 C34 127 30 116 32 108"
+ fill="none" stroke="#1f3fbf" stroke-width="9" stroke-linecap="round"/><path d="M54 62 C54 44 70 36 82 44 C90 50 88 62 80 68"
+ fill="none" stroke="#1f3fbf" stroke-width="8" stroke-linecap="round"/></svg></div><div><b>қарқ</b> — естіледі<br><span class="ink">еліктеуіш</span></div></div>
+<div id="s6-a2" class="ans" style="left:980px;top:600px;border-color:#d92d20">
+  <div class="ic"><svg viewBox="0 0 200 120" width="130" height="78"><path d="M10 60 Q100 -20 190 60 Q100 140 10 60 Z" fill="#fff" stroke="#d92d20" stroke-width="9" stroke-linejoin="round"/>
+<circle class="pupil" cx="100" cy="60" r="26" fill="#d92d20"/><circle cx="110" cy="50" r="8" fill="#fff"/></svg></div><div><b>салп</b> — көрінеді<br><span style="color:#d92d20">бейнелеуіш</span></div></div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s6-t",{opacity:0,rotation:-4,scale:1.2},{opacity:1,rotation:-2,scale:1,duration:.35,ease:"back.out(2)"},0.25);
+tl.fromTo("#s6-p1",{opacity:0},{opacity:1,duration:.4},2.1);
+tl.fromTo("#s6-p2",{opacity:0},{opacity:1,duration:.4},4.05);
+tl.to("#s6-k",{backgroundColor:"#e6ecfb",color:"#1f3fbf",duration:.25},6.65);
+tl.fromTo("#s6-a1",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},6.75);
+tl.fromTo("#s6-a1 span",{scale:1},{scale:1.15,duration:.2,yoyo:true,repeat:1,transformOrigin:"left center"},8.65);
+tl.to("#s6-z",{backgroundColor:"#fde8e6",color:"#d92d20",duration:.25},10.35);
+tl.fromTo("#s6-a2",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},10.45);
+
+window.__timelines["s6"] = tl;
+</script>
+</template>

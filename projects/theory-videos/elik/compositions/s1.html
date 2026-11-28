@@ -1,0 +1,46 @@
+<template>
+<style>
+  @font-face{font-family:"Geologica";src:url('assets/fonts/Geologica_wght-800.ttf');font-weight:800}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-500.ttf');font-weight:500}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-700.ttf');font-weight:700}
+  @font-face{font-family:"Caveat";src:url('assets/fonts/Caveat_wght-700.ttf');font-weight:700}
+  #root{position:absolute;inset:0;font-family:"Golos Text";color:#18202e}
+  .h{font-family:"Geologica";font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .hand{font-family:"Caveat";font-weight:700;color:#d92d20}
+  .ink{color:#1f3fbf}
+  .muted{color:#5b6579}
+  .chip{position:absolute;padding:18px 40px;border:4px solid #18202e;border-radius:6px;background:#fff;
+        font-family:"Geologica";font-weight:800;font-size:84px;line-height:1;white-space:nowrap}
+  .chip.snd{border-color:#1f3fbf;color:#1f3fbf;box-shadow:10px 10px 0 #e6ecfb}
+  .chip.see{border-color:#d92d20;color:#d92d20;box-shadow:10px 10px 0 #fde8e6}
+  .hl{background:linear-gradient(transparent 55%,#ffe14d 55%);padding:0 6px}
+</style>
+<div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+
+<div id="s1-a" class="chip" style="left:260px;top:330px">тарс</div>
+<div id="s1-b" class="chip" style="left:760px;top:330px">жалт</div>
+<div id="s1-c" class="chip" style="left:1250px;top:330px">маң-маң</div>
+<div id="s1-br" style="position:absolute;left:260px;top:520px;width:1430px;height:40px;border:4px solid #18202e;border-top:none;border-radius:0 0 14px 14px;transform-origin:center top"></div>
+<div id="s1-lab" class="h" style="position:absolute;left:0;right:0;top:600px;text-align:center;font-size:72px">еліктеу сөздер</div>
+<div id="s1-div" style="position:absolute;left:630px;top:250px;width:6px;height:300px;background:#d92d20;border-radius:3px;transform-origin:center top;rotate:4deg"></div>
+<div id="s1-q" class="hand" style="position:absolute;left:0;right:0;top:760px;text-align:center;font-size:96px">бірақ бір топқа жатпайды!</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s1-a",{opacity:1,scale:1.12},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},0.2);
+tl.fromTo("#s1-b",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},1.8);
+tl.fromTo("#s1-c",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},3.05);
+tl.fromTo("#s1-br",{scaleY:0,opacity:0},{scaleY:1,opacity:1,duration:.4,ease:"power2.out"},4.6);
+tl.fromTo("#s1-lab",{opacity:0,y:16},{opacity:1,y:0,duration:.4,ease:"power3.out"},4.8);
+tl.to("#s1-br",{opacity:0,duration:.3},6.7);
+tl.to("#s1-lab",{opacity:.25,duration:.3},6.7);
+tl.to("#s1-a",{x:-60,rotation:-3,borderColor:"#1f3fbf",color:"#1f3fbf",duration:.5,ease:"power2.out"},6.9);
+tl.to(["#s1-b","#s1-c"],{x:60,rotation:2,borderColor:"#d92d20",color:"#d92d20",duration:.5,ease:"power2.out"},6.9);
+tl.fromTo("#s1-div",{scaleY:0},{scaleY:1,duration:.4,ease:"power2.out"},7.1);
+tl.fromTo("#s1-q",{opacity:0,rotation:-3,scale:1.2},{opacity:1,rotation:-2,scale:1,duration:.35,ease:"back.out(2)"},7.4);
+
+window.__timelines["s1"] = tl;
+</script>
+</template>

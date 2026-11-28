@@ -1,0 +1,45 @@
+<template>
+<style>
+  @font-face{font-family:"Geologica";src:url('assets/fonts/Geologica_wght-800.ttf');font-weight:800}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-500.ttf');font-weight:500}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-700.ttf');font-weight:700}
+  @font-face{font-family:"Caveat";src:url('assets/fonts/Caveat_wght-700.ttf');font-weight:700}
+  #root{position:absolute;inset:0;font-family:"Golos Text";color:#18202e}
+  .h{font-family:"Geologica";font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .hand{font-family:"Caveat";font-weight:700;color:#d92d20}
+  .ink{color:#1f3fbf}
+  .muted{color:#5b6579}
+  .chip{position:absolute;padding:18px 40px;border:4px solid #18202e;border-radius:6px;background:#fff;
+        font-family:"Geologica";font-weight:800;font-size:84px;line-height:1;white-space:nowrap}
+  .chip.snd{border-color:#1f3fbf;color:#1f3fbf;box-shadow:10px 10px 0 #e6ecfb}
+  .chip.see{border-color:#d92d20;color:#d92d20;box-shadow:10px 10px 0 #fde8e6}
+  .hl{background:linear-gradient(transparent 55%,#ffe14d 55%);padding:0 6px}
+
+  .col{position:absolute;top:330px;width:460px;height:520px;border:4px solid #18202e;border-radius:6px;background:#fff;padding:40px 36px}
+  .col b{display:block;font-family:"Geologica";font-weight:800;font-size:64px}
+  .col .ex{margin-top:80px;font-family:"Geologica";font-weight:800;font-size:80px;color:#1f3fbf;white-space:nowrap}
+  .col .ex em{font-style:normal;color:#d92d20;background:linear-gradient(transparent 60%,#ffe14d 60%)}
+  .col span{position:absolute;left:36px;bottom:40px;font-size:36px;color:#5b6579;font-weight:700}
+</style>
+<div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+
+<div id="s4-t" class="h" style="position:absolute;left:180px;top:130px;font-size:86px">Құрамына қарай — <span class="ink">3 түрі</span></div>
+<div id="s4-c1" class="col" style="left:180px"><b>негізгі</b><div id="s4-e1" class="ex">тарс</div><span>бір түбір</span></div>
+<div id="s4-c2" class="col" style="left:740px"><b>туынды</b><div id="s4-e2" class="ex">жалт<em>аң</em></div><span>түбір + жұрнақ</span></div>
+<div id="s4-c3" class="col" style="left:1300px"><b>күрделі</b><div id="s4-e3" class="ex">тарс-тұрс</div><span>қосарланған</span></div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s4-t",{opacity:0,y:20},{opacity:1,y:0,duration:.45,ease:"power3.out"},0.25);
+tl.fromTo("#s4-c1",{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:"power3.out"},2.9);
+tl.fromTo("#s4-e1",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},4.0);
+tl.fromTo("#s4-c2",{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:"power3.out"},5.2);
+tl.fromTo("#s4-e2",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},6.6);
+tl.fromTo("#s4-c3",{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:"power3.out"},8.55);
+tl.fromTo("#s4-e3",{opacity:0,scale:1.4},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},9.6);
+
+window.__timelines["s4"] = tl;
+</script>
+</template>

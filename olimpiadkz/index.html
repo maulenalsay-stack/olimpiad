@@ -288,6 +288,8 @@ textarea{min-height:84px;resize:vertical}
 .tq{margin-top:16px}.tq-q{font-weight:600;margin-bottom:8px}.tq-o{display:flex;flex-direction:column;gap:8px}.tq-e{margin-top:8px;font-size:15px;background:var(--ochre-soft);padding:10px 12px;border-radius:4px}
 .th-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:16px}
 .th-nav a{text-decoration:none;font-weight:600}.th-nav small{display:block;color:var(--muted);font-weight:500}
+.th-video{position:relative;aspect-ratio:16/9;border:1.5px solid var(--fg);border-radius:2px;overflow:hidden;background:#000}.th-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.th-vedit{background:var(--sunk);padding:10px;border-radius:6px}
 .th-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:14px;background:var(--paper)}
 @media (max-width:760px){.navlinks{display:none}}
@@ -580,7 +582,7 @@ async function viewTheory(arg){
       ${timeline(auth)}</section>`:""}
   </div>`;
   const drawRules=()=>{const box=$("#thRules");if(!box)return;
-    box.innerHTML=rules.filter(r=>!t||r.topic===t).map(r=>`<li><a href="#th-${r.id}"><b>${esc(r.title)}</b><span>${esc(r.sub||"")}</span><em>${esc(TOPIC_NAMES[r.topic]||"")}</em></a></li>`).join("");
+    box.innerHTML=rules.filter(r=>!t||r.topic===t).map(r=>`<li><a href="#th-${r.id}"><b>${esc(r.title)}${r.video?` <span class="chip blue">видео</span>`:""}</b><span>${esc(r.sub||"")}</span><em>${esc(TOPIC_NAMES[r.topic]||"")}</em></a></li>`).join("");
     document.querySelectorAll("#thTop .gtab").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.t||"")===(t||""))))};
   document.querySelectorAll("#thTop .gtab").forEach(b=>b.onclick=()=>{t=b.dataset.t||"";history.replaceState(null,"","#theory-"+g+(t?"-"+t:""));drawRules()});
   drawRules();
@@ -592,13 +594,25 @@ function timeline(auth){
   const sorted=auth.slice().sort((a,b)=>a.born-b.born);
   return `<div class="tl" aria-hidden="true"><div class="tl-axis">${ticks.map(y=>`<span style="left:${x(y)}%">${y}</span>`).join("")}</div>
      ${sorted.map((a,i)=>`<a class="tl-dot" href="#th-${a.id}" style="left:${x(a.born)}%;top:${30+(i%4)*34}px"><i></i><span>${esc((w=>/ұлы$|Жабаев/.test(w[w.length-1])?w[0]:w[w.length-1])(a.title.split(" ")))}</span></a>`).join("")}</div>
-   <ol class="th-list th-auth">${sorted.map(a=>`<li><a href="#th-${a.id}"><b>${esc(a.title)}</b><span>${esc(a.sub||"")}</span></a></li>`).join("")}</ol>`;
+   <ol class="th-list th-auth">${sorted.map(a=>`<li><a href="#th-${a.id}"><b>${esc(a.title)}${a.video?` <span class="chip blue">видео</span>`:""}</b><span>${esc(a.sub||"")}</span></a></li>`).join("")}</ol>`;
 }
 function renderBlocks(arr){return arr.map(b=>{
   if(typeof b==="string")return `<p>${md(b)}</p>`;
   if(Array.isArray(b))return `<ul class="th-ul">${b.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`;
   if(b.table){const [h,...rows]=b.table;return `<div class="scroll"><table class="table th-table"><thead><tr>${h.map(c=>`<th>${md(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
   return ""}).join("")}
+function ytId(u){u=String(u||"").trim();if(/^[A-Za-z0-9_-]{11}$/.test(u))return u;
+  const m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null}
+function videoBlock(p){
+  const v=p.video?`<div class="th-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(p.video)}?rel=0" title="${esc(p.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:"";
+  const ed=S.role==="admin"?`<form class="th-vedit row" id="vEd"><input id="vUrl" placeholder="YouTube сілтемесі" value="${p.video?"https://youtu.be/"+esc(p.video):""}" style="flex:1;min-width:220px"><button class="btn small" type="submit">Видеоны сақтау</button>${p.video?`<button class="btn danger small" type="button" id="vDel">Алып тастау</button>`:""}<span class="err" id="vErr"></span></form>`:"";
+  return v+ed;
+}
+function bindVideo(p){const f=$("#vEd");if(!f)return;
+  const save=async v=>{try{await rpc("admin_set_theory_video",{p_token:S.token,p_id:p.id,p_video:v});TH_CACHE=null;toast(v?"Видео сақталды":"Видео алынды");viewTheoryPage(p.id)}catch(e){$("#vErr").textContent=e.message}};
+  f.onsubmit=e=>{e.preventDefault();const v=ytId($("#vUrl").value);if(!v){$("#vErr").textContent="YouTube сілтемесі танылмады.";return}save(v)};
+  if($("#vDel"))$("#vDel").onclick=()=>save(null);
+}
 function quizBlock(qs){
   return `<section class="th-quiz"><h2 style="font-size:20px">Өзіңді тексер</h2>${qs.map((q,i)=>`<div class="tq" data-i="${i}"><p class="tq-q">${i+1}. ${md(q.q)}</p><div class="tq-o">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCDE"[k]}</span><span>${md(o)}</span></button>`).join("")}</div><p class="tq-e" hidden></p></div>`).join("")}
     <p class="muted" id="tqScore" style="margin-top:10px"></p></section>`;
@@ -629,6 +643,7 @@ async function viewTheoryPage(id){
       ${b.know?`<section class="th-olymp"><h2>Білесің бе?</h2><p>${md(b.know)}</p></section>`:""}`;
   }
   $("#view").innerHTML=`<article class="th-page"><div class="row"><a class="btn ghost small" href="#theory-${p.grade}">Теория тізімі</a></div>${main}${quizBlock(b.quiz||[])}${nav}</article>`;
+  $(".th-head").insertAdjacentHTML("afterend",videoBlock(p));bindVideo(p);
   bindQuiz(b.quiz||[]);
 }
 /* ---------- графиктер ---------- */

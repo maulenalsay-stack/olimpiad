@@ -1,7 +1,7 @@
 # 7-сынып: 1–2 тоқсандағы тексерілген сұрақтарды (bank.json) олимпиада форматына көшіру.
 # (банк, индекс, ұпай, 5-ші алдаушы)
 import json
-_b = json.load(open('/tmp/claude-0/bank.json', encoding='utf-8'))
+_b = json.load(open('bank_q12_7.json', encoding='utf-8'))
 _TOP = {'lit': {'T': 'a', 'P': 'a', 'L': 'a', 'J': 'k', 'A': 'k', 'K': 't', 'S': 'k'},
         'kaz': {'O': 'e', 'X': 'm', 'F': 'f', 'L': 'l', 'P': 's', 'E': 'e', 'M': 'm', 'V': 'm', 'U': 'm'}}
 _MAP = [

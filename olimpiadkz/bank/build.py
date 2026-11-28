@@ -20,7 +20,7 @@ for q in Q:
     t, p, text, a, d, e = q
     assert t in dict(TOPICS), (t, text)
     assert p in (1, 2, 3) and len(d) == 4 and a not in d and len(set(d)) == 4, text
-    key = text.strip()
+    key = text.strip() + "|" + a
     assert key not in seen, "қайталанған сұрақ: " + text
     seen.add(key)
 

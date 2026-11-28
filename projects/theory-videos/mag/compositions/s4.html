@@ -1,0 +1,48 @@
+<template>
+<style>
+  @font-face{font-family:"Geologica";src:url('assets/fonts/Geologica_wght-800.ttf');font-weight:800}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-500.ttf');font-weight:500}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-700.ttf');font-weight:700}
+  @font-face{font-family:"Caveat";src:url('assets/fonts/Caveat_wght-700.ttf');font-weight:700}
+  #root{position:absolute;inset:0;font-family:"Golos Text";color:#18202e}
+  .h{font-family:"Geologica";font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .hand{font-family:"Caveat";font-weight:700;color:#d92d20}
+  .ink{color:#1f3fbf}
+  .muted{color:#5b6579}
+
+  .card{position:absolute;width:310px;padding:24px 26px;border:3px solid #18202e;background:#fff;border-radius:4px}
+  .card b{display:block;font-family:"Geologica";font-weight:800;font-size:46px}
+  .card span{font-size:30px;color:#5b6579}
+  .link{position:absolute;height:4px;background:#18202e;transform-origin:left}
+</style>
+<div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+
+<div id="s4-ab" class="card" style="left:160px;top:300px"><b>Абылай</b><span>хан</span></div>
+<div id="s4-l1" class="link" style="left:470px;top:380px;width:120px"></div>
+<div id="s4-ba" class="card" style="left:600px;top:300px"><b>Баян</b><span>ханның батыры</span></div>
+<div id="s4-l2" class="link" style="left:910px;top:380px;width:120px"></div>
+<div id="s4-no" class="card" style="left:1040px;top:300px;border-color:#1f3fbf"><b class="ink">Ноян</b><span>Баянның інісі</span></div>
+<div id="s4-heart" class="hand" style="position:absolute;left:1365px;top:300px;font-size:90px">♥</div>
+<div id="s4-qz" class="card" style="left:1470px;top:300px;width:300px"><b>қалмақ қызы</b><span>Ноян ғашық болады</span></div>
+<div id="s4-v1" class="h" style="position:absolute;left:300px;top:640px;font-size:78px">ел намысы</div>
+<div id="s4-vs" class="hand" style="position:absolute;left:860px;top:610px;font-size:110px">≠</div>
+<div id="s4-v2" class="h ink" style="position:absolute;left:1020px;top:640px;font-size:78px">жеке сезім</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s4-ab",{opacity:0,y:20},{opacity:1,y:0,duration:.4},.4);
+tl.fromTo("#s4-l1",{scaleX:0},{scaleX:1,duration:.3},1.1);
+tl.fromTo("#s4-ba",{opacity:0,y:20},{opacity:1,y:0,duration:.4},1.3);
+tl.fromTo("#s4-l2",{scaleX:0},{scaleX:1,duration:.3},2.0);
+tl.fromTo("#s4-no",{opacity:0,y:20},{opacity:1,y:0,duration:.4},2.2);
+tl.fromTo("#s4-heart",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.4,ease:"back.out(3)"},3.6);
+tl.fromTo("#s4-qz",{opacity:0,y:20},{opacity:1,y:0,duration:.4},3.9);
+tl.fromTo("#s4-v1",{opacity:0,x:-40},{opacity:1,x:0,duration:.45,ease:"power3.out"},6.3);
+tl.fromTo("#s4-vs",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},6.9);
+tl.fromTo("#s4-v2",{opacity:0,x:40},{opacity:1,x:0,duration:.45,ease:"power3.out"},7.2);
+
+window.__timelines["s4"] = tl;
+</script>
+</template>

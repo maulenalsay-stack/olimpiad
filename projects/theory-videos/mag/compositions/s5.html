@@ -1,0 +1,40 @@
+<template>
+<style>
+  @font-face{font-family:"Geologica";src:url('assets/fonts/Geologica_wght-800.ttf');font-weight:800}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-500.ttf');font-weight:500}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-700.ttf');font-weight:700}
+  @font-face{font-family:"Caveat";src:url('assets/fonts/Caveat_wght-700.ttf');font-weight:700}
+  #root{position:absolute;inset:0;font-family:"Golos Text";color:#18202e}
+  .h{font-family:"Geologica";font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .hand{font-family:"Caveat";font-weight:700;color:#d92d20}
+  .ink{color:#1f3fbf}
+  .muted{color:#5b6579}
+
+  .bar{position:absolute;top:0;width:14px;height:300px;background:#18202e;border-radius:7px}
+</style>
+<div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+
+<div id="s5-y1" class="h" style="position:absolute;left:200px;top:260px;font-size:130px">1929</div>
+<div id="s5-t1" style="position:absolute;left:206px;top:420px;font-size:46px;font-weight:700">ақын қамалады</div>
+<div id="s5-bars" style="position:absolute;left:200px;top:500px;width:520px;height:300px">
+  <i class="bar" style="left:0"></i><i class="bar" style="left:110px"></i><i class="bar" style="left:220px"></i><i class="bar" style="left:330px"></i><i class="bar" style="left:440px"></i>
+</div>
+<div id="s5-y2" class="h ink" style="position:absolute;left:1050px;top:260px;font-size:130px">1936</div>
+<div id="s5-t2" style="position:absolute;left:1056px;top:420px;font-size:46px;font-weight:700;width:700px">босайды</div>
+<div id="s5-t3" class="muted" style="position:absolute;left:1056px;top:500px;font-size:40px;font-weight:500;width:700px">М.Горький мен Е.Пешкованың араласуымен</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s5-y1",{opacity:0,y:20},{opacity:1,y:0,duration:.45},.3);
+tl.fromTo("#s5-t1",{opacity:0},{opacity:1,duration:.4},1.4);
+tl.fromTo("#s5-bars .bar",{scaleY:0,transformOrigin:"top"},{scaleY:1,duration:.35,stagger:.08,ease:"power2.out"},1.8);
+tl.fromTo("#s5-y2",{opacity:0,y:20},{opacity:1,y:0,duration:.45},4.0);
+tl.fromTo("#s5-t2",{opacity:0},{opacity:1,duration:.4},6.6);
+tl.fromTo("#s5-t3",{opacity:0},{opacity:1,duration:.4},5.0);
+tl.to("#s5-bars .bar",{y:-340,opacity:0,duration:.5,stagger:.06,ease:"power2.in"},6.7);
+
+window.__timelines["s5"] = tl;
+</script>
+</template>

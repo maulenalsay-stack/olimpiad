@@ -1,0 +1,35 @@
+<template>
+<style>
+  @font-face{font-family:"Geologica";src:url('assets/fonts/Geologica_wght-800.ttf');font-weight:800}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-500.ttf');font-weight:500}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-700.ttf');font-weight:700}
+  @font-face{font-family:"Caveat";src:url('assets/fonts/Caveat_wght-700.ttf');font-weight:700}
+  #root{position:absolute;inset:0;font-family:"Golos Text";color:#18202e}
+  .h{font-family:"Geologica";font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .hand{font-family:"Caveat";font-weight:700;color:#d92d20}
+  .ink{color:#1f3fbf}
+  .muted{color:#5b6579}
+</style>
+<div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+
+<div id="s3-year" class="h ink" style="position:absolute;left:180px;top:200px;font-size:150px">1923</div>
+<div id="s3-place" style="position:absolute;left:186px;top:380px;font-size:48px;font-weight:700">Ташкент</div>
+<div id="s3-house" class="muted" style="position:absolute;left:186px;top:450px;font-size:40px;font-weight:500">Мұхтар Әуезовтің үйінде</div>
+<div id="s3-title" class="h" style="position:absolute;left:180px;top:620px;font-size:140px;z-index:1">«Батыр Баян»</div>
+<div id="s3-hl" style="position:absolute;left:170px;top:745px;width:1010px;height:40px;background:#ffe14d;transform-origin:left;z-index:0"></div>
+<div id="s3-hand" class="hand" style="position:absolute;left:1250px;top:610px;font-size:64px">поэма</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s3-year",{opacity:0,x:-30},{opacity:1,x:0,duration:.5,ease:"power3.out"},.3);
+tl.fromTo("#s3-place",{opacity:0},{opacity:1,duration:.4},1.6);
+tl.fromTo("#s3-house",{opacity:0},{opacity:1,duration:.4},2.4);
+tl.fromTo("#s3-title",{opacity:0,y:30},{opacity:1,y:0,duration:.55,ease:"power3.out"},4.0);
+tl.fromTo("#s3-hl",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},4.6);
+tl.fromTo("#s3-hand",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},5.3);
+
+window.__timelines["s3"] = tl;
+</script>
+</template>

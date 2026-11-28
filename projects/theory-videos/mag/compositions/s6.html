@@ -1,0 +1,43 @@
+<template>
+<style>
+  @font-face{font-family:"Geologica";src:url('assets/fonts/Geologica_wght-800.ttf');font-weight:800}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-500.ttf');font-weight:500}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-700.ttf');font-weight:700}
+  @font-face{font-family:"Caveat";src:url('assets/fonts/Caveat_wght-700.ttf');font-weight:700}
+  #root{position:absolute;inset:0;font-family:"Golos Text";color:#18202e}
+  .h{font-family:"Geologica";font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .hand{font-family:"Caveat";font-weight:700;color:#d92d20}
+  .ink{color:#1f3fbf}
+  .muted{color:#5b6579}
+
+  .row{position:absolute;left:180px;right:180px;height:130px;border-bottom:2px solid #d6deeb;display:flex;align-items:center;gap:40px}
+  .row i{width:44px;height:44px;border-radius:50%;border:3px solid #18202e;flex:none}
+  .row b{font-family:"Geologica";font-weight:800;font-size:60px}
+  .row span{font-size:38px;color:#5b6579}
+  .tick{position:absolute;left:186px;margin-top:8px;font-size:110px;line-height:1}
+</style>
+<div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+
+<div id="s6-t" class="h" style="position:absolute;left:180px;top:150px;font-size:76px">Олимпиадада жиі сұралатыны</div>
+<div id="s6-r1" class="row" style="top:330px"><i></i><b>«Шолпан»</b><span>өлеңдер жинағы, 1912</span></div>
+<div id="s6-r2" class="row" style="top:500px"><i></i><b>«Батыр Баян»</b><span>поэма, 1923, Ташкент</span></div>
+<div id="s6-r3" class="row" style="top:670px"><i></i><b>«Қазақтың Пушкині»</b><span>деп атаған — В.Брюсов</span></div>
+<div id="s6-c1" class="hand tick" style="top:300px">✓</div>
+<div id="s6-c2" class="hand tick" style="top:470px">✓</div>
+<div id="s6-c3" class="hand tick" style="top:640px">✓</div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s6-t",{opacity:0,y:20},{opacity:1,y:0,duration:.45},.2);
+tl.fromTo("#s6-r1",{opacity:0,x:-30},{opacity:1,x:0,duration:.4},1.6);
+tl.fromTo("#s6-r2",{opacity:0,x:-30},{opacity:1,x:0,duration:.4},2.9);
+tl.fromTo("#s6-r3",{opacity:0,x:-30},{opacity:1,x:0,duration:.4},4.5);
+tl.fromTo("#s6-c1",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},6.3);
+tl.fromTo("#s6-c2",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},6.7);
+tl.fromTo("#s6-c3",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},7.1);
+
+window.__timelines["s6"] = tl;
+</script>
+</template>

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Олимпиада KZ</title>
+<meta name="description" content="Қазақ тілі мен әдебиеті олимпиадасына дайындық: оқулық негізіндегі тесттер, жеке кабинет, нәтиже талдауы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: жоғарыда жабысқақ навигация, ортада бір бағаналы контент (max 980px); бренд – терең лазурит + охра (тас жазу мотиві) */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --sunk:#e9eef4; --line:#d3dbe4;
+  --fg:#15202b; --muted:#5a6a7a;
+  --brand:#1b4f8f; --brand-soft:#e0eaf7; --brand-ink:#ffffff;
+  --ochre:#b5762a; --ochre-soft:#f7ebd9;
+  --ok:#1e7a4c; --ok-soft:#dcf1e5; --bad:#b4372c; --bad-soft:#f9e1de; --warn:#a86a00; --warn-soft:#fbefd6;
+  --f-display:"Lora",Georgia,"Times New Roman",serif;
+  --f-body:"Nunito","Segoe UI",Roboto,Arial,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --surface:#16202a; --sunk:#1d2935; --line:#2b3947; --fg:#e7edf3; --muted:#9aabbc;
+  --brand:#7eb0ef; --brand-soft:#1b2f4d; --brand-ink:#0e141b; --ochre:#e2a95e; --ochre-soft:#3a2b17;
+  --ok:#5fcf95; --ok-soft:#153525; --bad:#f08a80; --bad-soft:#3d1c19; --warn:#f0c060; --warn-soft:#3a2e12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141b; --surface:#16202a; --sunk:#1d2935; --line:#2b3947; --fg:#e7edf3; --muted:#9aabbc;
+  --brand:#7eb0ef; --brand-soft:#1b2f4d; --brand-ink:#0e141b; --ochre:#e2a95e; --ochre-soft:#3a2b17;
+  --ok:#5fcf95; --ok-soft:#153525; --bad:#f08a80; --bad-soft:#3d1c19; --warn:#f0c060; --warn-soft:#3a2e12; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
+a{color:var(--brand)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--fg);text-decoration:none}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:17px;font-family:var(--f-display)}
+.logo small{display:block;font-family:var(--f-body);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+.spacer{flex:1}
+.who{font-size:14px;color:var(--muted);text-align:right;line-height:1.25}
+.who b{color:var(--fg);display:block}
+/* common */
+main{padding-block:24px 64px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:800;background:var(--brand);color:var(--brand-ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.btn.small{padding:7px 12px;font-size:14px}
+.btn.danger{background:transparent;color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
+input,select{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+.err{color:var(--bad);font-weight:700;font-size:14px;min-height:1.2em}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--ochre-soft);color:var(--ochre)}
+.chip.blue{background:var(--brand-soft);color:var(--brand)}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.mid{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+.table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.table th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:800;padding:8px 6px;border-bottom:1px solid var(--line)}
+.table td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile span{font-size:13px;color:var(--muted);font-weight:700}
+/* landing */
+.hero{padding-block:48px 28px}
+.hero h1{font-size:clamp(30px,5.4vw,52px);max-width:16ch}
+.hero h1 em{font-style:italic;color:var(--ochre)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:56ch;margin:16px 0 0}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:820px){.herogrid{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.feat .card{padding:18px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat .num{font-family:var(--f-display);font-size:30px;color:var(--brand);font-weight:700}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.subj{border-radius:var(--r);padding:20px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.subj::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--brand)}
+.subj.lit::before{background:var(--ochre)}
+.subj h3{font-size:20px}
+.soon{opacity:.75}
+.runes{font-size:13px;letter-spacing:.35em;color:var(--ochre);overflow:hidden;white-space:nowrap;user-select:none}
+/* dashboard */
+.testcard{display:flex;flex-direction:column;gap:12px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.vbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:8px 4px;font-weight:800;font-size:14px;line-height:1.2}
+.vbtn small{display:block;font-weight:700;font-size:11px;color:var(--muted)}
+.vbtn.done{border-color:var(--ok);}
+.vbtn.done small{color:var(--ok)}
+.vbtn[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mbtn{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:9px 12px}
+.mbtn b{display:block;font-size:15px}.mbtn span{font-size:12px;color:var(--muted)}
+.mbtn[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft)}
+.bars{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,140px) 64px;gap:8px 12px;align-items:center;font-size:14px}
+.bar{height:9px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+.chart{width:100%;height:auto;display:block}
+/* quiz */
+.qhead{display:flex;justify-content:space-between;gap:10px;font-weight:800;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.prog{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--brand);transition:width .25s}
+.qtext{font-size:19px;font-weight:700;margin:12px 0 16px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:12px 14px;line-height:1.4}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--sunk);font-weight:800;font-size:14px}
+.opt span:last-child{min-width:0;white-space:pre-line}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}.opt.sel .k{background:var(--brand);color:var(--brand-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.bad .k{background:var(--bad);color:#fff}
+.expl{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--ochre-soft);font-size:15px}
+.map{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.cell{aspect-ratio:1;max-width:100%;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-weight:800;font-size:13px;padding:0;font-variant-numeric:tabular-nums}
+.cell.done{background:var(--brand-soft);color:var(--brand);border-color:var(--brand-soft)}
+.cell.cur{border-color:var(--brand);color:var(--brand)}
+.cell.okc{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-soft)}.cell.badc{background:var(--bad-soft);color:var(--bad);border-color:var(--bad-soft)}
+.confirm{border:1.5px solid var(--ochre);background:var(--ochre-soft);border-radius:12px;padding:14px;margin-top:12px}
+.big{font-family:var(--f-display);font-size:64px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.big small{font-size:26px;color:var(--muted)}
+.rv{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.rv .q{font-weight:700;white-space:pre-line}
+.rv .a{font-size:15px;margin-top:6px}
+.modal{position:fixed;inset:0;background:rgba(10,15,20,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.modal .card{width:min(440px,100%)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;z-index:60}
+.creds{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--sunk);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:13px}
+@media (max-width:520px){.logo{font-size:17px}.logo small{display:none}.map{grid-template-columns:repeat(6,1fr)}.modes{grid-template-columns:1fr}.qtext{font-size:17px}.big{font-size:52px}.who{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav gutter"><div class="wrap">
+  <a class="logo" href="#" id="logoLink"><span class="mark">Ә</span><span>Олимпиада KZ<small>қазақ тілі мен әдебиеті</small></span></a>
+  <span class="spacer"></span>
+  <div class="who" id="whoBox" hidden><b id="whoName"></b><span id="whoRole"></span></div>
+  <button class="btn ghost small" id="navLogin">Кіру</button>
+  <button class="btn ghost small" id="navPass" hidden>Құпиясөз</button>
+  <button class="btn ghost small" id="navOut" hidden>Шығу</button>
+</div></header>
+
+<main class="gutter"><div class="wrap" id="view"></div></main>
+<footer class="gutter"><div class="wrap row"><span>© Олимпиада KZ · мектеп оқулықтары негізінде құрастырылған тесттер</span><span class="spacer"></span><span>Нәтижелер серверде сақталады</span></div></footer>
+
+<script>
+const API="https://ztotmwujibowwisztoxf.supabase.co/rest/v1/rpc/";
+const KEY="sb_publishable_05woT_TtEMmtY9HPGK4JaA_7KDrh-uP";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let S=LS.get("okz-session"); // {token, role, name}
+const ERR={BAD_LOGIN:"Логин немесе құпиясөз қате.",AUTH:"Сеанс аяқталды. Қайта кіріңіз.",LOGIN_TAKEN:"Бұл логин бос емес, басқасын жазыңыз.",
+  BAD_LOGIN_FORMAT:"Логин 3–32 таңбадан тұруы керек: латын әріптері, сандар, нүкте, сызықша.",SHORT_PASSWORD:"Құпиясөз кемінде 6 таңба болуы керек.",
+  BAD_PASSWORD:"Ескі құпиясөз қате.",BAD_NAME:"Аты-жөнін жазыңыз.",FINISHED:"Бұл тест аяқталған.",ALREADY:"Бұл сұраққа жауап беріліп қойған."};
+async function rpc(fn,args){
+  let r;
+  try{r=await fetch(API+fn,{method:"POST",headers:{"apikey":KEY,"Content-Type":"application/json"},body:JSON.stringify(args||{})})}
+  catch(e){throw new Error("Интернет байланысын тексеріңіз.")}
+  const t=await r.text(); let d=null; try{d=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok){const m=(d&&d.message)||"";if(m==="AUTH"){logoutLocal();go("login")}throw new Error(ERR[m]||("Қате: "+(m||r.status)))}
+  return d;
+}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function pct(s,t){return t?Math.round(100*s/t):0}
+function pillCls(p){return p>=85?"ok":p>=60?"mid":"bad"}
+function grade(p){return p>=85?"5":p>=65?"4":p>=40?"3":"2"}
+function fmtDate(d){if(!d)return"—";const x=new Date(d);return x.toLocaleDateString("kk-KZ",{day:"2-digit",month:"2-digit",year:"numeric"})+" "+String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0")}
+function fmtDur(s){s=s||0;return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function genPass(n=8){const a="abcdefghjkmnpqrstuvwxyz23456789";let s="";const r=crypto.getRandomValues(new Uint32Array(n));for(const x of r)s+=a[x%a.length];return s}
+function translit(name){const m={а:"a",ә:"a",б:"b",в:"v",г:"g",ғ:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"i",к:"k",қ:"q",л:"l",м:"m",н:"n",ң:"n",о:"o",ө:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ұ:"u",ү:"u",ф:"f",х:"h",һ:"h",ц:"c",ч:"ch",ш:"sh",щ:"sh",ы:"y",і:"i",э:"e",ю:"yu",я:"ya",ь:"",ъ:""};
+  return name.toLowerCase().split(/\s+/).filter(Boolean).slice(0,2).map(w=>[...w].map(c=>m[c]??(/[a-z0-9]/.test(c)?c:"")).join("")).join(".").slice(0,24)}
+
+/* ---------- навигация ---------- */
+function setNav(){
+  const on=!!S;
+  $("#navLogin").hidden=on; $("#navOut").hidden=!on; $("#navPass").hidden=!on; $("#whoBox").hidden=!on;
+  if(on){$("#whoName").textContent=S.name;$("#whoRole").textContent=S.role==="teacher"?"Мұғалім":"Оқушы"}
+}
+function logoutLocal(){S=null;LS.del("okz-session");setNav()}
+$("#navLogin").onclick=()=>go("login");
+$("#navOut").onclick=async()=>{try{await rpc("logout",{p_token:S.token})}catch(e){}logoutLocal();go("")};
+$("#navPass").onclick=()=>passModal();
+$("#logoLink").onclick=e=>{e.preventDefault();go(S?(S.role==="teacher"?"teacher":"dash"):"")};
+function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+window.addEventListener("hashchange",route);
+
+let QZ=null, timer=null;
+async function route(){
+  setNav(); clearInterval(timer);
+  const h=location.hash.slice(1);
+  window.scrollTo(0,0);
+  try{
+    if(!S){ if(h==="login") return viewLogin(); return viewLanding(); }
+    if(S.role==="teacher"){
+      if(h.startsWith("st-")) return viewTeacherStudent(h.slice(3));
+      if(h.startsWith("rv-")) return viewReview(h.slice(3));
+      return viewTeacher();
+    }
+    if(h.startsWith("rv-")) return viewReview(h.slice(3));
+    if(h==="quiz"&&QZ) return renderQuiz();
+    return viewDash();
+  }catch(e){$("#view").innerHTML=`<div class="card"><b>${esc(e.message)}</b></div>`}
+}
+
+/* ---------- басты бет ---------- */
+function viewLanding(){
+  $("#view").innerHTML=`
+  <section class="hero"><div class="herogrid">
+    <div>
+      <div class="runes" aria-hidden="true">𐰜𐰇𐰠𐱅𐰃𐰏𐰃𐰤 · ә ғ қ ң ө ұ ү һ і · 𐱅𐰇𐰼𐰜 · ә ғ қ ң ө ұ ү һ і</div>
+      <h1 style="margin-top:14px">Олимпиадаға <em>оқулықпен</em> дайындал</h1>
+      <p class="lead">Қазақ тілі мен әдебиетінен мектеп оқулықтары негізінде құрастырылған тесттер. Әр оқушының жеке кабинеті бар: тапсырған тесттері жойылмайды, балдың өсуі мен тақырып бойынша күшті және әлсіз жақтары көрсетіледі.</p>
+      <div class="row" style="margin-top:22px"><button class="btn" id="hLogin">Кабинетке кіру</button><a class="btn ghost" href="#for-teachers">Мұғалімдерге</a></div>
+    </div>
+    <div class="card stack" style="gap:12px">
+      <div class="eyebrow">Платформада</div>
+      <div class="tiles">
+        <div class="tile"><b>744</b><span>тексерілген сұрақ</span></div>
+        <div class="tile"><b>24</b><span>қайталанбайтын нұсқа</span></div>
+        <div class="tile"><b>7</b><span>оқулық негізінде</span></div>
+        <div class="tile"><b>30</b><span>сұрақ бір нұсқада</span></div>
+      </div>
+      <p class="muted" style="margin:0;font-size:14px">Әр сұрақтың түсініктемесінде оқулықтағы дерек пен қай оқулық екені көрсетіледі.</p>
+    </div>
+  </div></section>
+  <section class="stack" style="margin-top:8px">
+    <h2>Пәндер</h2>
+    <div class="subjects">
+      <div class="subj lit"><span class="chip">7 сынып</span><h3 style="margin-top:8px">Қазақ әдебиеті</h3><p class="muted">1–2 тоқсан: «Қыз Жібек», Орхон-Енисей ескерткіштері, жыраулар поэзиясы, Шортанбай, Сүйінбай, Жамбыл. 451 сұрақ, 15 нұсқа.</p></div>
+      <div class="subj"><span class="chip blue">6–7 сынып</span><h3 style="margin-top:8px">Қазақ тілі</h3><p class="muted">Теориялық ережелер: емле, екпін, үндестік заңы, есімдік, етіс, есімше, көсемше, тыныс белгілері. 293 сұрақ, 9 нұсқа.</p></div>
+      <div class="subj soon"><span class="chip blue">жақында</span><h3 style="margin-top:8px">5, 6, 8 сыныптар</h3><p class="muted">Қазақ тілі мен әдебиетінен жаңа сыныптар біртіндеп қосылады.</p></div>
+    </div>
+  </section>
+  <section class="stack" style="margin-top:28px">
+    <h2>Қалай жұмыс істейді</h2>
+    <div class="feat">
+      <div class="card"><div class="num">1</div><h3>Мұғалім оқушыны қосады</h3><p class="muted">Оқушыға логин мен құпиясөз беріледі. Тіркеу бір минут алады.</p></div>
+      <div class="card"><div class="num">2</div><h3>Оқушы тест тапсырады</h3><p class="muted">«Сынақ» режимі олимпиаданы қайталайды, «Жаттығу» режимінде әр жауаптан кейін түсініктеме шығады.</p></div>
+      <div class="card"><div class="num">3</div><h3>Нәтиже сақталып, талданады</h3><p class="muted">Балдың өсу графигі, тақырыптар бойынша пайыз, әр қатенің дұрыс жауабы мен оқулықтағы дерегі.</p></div>
+    </div>
+  </section>
+  <section id="for-teachers" class="card" style="margin-top:28px">
+    <div class="eyebrow">Мұғалімдерге</div>
+    <h2 style="margin-top:6px">Оқушыларыңызды дайындаңыз</h2>
+    <p class="muted" style="max-width:60ch">Мұғалім кабинеті арқылы оқушыларды қосып, әрқайсысының барлық тапсырған тесттерін, орташа балын және әлсіз тақырыптарын көресіз. Қосылу үшін платформа иесіне хабарласыңыз.</p>
+  </section>`;
+  $("#hLogin").onclick=()=>go("login");
+}
+
+/* ---------- кіру ---------- */
+function viewLogin(){
+  $("#view").innerHTML=`<div style="max-width:420px;margin:24px auto" class="card stack">
+    <div><div class="eyebrow">Жеке кабинет</div><h2 style="margin-top:6px">Кіру</h2></div>
+    <form id="lf" class="stack" style="gap:14px">
+      <div><label for="lLogin">Логин</label><input id="lLogin" autocomplete="username" autocapitalize="off" spellcheck="false" required></div>
+      <div><label for="lPass">Құпиясөз</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+      <div class="err" id="lErr"></div>
+      <button class="btn" id="lBtn" type="submit">Кіру</button>
+    </form>
+    <p class="muted" style="margin:0;font-size:14px">Логин мен құпиясөзді мұғаліміңіз береді.</p></div>`;
+  $("#lLogin").focus();
+  $("#lf").onsubmit=async e=>{e.preventDefault();$("#lErr").textContent="";$("#lBtn").disabled=true;
+    try{const d=await rpc("login",{p_login:$("#lLogin").value,p_password:$("#lPass").value});
+      S={token:d.token,role:d.role,name:d.name};LS.set("okz-session",S);go(d.role==="teacher"?"teacher":"dash")}
+    catch(err){$("#lErr").textContent=err.message;$("#lBtn").disabled=false}};
+}
+
+function passModal(){
+  const m=document.createElement("div");m.className="modal";
+  m.innerHTML=`<form class="card stack" style="gap:14px"><h3>Құпиясөзді өзгерту</h3>
+    <div><label for="pOld">Қазіргі құпиясөз</label><input id="pOld" type="password" autocomplete="current-password" required></div>
+    <div><label for="pNew">Жаңа құпиясөз (кемінде 6 таңба)</label><input id="pNew" type="password" autocomplete="new-password" required></div>
+    <div class="err" id="pErr"></div>
+    <div class="row"><button class="btn" type="submit">Сақтау</button><button class="btn ghost" type="button" id="pCancel">Бас тарту</button></div></form>`;
+  document.body.appendChild(m);
+  m.querySelector("#pCancel").onclick=()=>m.remove();
+  m.querySelector("form").onsubmit=async e=>{e.preventDefault();
+    try{await rpc("change_password",{p_token:S.token,p_old:m.querySelector("#pOld").value,p_new:m.querySelector("#pNew").value});m.remove();toast("Құпиясөз өзгертілді")}
+    catch(err){m.querySelector("#pErr").textContent=err.message}};
+}
+
+/* ---------- графиктер ---------- */
+function lineChart(points){ // points: [{pct, label}] ескіден жаңаға
+  if(points.length<2) return `<p class="muted" style="margin:0">График кемінде екі тест тапсырғаннан кейін шығады.</p>`;
+  const W=640,H=200,pl=36,pr=12,pt=12,pb=26,n=points.length;
+  const x=i=>pl+(W-pl-pr)*(n===1?0.5:i/(n-1)), y=v=>pt+(H-pt-pb)*(1-v/100);
+  let g="";for(const v of [0,25,50,75,100]){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`}
+  const d=points.map((p,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(p.pct).toFixed(1)).join(" ");
+  const area=d+` L${x(n-1).toFixed(1)} ${y(0)} L${x(0).toFixed(1)} ${y(0)} Z`;
+  const dots=points.map((p,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(p.pct).toFixed(1)}" r="${i===n-1?5:3.5}" fill="${i===n-1?"var(--ochre)":"var(--brand)"}"><title>${esc(p.label)}: ${p.pct}%</title></circle>`).join("");
+  const last=points[n-1];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Балдың өсу графигі">${g}<path d="${area}" fill="var(--brand)" opacity=".10"/><path d="${d}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>${dots}<text x="${x(n-1)}" y="${y(last.pct)-10}" text-anchor="end" font-size="12" font-weight="800" fill="var(--ochre)">${last.pct}%</text></svg>`;
+}
+function topicBars(rows){
+  if(!rows.length) return `<p class="muted" style="margin:0">Тақырыптар бойынша талдау алғашқы тесттен кейін шығады.</p>`;
+  return `<div class="bars">`+rows.map(r=>{const p=pct(r.correct,r.total);const col=p>=85?"var(--ok)":p>=60?"var(--warn)":"var(--bad)";
+    return `<span>${esc(r.topic)}</span><span class="bar"><i style="width:${p}%;background:${col}"></i></span><span class="n">${p}% <span class="muted" style="font-weight:600">${r.correct}/${r.total}</span></span>`}).join("")+`</div>`;
+}
+function statsBlock(st,forTeacher){
+  const at=st.attempts||[]; const n=at.length;
+  const avg=n?Math.round(at.reduce((s,a)=>s+pct(a.score,a.total),0)/n):0;
+  const best=n?Math.max(...at.map(a=>pct(a.score,a.total))):0;
+  const totalQ=at.reduce((s,a)=>s+a.total,0), totalOk=at.reduce((s,a)=>s+a.score,0);
+  const byTest={};(st.topics||[]).forEach(r=>{(byTest[r.test_title]=byTest[r.test_title]||[]).push(r)});
+  const weak=(st.topics||[]).filter(r=>r.total>=3).map(r=>({...r,p:pct(r.correct,r.total)})).sort((a,b)=>a.p-b.p).slice(0,3);
+  const pts=at.slice().reverse().map(a=>({pct:pct(a.score,a.total),label:a.test_title+", "+a.variant+"-нұсқа"}));
+  return `
+  <div class="tiles">
+    <div class="tile"><b>${n}</b><span>тапсырылған тест</span></div>
+    <div class="tile"><b>${avg}%</b><span>орташа нәтиже</span></div>
+    <div class="tile"><b>${best}%</b><span>ең жақсы нәтиже</span></div>
+    <div class="tile"><b>${totalOk}/${totalQ}</b><span>дұрыс жауап</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Нәтиже динамикасы</h3>${lineChart(pts)}</div>
+    <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Назар аудару керек тақырыптар</h3>${weak.length?`<div class="stack" style="gap:10px">`+weak.map(w=>`<div><div class="row" style="justify-content:space-between"><b style="font-size:15px">${esc(w.topic)}</b><span class="pill ${pillCls(w.p)}">${w.p}%</span></div><div class="muted" style="font-size:13px">${esc(w.test_title)} · ${w.correct}/${w.total} дұрыс</div></div>`).join("")+`</div>`:`<p class="muted" style="margin:0">Әлі дерек аз. Бірнеше тест тапсырған соң әлсіз тақырыптар осында шығады.</p>`}</div>
+  </div>
+  ${Object.keys(byTest).map(t=>`<div class="card"><h3 style="font-size:18px;margin-bottom:12px">Тақырыптар бойынша · ${esc(t)}</h3>${topicBars(byTest[t])}</div>`).join("")}
+  <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Тапсырылған тесттер</h3>
+   ${n?`<div class="scroll"><table class="table"><thead><tr><th>Күні</th><th>Тест</th><th>Нұсқа</th><th>Режим</th><th>Балл</th><th>Уақыты</th><th></th></tr></thead><tbody>`+
+   at.map(a=>{const p=pct(a.score,a.total);return `<tr><td>${fmtDate(a.finished_at)}</td><td>${esc(a.test_title)}</td><td>${a.variant}</td><td>${a.mode==="prac"?"жаттығу":"сынақ"}</td><td><span class="pill ${pillCls(p)}">${a.score}/${a.total} · ${p}%</span></td><td>${fmtDur(a.duration)}</td><td><a href="#rv-${a.id}">Талдау</a></td></tr>`}).join("")+`</tbody></table></div>`:`<p class="muted" style="margin:0">Әлі тест тапсырылған жоқ.</p>`}
+  </div>`;
+}
+
+/* ---------- оқушы кабинеті ---------- */
+let pick={};
+async function viewDash(){
+  $("#view").innerHTML=`<p class="muted">Жүктелуде…</p>`;
+  const [tests,st]=await Promise.all([rpc("tests_list",{p_token:S.token}),rpc("my_stats",{p_token:S.token})]);
+  $("#view").innerHTML=`<div class="stack">
+    <div><div class="eyebrow">Жеке кабинет</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">Сәлем, ${esc(S.name)}!</h1></div>
+    <h2 style="font-size:22px">Тест тапсыру</h2>
+    <div class="grid2" id="testCards"></div>
+    <h2 style="font-size:22px;margin-top:8px">Менің нәтижелерім</h2>
+    ${statsBlock(st)}
+  </div>`;
+  const box=$("#testCards");
+  tests.forEach(t=>{
+    const my=t.my||{}; if(!pick[t.id]){let nx=1;for(let v=1;v<=t.n_variants;v++){if(!my[v]){nx=v;break}}pick[t.id]={v:nx,mode:"exam"}}
+    const c=document.createElement("div");c.className="card testcard";
+    const draw=()=>{const p=pick[t.id];
+      c.innerHTML=`<div class="row" style="justify-content:space-between"><span class="chip ${t.subject==="adebiet"?"":"blue"}">${esc(t.grade_label)}</span><span class="muted" style="font-size:13px">${t.n_questions} сұрақ · ${t.n_variants} нұсқа</span></div>
+      <h3 style="font-size:20px">${esc(t.title)}</h3><p class="muted" style="margin:0;font-size:14px">${esc(t.description)}</p>
+      <div><label>Нұсқа</label><div class="vgrid">${Array.from({length:t.n_variants},(_,i)=>i+1).map(v=>{const m=my[v];return `<button class="vbtn ${m?"done":""}" data-v="${v}" aria-pressed="${v===p.v}">${v}-нұсқа<small>${m?"ең жақсы "+m.best+"/"+t.per_variant:"жаңа"}</small></button>`}).join("")}</div></div>
+      <div class="modes"><button class="mbtn" data-m="exam" aria-pressed="${p.mode==="exam"}"><b>Сынақ</b><span>Жауаптар соңында ашылады</span></button><button class="mbtn" data-m="prac" aria-pressed="${p.mode==="prac"}"><b>Жаттығу</b><span>Әр жауаптан кейін түсініктеме</span></button></div>
+      <div class="row"><button class="btn go">${p.v}-нұсқаны бастау</button><span class="err"></span></div>`;
+      c.querySelectorAll(".vbtn").forEach(b=>b.onclick=()=>{p.v=+b.dataset.v;draw()});
+      c.querySelectorAll(".mbtn").forEach(b=>b.onclick=()=>{p.mode=b.dataset.m;draw()});
+      c.querySelector(".go").onclick=async e=>{e.target.disabled=true;
+        try{const d=await rpc("attempt_start",{p_token:S.token,p_test:t.id,p_variant:p.v,p_mode:p.mode});
+          QZ={...d,test:t,variant:p.v,cur:0,ans:{},fb:{},t0:Date.now()};go("quiz")}
+        catch(err){c.querySelector(".err").textContent=err.message;e.target.disabled=false}};
+    };draw();box.appendChild(c);
+  });
+}
+
+/* ---------- тест ---------- */
+function renderQuiz(){
+  if(!QZ||!QZ.items[QZ.cur]) return go("dash");
+  const q=QZ.items[QZ.cur], L="ABCD", N=QZ.items.length, fb=QZ.fb[q.pos], prac=QZ.mode==="prac";
+  const answered=Object.keys(QZ.ans).length;
+  $("#view").innerHTML=`<div class="stack">
+   <div class="card stack" style="gap:10px"><div class="qhead"><span>${esc(QZ.test.title)} · ${QZ.variant}-нұсқа · ${prac?"жаттығу":"сынақ"}</span><span id="tmr">${fmtDur(Math.round((Date.now()-QZ.t0)/1000))}</span></div><div class="prog"><i style="width:${100*answered/N}%"></i></div></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><span class="chip">${esc(q.topic||"")}</span><b class="muted" style="font-variant-numeric:tabular-nums">${QZ.cur+1} / ${N}</b></div>
+     <div class="qtext">${esc(q.q)}</div>
+     <div class="opts">${q.options.map((o,k)=>{let c="opt";const ch=k+1;
+        if(fb){if(ch===fb.correct_choice)c+=" ok";else if(ch===QZ.ans[q.pos])c+=" bad"}else if(QZ.ans[q.pos]===ch)c+=" sel";
+        return `<button class="${c}" data-c="${ch}" ${fb?"disabled":""}><span class="k">${L[k]}</span><span>${esc(o)}</span></button>`}).join("")}</div>
+     ${fb?`<div class="expl"><b>${fb.correct?"Дұрыс!":"Қате."}</b> ${esc(fb.expl||"")}</div>`:""}
+     <div class="row" style="margin-top:18px"><button class="btn ghost" id="prev" ${QZ.cur===0?"disabled":""}>← Алдыңғы</button><span class="spacer"></span><button class="btn" id="next">${QZ.cur===N-1?"Аяқтау":"Келесі →"}</button></div>
+     <div class="err" id="qErr"></div></div>
+   <div class="card"><div class="row" style="margin-bottom:10px"><b>Сұрақтар картасы</b><span class="spacer"></span><span class="muted">Жауап берілді: ${answered}/${N}</span></div>
+     <div class="map">${QZ.items.map((it,i)=>{let c="cell";const f=QZ.fb[it.pos];if(f)c+=f.correct?" okc":" badc";else if(QZ.ans[it.pos])c+=" done";if(i===QZ.cur)c+=" cur";return `<button class="${c}" data-i="${i}">${i+1}</button>`}).join("")}</div>
+     <div class="row" style="margin-top:14px"><span class="spacer"></span><button class="btn" id="fin">Тестті аяқтау</button></div>
+     <div class="confirm" id="conf" hidden><b id="confT"></b><div class="row" style="margin-top:10px"><button class="btn" id="confY">Иә, аяқтаймын</button><button class="btn ghost" id="confN">Жалғастыру</button></div></div></div></div>`;
+  clearInterval(timer);timer=setInterval(()=>{const e=$("#tmr");if(e)e.textContent=fmtDur(Math.round((Date.now()-QZ.t0)/1000))},1000);
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=async()=>{const ch=+b.dataset.c;
+    try{const d=await rpc("attempt_answer",{p_token:S.token,p_attempt:QZ.attempt,p_pos:q.pos,p_choice:ch});
+      QZ.ans[q.pos]=ch; if(prac) QZ.fb[q.pos]=d; renderQuiz();
+      if(!prac){const at=QZ.cur;setTimeout(()=>{if(QZ&&QZ.cur===at&&QZ.cur<N-1){QZ.cur++;renderQuiz()}},200)}}
+    catch(err){$("#qErr").textContent=err.message}});
+  $("#prev").onclick=()=>{QZ.cur--;renderQuiz()};
+  $("#next").onclick=()=>{if(QZ.cur<N-1){QZ.cur++;renderQuiz()}else askFin()};
+  document.querySelectorAll(".cell").forEach(b=>b.onclick=()=>{QZ.cur=+b.dataset.i;renderQuiz()});
+  $("#fin").onclick=askFin; $("#confN").onclick=()=>$("#conf").hidden=true;
+  $("#confY").onclick=finish;
+  function askFin(){const left=N-Object.keys(QZ.ans).length;if(!left)return finish();$("#confT").textContent=`${left} сұраққа жауап берілмеді, олар 0 балл болып есептеледі. Аяқтайсыз ба?`;$("#conf").hidden=false;$("#conf").scrollIntoView({block:"center"})}
+}
+async function finish(){
+  clearInterval(timer);
+  try{const r=await rpc("attempt_finish",{p_token:S.token,p_attempt:QZ.attempt});QZ=null;showReview(r,true)}
+  catch(err){toast(err.message)}
+}
+
+/* ---------- нәтиже / талдау ---------- */
+async function viewReview(id){
+  $("#view").innerHTML=`<p class="muted">Жүктелуде…</p>`;
+  const r=await rpc("attempt_review",{p_token:S.token,p_attempt:id});showReview(r,false);
+}
+function showReview(r,fresh){
+  if(location.hash.slice(1)!=="rv-"+r.attempt) history.replaceState(null,"","#rv-"+r.attempt);
+  const p=pct(r.score,r.total);let onlyWrong=true;
+  const back=S.role==="teacher"?`<button class="btn ghost" onclick="history.back()">← Артқа</button>`:`<button class="btn" id="again">Келесі тест</button><button class="btn ghost" id="toDash">Кабинетке</button>`;
+  $("#view").innerHTML=`<div class="stack">
+   <div class="card"><div class="eyebrow">${esc(r.test_title)} · ${r.variant}-нұсқа · ${r.mode==="prac"?"жаттығу":"сынақ"} · ${fmtDate(r.finished_at)}</div>
+     <div class="row" style="gap:22px;margin-top:10px"><div class="big">${r.score}<small>/${r.total}</small></div>
+       <div class="stack" style="gap:6px"><span class="pill ${pillCls(p)}" style="font-size:15px">${p}% · баға ${grade(p)}</span><span class="muted">Уақыты: ${fmtDur(r.duration)}</span>${fresh?`<span class="muted">Нәтиже кабинетке сақталды.</span>`:""}</div></div>
+     <div class="row" style="margin-top:16px">${back}</div></div>
+   <div class="card"><h3 style="font-size:18px;margin-bottom:12px">Тақырыптар бойынша</h3>${topicBars(r.by_topic||[])}</div>
+   <div class="card"><div class="row"><h3 style="font-size:18px">Жауаптарды талдау</h3><span class="spacer"></span><button class="btn small" id="fW">Тек қателер</button><button class="btn ghost small" id="fA">Барлығы</button></div><div id="rvList"></div></div></div>`;
+  const L="ABCD";
+  const draw=()=>{$("#fW").className="btn small"+(onlyWrong?"":" ghost");$("#fA").className="btn small"+(onlyWrong?" ghost":"");
+    const rows=r.items.filter(it=>!onlyWrong||!it.is_correct);
+    $("#rvList").innerHTML=rows.length?rows.map(it=>`<div class="rv"><div class="q"><span class="pill ${it.is_correct?"ok":"bad"}" style="margin-right:6px">${it.pos} · ${it.is_correct?"дұрыс":"қате"}</span>${esc(it.q)}</div>
+      ${it.is_correct?"":`<div class="a">Берілген жауап: ${it.chosen?esc(L[it.chosen-1]+") "+it.options[it.chosen-1]):"<i>жауап жоқ</i>"}</div>`}
+      <div class="a"><b>Дұрыс жауап:</b> ${esc(L[it.correct-1]+") "+it.options[it.correct-1])}</div><div class="a muted">${esc(it.expl||"")}</div></div>`).join(""):`<p class="muted" style="margin-top:12px">Қате жоқ. Барлық сұраққа дұрыс жауап берілді!</p>`};
+  $("#fW").onclick=()=>{onlyWrong=true;draw()};$("#fA").onclick=()=>{onlyWrong=false;draw()};draw();
+  if($("#again"))$("#again").onclick=()=>{delete pick[r.test_id];go("dash")};
+  if($("#toDash"))$("#toDash").onclick=()=>go("dash");
+}
+
+/* ---------- мұғалім ---------- */
+async function viewTeacher(){
+  $("#view").innerHTML=`<p class="muted">Жүктелуде…</p>`;
+  const d=await rpc("teacher_overview",{p_token:S.token});
+  const st=d.students||[];
+  $("#view").innerHTML=`<div class="stack">
+   <div><div class="eyebrow">Мұғалім кабинеті</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">${esc(S.name)}</h1></div>
+   <div class="tiles"><div class="tile"><b>${st.length}</b><span>оқушы</span></div><div class="tile"><b>${st.reduce((s,x)=>s+(x.attempts||0),0)}</b><span>тапсырылған тест</span></div>
+     <div class="tile"><b>${st.filter(x=>x.attempts).length?Math.round(st.filter(x=>x.attempts).reduce((s,x)=>s+(+x.avg_pct||0),0)/st.filter(x=>x.attempts).length):0}%</b><span>орташа нәтиже</span></div></div>
+   <div class="card"><div class="row"><h3 style="font-size:18px">Оқушылар</h3><span class="spacer"></span><button class="btn small" id="addSt">+ Оқушы қосу</button></div>
+     ${st.length?`<div class="scroll" style="margin-top:10px"><table class="table"><thead><tr><th>Аты-жөні</th><th>Логин</th><th>Сынып</th><th>Тест</th><th>Орташа</th><th>Ең жақсы</th><th>Соңғы</th><th></th></tr></thead><tbody>`+
+      st.map(x=>`<tr><td><a href="#st-${x.id}"><b>${esc(x.name)}</b></a></td><td>${esc(x.login)}</td><td>${x.grade||"—"}</td><td>${x.attempts||0}</td><td>${x.attempts?`<span class="pill ${pillCls(+x.avg_pct)}">${x.avg_pct}%</span>`:"—"}</td><td>${x.attempts?x.best_pct+"%":"—"}</td><td>${fmtDate(x.last)}</td><td><a href="#st-${x.id}">Ашу</a></td></tr>`).join("")+`</tbody></table></div>`
+      :`<p class="muted">Әлі оқушы жоқ. «Оқушы қосу» батырмасын басыңыз.</p>`}</div>
+   <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Соңғы тапсырылған тесттер</h3>
+     ${(d.recent||[]).length?`<div class="scroll"><table class="table"><thead><tr><th>Күні</th><th>Оқушы</th><th>Тест</th><th>Нұсқа</th><th>Балл</th><th></th></tr></thead><tbody>`+
+      d.recent.map(a=>{const p=pct(a.score,a.total);return `<tr><td>${fmtDate(a.finished_at)}</td><td>${esc(a.name)}</td><td>${esc(a.test_title)}</td><td>${a.variant}</td><td><span class="pill ${pillCls(p)}">${a.score}/${a.total}</span></td><td><a href="#rv-${a.id}">Талдау</a></td></tr>`}).join("")+`</tbody></table></div>`:`<p class="muted" style="margin:0">Әлі нәтиже жоқ.</p>`}</div></div>`;
+  $("#addSt").onclick=addStudentModal;
+}
+function addStudentModal(){
+  const m=document.createElement("div");m.className="modal";const pw=genPass();
+  m.innerHTML=`<form class="card stack" style="gap:14px"><h3>Оқушы қосу</h3>
+    <div><label for="aName">Аты-жөні</label><input id="aName" required placeholder="Мысалы: Әлинұр Серікұлы"></div>
+    <div class="row" style="gap:12px;flex-wrap:nowrap"><div style="flex:1"><label for="aGrade">Сынып</label><select id="aGrade">${[5,6,7,8,9,10,11].map(g=>`<option ${g===7?"selected":""}>${g}</option>`).join("")}</select></div>
+    <div style="flex:2"><label for="aLogin">Логин</label><input id="aLogin" required autocapitalize="off" spellcheck="false"></div></div>
+    <div><label for="aPass">Құпиясөз</label><input id="aPass" required value="${pw}"></div>
+    <div class="err" id="aErr"></div>
+    <div class="row"><button class="btn" type="submit">Қосу</button><button class="btn ghost" type="button" id="aCancel">Бас тарту</button></div></form>`;
+  document.body.appendChild(m);
+  const nm=m.querySelector("#aName"), lg=m.querySelector("#aLogin");let touched=false;
+  lg.oninput=()=>touched=true; nm.oninput=()=>{if(!touched)lg.value=translit(nm.value)};
+  m.querySelector("#aCancel").onclick=()=>m.remove();
+  m.querySelector("form").onsubmit=async e=>{e.preventDefault();
+    const login=lg.value.trim().toLowerCase(), pass=m.querySelector("#aPass").value;
+    try{await rpc("teacher_create_student",{p_token:S.token,p_full_name:nm.value,p_grade:+m.querySelector("#aGrade").value,p_login:login,p_password:pass});
+      m.innerHTML=`<div class="card stack" style="gap:12px"><h3>Оқушы қосылды</h3><p class="muted" style="margin:0">Мына деректерді оқушыға беріңіз. Құпиясөз кейін қайта көрсетілмейді, қажет болса жаңасын орнатасыз.</p>
+        <div class="creds" id="cr">Сайт: ${esc(location.origin+location.pathname)}\nЛогин: ${esc(login)}\nҚұпиясөз: ${esc(pass)}</div>
+        <div class="row"><button class="btn" id="cp">Көшіру</button><button class="btn ghost" id="ok">Дайын</button></div></div>`;
+      m.querySelector("#cp").onclick=()=>{navigator.clipboard.writeText(m.querySelector("#cr").textContent).then(()=>toast("Көшірілді")).catch(()=>{const r=document.createRange();r.selectNodeContents(m.querySelector("#cr"));getSelection().removeAllRanges();getSelection().addRange(r)})};
+      m.querySelector("#ok").onclick=()=>{m.remove();route()};}
+    catch(err){m.querySelector("#aErr").textContent=err.message}};
+}
+async function viewTeacherStudent(id){
+  $("#view").innerHTML=`<p class="muted">Жүктелуде…</p>`;
+  const st=await rpc("teacher_student",{p_token:S.token,p_student:id});
+  $("#view").innerHTML=`<div class="stack">
+   <div class="row"><a class="btn ghost small" href="#teacher">← Оқушылар</a></div>
+   <div class="row" style="align-items:flex-end"><div><div class="eyebrow">Оқушы · ${st.student.grade||"—"} сынып · логин: ${esc(st.student.login)}</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">${esc(st.student.name)}</h1></div><span class="spacer"></span>
+     <button class="btn ghost small" id="rp">Жаңа құпиясөз</button><button class="btn danger small" id="dl">Жою</button></div>
+   ${statsBlock(st,true)}</div>`;
+  $("#rp").onclick=async()=>{const pw=genPass();if(!await ask(`${st.student.name} үшін жаңа құпиясөз: ${pw}\nОрнатайын ба?`))return;
+    try{await rpc("teacher_reset_password",{p_token:S.token,p_student:id,p_password:pw});await info("Жаңа құпиясөз орнатылды",`Логин: ${st.student.login}\nҚұпиясөз: ${pw}`)}catch(e){toast(e.message)}};
+  $("#dl").onclick=async()=>{if(!await ask(`${st.student.name} және оның барлық нәтижесі жойылады. Бұл әрекетті қайтару мүмкін емес. Жоямын ба?`))return;
+    try{await rpc("teacher_delete_student",{p_token:S.token,p_student:id});toast("Оқушы жойылды");go("teacher")}catch(e){toast(e.message)}};
+}
+function ask(text){return new Promise(res=>{const m=document.createElement("div");m.className="modal";
+  m.innerHTML=`<div class="card stack" style="gap:14px"><div class="creds" style="font-family:inherit">${esc(text)}</div><div class="row"><button class="btn" id="y">Иә</button><button class="btn ghost" id="n">Жоқ</button></div></div>`;
+  document.body.appendChild(m);m.querySelector("#y").onclick=()=>{m.remove();res(true)};m.querySelector("#n").onclick=()=>{m.remove();res(false)}})}
+function info(title,text){return new Promise(res=>{const m=document.createElement("div");m.className="modal";
+  m.innerHTML=`<div class="card stack" style="gap:12px"><h3>${esc(title)}</h3><div class="creds">${esc(text)}</div><div class="row"><button class="btn" id="ok">Дайын</button></div></div>`;
+  document.body.appendChild(m);m.querySelector("#ok").onclick=()=>{m.remove();res()}})}
+
+route();
+</script>
+</body>
+</html>

@@ -19,9 +19,10 @@ for i, a in enumerate(sorted(A, key=lambda a: a["born"])):
     body = {k: a[k] for k in ("lead", "role", "years", "facts", "works", "heroes", "quote", "know")}; body["quiz"] = quiz(a["quiz"], a["id"])
     rows.append((a["id"], "author", "k", a["name"], a["years"], a["born"], i, body))
 ids = set()
-print("begin;"); print(f"delete from theory where grade = {g};")
+print("begin;")
 for (id_, kind, topic, title, sub, born, sort, body) in rows:
     assert id_ not in ids, id_; ids.add(id_)
-    print(f"insert into theory(id,grade,kind,topic,title,sub,born,sort,body) values ({s(id_)},{g},{s(kind)},{s(topic)},{s(title)},{s(sub)},{born if born else 'null'},{sort},{s(json.dumps(body, ensure_ascii=False))}::jsonb);")
+    print(f"insert into theory(id,grade,kind,topic,title,sub,born,sort,body) values ({s(id_)},{g},{s(kind)},{s(topic)},{s(title)},{s(sub)},{born if born else 'null'},{sort},{s(json.dumps(body, ensure_ascii=False))}::jsonb) on conflict (id) do update set grade=excluded.grade, kind=excluded.kind, topic=excluded.topic, title=excluded.title, sub=excluded.sub, born=excluded.born, sort=excluded.sort, body=excluded.body;")
+print(f"delete from theory where grade = {g} and id not in ({','.join(s(i) for i in ids)});")
 print("commit;")
 print(f"-- {len(rows)} rows", file=sys.stderr)

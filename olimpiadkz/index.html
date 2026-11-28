@@ -4,46 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Олимпиада KZ</title>
-<meta name="description" content="Қазақ тілі мен әдебиеті олимпиадасына дайындық: оқулық негізіндегі тесттер, жеке кабинет, нәтиже талдауы.">
+<meta name="description" content="Қазақ тілі мен әдебиеті олимпиадасына дайындық платформасы: 5–8 сыныптар, олимпиада форматындағы тесттер, оқулық негізіндегі түсініктеме, мұғалім кабинеті және нәтиже талдауы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800;900&display=swap">
 <style>
-/* Layout: жоғарыда жабысқақ навигация, ортада бір бағаналы контент (max 980px); бренд – терең лазурит + охра (тас жазу мотиві) */
+/* Бренд: терең лазурит + охра (қазақ оюы мотиві). Бір бағаналы контент, max 1080px. */
 :root{
-  --bg:#f4f6f9; --surface:#ffffff; --sunk:#e9eef4; --line:#d3dbe4;
-  --fg:#15202b; --muted:#5a6a7a;
-  --brand:#1b4f8f; --brand-soft:#e0eaf7; --brand-ink:#ffffff;
-  --ochre:#b5762a; --ochre-soft:#f7ebd9;
+  --bg:#f5f3ee; --surface:#ffffff; --sunk:#ece8df; --line:#ddd6c8;
+  --fg:#16212c; --muted:#5d6874;
+  --brand:#17457f; --brand-2:#0f2f58; --brand-soft:#e1e9f5; --brand-ink:#ffffff;
+  --ochre:#b8792b; --ochre-2:#d79a45; --ochre-soft:#f6ead8;
   --ok:#1e7a4c; --ok-soft:#dcf1e5; --bad:#b4372c; --bad-soft:#f9e1de; --warn:#a86a00; --warn-soft:#fbefd6;
   --f-display:"Lora",Georgia,"Times New Roman",serif;
   --f-body:"Nunito","Segoe UI",Roboto,Arial,sans-serif;
-  --r:14px;
+  --r:16px; --shadow:0 1px 2px rgba(20,30,40,.06),0 8px 24px rgba(20,30,40,.06);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e141b; --surface:#16202a; --sunk:#1d2935; --line:#2b3947; --fg:#e7edf3; --muted:#9aabbc;
-  --brand:#7eb0ef; --brand-soft:#1b2f4d; --brand-ink:#0e141b; --ochre:#e2a95e; --ochre-soft:#3a2b17;
-  --ok:#5fcf95; --ok-soft:#153525; --bad:#f08a80; --bad-soft:#3d1c19; --warn:#f0c060; --warn-soft:#3a2e12; color-scheme:dark}}
+  --bg:#0d131a; --surface:#151f29; --sunk:#1c2733; --line:#2a3846; --fg:#e8edf2; --muted:#9aa9b8;
+  --brand:#86b4ee; --brand-2:#0b1f38; --brand-soft:#1a2e4b; --brand-ink:#0d131a; --ochre:#e3ad66; --ochre-2:#e3ad66; --ochre-soft:#3a2b17;
+  --ok:#5fcf95; --ok-soft:#153525; --bad:#f08a80; --bad-soft:#3d1c19; --warn:#f0c060; --warn-soft:#3a2e12; --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0e141b; --surface:#16202a; --sunk:#1d2935; --line:#2b3947; --fg:#e7edf3; --muted:#9aabbc;
-  --brand:#7eb0ef; --brand-soft:#1b2f4d; --brand-ink:#0e141b; --ochre:#e2a95e; --ochre-soft:#3a2b17;
-  --ok:#5fcf95; --ok-soft:#153525; --bad:#f08a80; --bad-soft:#3d1c19; --warn:#f0c060; --warn-soft:#3a2e12; color-scheme:dark}
+  --bg:#0d131a; --surface:#151f29; --sunk:#1c2733; --line:#2a3846; --fg:#e8edf2; --muted:#9aa9b8;
+  --brand:#86b4ee; --brand-2:#0b1f38; --brand-soft:#1a2e4b; --brand-ink:#0d131a; --ochre:#e3ad66; --ochre-2:#e3ad66; --ochre-soft:#3a2b17;
+  --ok:#5fcf95; --ok-soft:#153525; --bad:#f08a80; --bad-soft:#3d1c19; --warn:#f0c060; --warn-soft:#3a2e12; --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.18;text-wrap:balance}
+p{margin:0}
 a{color:var(--brand)}
 button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 .gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:980px;margin:0 auto}
+.wrap{max-width:1080px;margin:0 auto}
+.wrap>*{min-width:0}
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:10px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--fg);text-decoration:none}
-.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:17px;font-family:var(--f-display)}
-.logo small{display:block;font-family:var(--f-body);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+.logo .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-size:18px;font-family:var(--f-display);box-shadow:inset 0 -3px 0 var(--ochre-2)}
+.logo small{display:block;font-family:var(--f-body);font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+.navlinks{display:flex;gap:4px;margin-left:12px}
+.navlinks a{font-weight:700;font-size:15px;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+.navlinks a:hover{color:var(--fg);background:var(--sunk)}
 .spacer{flex:1}
 .who{font-size:14px;color:var(--muted);text-align:right;line-height:1.25}
 .who b{color:var(--fg);display:block}
@@ -51,67 +57,137 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 main{padding-block:24px 64px}
 .stack{display:flex;flex-direction:column;gap:18px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 .muted{color:var(--muted)}
-.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:800;background:var(--brand);color:var(--brand-ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn{border:0;border-radius:11px;padding:12px 20px;font-weight:800;background:var(--brand);color:var(--brand-ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,filter .12s}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.accent{background:var(--ochre);color:#fff}
 .btn.ghost{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
-.btn.small{padding:7px 12px;font-size:14px}
+.btn.light{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.btn.small{padding:7px 12px;font-size:14px;border-radius:9px}
+.btn.lg{padding:15px 26px;font-size:17px}
 .btn.danger{background:transparent;color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-label{display:block;font-weight:700;margin-bottom:6px;font-size:14px}
-input,select{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+label{display:block;font-weight:800;margin-bottom:6px;font-size:14px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+textarea{min-height:84px;resize:vertical}
 .err{color:var(--bad);font-weight:700;font-size:14px;min-height:1.2em}
 .chip{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--ochre-soft);color:var(--ochre)}
 .chip.blue{background:var(--brand-soft);color:var(--brand)}
+.chip.green{background:var(--ok-soft);color:var(--ok)}
+.chip.red{background:var(--bad-soft);color:var(--bad)}
+.chip.gray{background:var(--sunk);color:var(--muted)}
 .pill{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
 .pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.mid{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
 .table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
-.table th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:800;padding:8px 6px;border-bottom:1px solid var(--line)}
+.table th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:800;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 .table td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .scroll{overflow-x:auto}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .tile b{display:block;font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
 .tile span{font-size:13px;color:var(--muted);font-weight:700}
-/* landing */
-.hero{padding-block:48px 28px}
-.hero h1{font-size:clamp(30px,5.4vw,52px);max-width:16ch}
-.hero h1 em{font-style:italic;color:var(--ochre)}
-.hero p.lead{font-size:18px;color:var(--muted);max-width:56ch;margin:16px 0 0}
-.herogrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
-@media (max-width:820px){.herogrid{grid-template-columns:1fr}}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.feat .card{padding:18px}
-.feat h3{font-size:18px;margin-bottom:6px}
-.feat .num{font-family:var(--f-display);font-size:30px;color:var(--brand);font-weight:700}
-.gtabs{display:flex;flex-wrap:wrap;gap:8px}.gtab{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}.gtab[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.subj{border-radius:var(--r);padding:20px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
-.subj::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--brand)}
-.subj.lit::before{background:var(--ochre)}
-.subj h3{font-size:20px}
-.soon{opacity:.75}
-.runes{font-size:13px;letter-spacing:.35em;color:var(--ochre);overflow:hidden;white-space:nowrap;user-select:none}
-/* dashboard */
+.banner{border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-weight:700}
+.banner.warn{background:var(--warn-soft);color:var(--warn)} .banner.ok{background:var(--ok-soft);color:var(--ok)} .banner.bad{background:var(--bad-soft);color:var(--bad)}
+.banner .grow{flex:1;min-width:200px}
+.meter{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden;min-width:120px;flex:1}.meter i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{border:0;background:transparent;font-weight:800;color:var(--muted);padding:8px 14px;border-radius:9px}
+.tab[aria-selected=true]{background:var(--brand-soft);color:var(--brand)}
+.tab .badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--ochre);color:#fff;font-size:12px}
+/* ---------- landing ---------- */
+.landing main,.landing{padding:0}
+.hero{position:relative;color:#fff;background:radial-gradient(1200px 500px at 85% -10%,rgba(215,154,69,.35),transparent 60%),linear-gradient(160deg,var(--brand) 0%,var(--brand-2) 70%);overflow:hidden}
+:root[data-theme="dark"] .hero{background:linear-gradient(160deg,#173b6a 0%,#0a1a30 70%)}
+.hero .orn{position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M60 18c-14 0-22 10-22 20 0 9 7 15 14 15 6 0 10-4 10-9 0-4-3-7-6-7M60 18c14 0 22 10 22 20 0 9-7 15-14 15-6 0-10-4-10-9 0-4 3-7 6-7M60 102c-14 0-22-10-22-20 0-9 7-15 14-15 6 0 10 4 10 9 0 4-3 7-6 7M60 102c14 0 22-10 22-20 0-9-7-15-14-15-6 0-10 4-10 9 0 4 3 7 6 7'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-block:64px 72px}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr;padding-block:40px 48px;gap:28px}}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:99px;font-weight:800;font-size:13px}
+.hero h1{font-size:clamp(32px,5.6vw,58px);margin-top:18px;color:#fff}
+.hero h1 em{font-style:italic;color:var(--ochre-2)}
+.hero .lead{font-size:clamp(16px,2vw,19px);opacity:.88;max-width:52ch;margin-top:18px}
+.hero .cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.hero .trust{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;font-weight:700;opacity:.9}
+.hero .trust span::before{content:"✓ ";color:var(--ochre-2)}
+.mock{background:var(--surface);color:var(--fg);border-radius:20px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(1.2deg)}
+.mock .mtop{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted)}
+.mock .mq{font-weight:800;margin:12px 0;font-size:16px}
+.mock .mo{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:11px;padding:9px 12px;margin-top:8px;font-size:14px}
+.mock .mo b{width:24px;height:24px;border-radius:7px;background:var(--sunk);display:grid;place-items:center;font-size:12px;flex:none}
+.mock .mo.ok{border-color:var(--ok);background:var(--ok-soft)}.mock .mo.ok b{background:var(--ok);color:#fff}
+.mock .mx{margin-top:10px;background:var(--ochre-soft);border-radius:10px;padding:10px 12px;font-size:13px}
+.mock .mprog{height:6px;border-radius:99px;background:var(--sunk);margin-top:10px;overflow:hidden}.mock .mprog i{display:block;height:100%;width:62%;background:var(--brand)}
+.sec{padding-block:64px}
+.sec.alt{background:var(--surface);border-block:1px solid var(--line)}
+.sec h2{font-size:clamp(26px,3.6vw,38px)}
+.sec .sub{color:var(--muted);font-size:17px;max-width:62ch;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-36px;position:relative;z-index:2}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);margin-top:-24px}}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.stats b{display:block;font-family:var(--f-display);font-size:clamp(26px,3.4vw,36px);color:var(--brand);line-height:1.1}
+.stats span{font-size:14px;font-weight:700;color:var(--muted)}
+.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:30px}
+.benefit{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.benefit .ic{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:12px}
+.benefit h3{font-size:19px;margin-bottom:6px}
+.benefit p{color:var(--muted);font-size:15px}
+.format{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media (max-width:760px){.format{grid-template-columns:1fr}}
+.format div{border-radius:16px;padding:22px;border:1px solid var(--line);background:var(--bg)}
+.format b{font-family:var(--f-display);font-size:34px;color:var(--ochre)}
+.grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
+.grade{border-radius:16px;padding:20px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.grade::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--brand),var(--ochre))}
+.grade .gn{font-family:var(--f-display);font-size:40px;font-weight:700;color:var(--brand);line-height:1}
+.grade h3{font-size:18px;margin-top:6px}
+.grade p{font-size:14px;color:var(--muted);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px;counter-reset:s}
+.step{position:relative;padding:22px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:30px;height:30px;border-radius:50%;background:var(--ochre);color:#fff;font-weight:900;display:grid;place-items:center}
+.step h3{font-size:18px;margin:8px 0 6px}
+.step p{color:var(--muted);font-size:15px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:30px;align-items:stretch}
+.plan{border-radius:20px;padding:26px;background:var(--surface);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.plan.best{border-color:var(--ochre);box-shadow:0 18px 40px rgba(184,121,43,.18);position:relative}
+.plan.best::after{content:"Тиімді";position:absolute;top:-13px;right:20px;background:var(--ochre);color:#fff;font-weight:900;font-size:13px;padding:4px 12px;border-radius:99px}
+.plan .price{font-family:var(--f-display);font-size:44px;font-weight:700;line-height:1}
+.plan .price small{font-family:var(--f-body);font-size:16px;color:var(--muted);font-weight:700}
+.plan ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.plan li::before{content:"✓";color:var(--ok);font-weight:900;margin-right:8px}
+.plan .btn{margin-top:auto}
+.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:30px}
+@media (max-width:820px){.pay{grid-template-columns:1fr}}
+.kaspi{border-radius:18px;padding:22px;background:linear-gradient(150deg,#f14635,#c9281b);color:#fff}
+.kaspi h3{color:#fff;font-size:20px}
+.kaspi ol{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.kaspi .num{font-size:24px;font-weight:900;letter-spacing:.02em;margin-top:10px}
+.faq{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.faq summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:"+";color:var(--ochre);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:10px}
+.final{border-radius:24px;padding:40px 28px;text-align:center;color:#fff;background:linear-gradient(150deg,var(--brand),var(--brand-2))}
+.final h2{color:#fff}
+/* ---------- кабинеттер ---------- */
 .testcard{display:flex;flex-direction:column;gap:12px}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px}.gtab{font:inherit;font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}.gtab[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .vbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:8px 4px;font-weight:800;font-size:14px;line-height:1.2}
 .vbtn small{display:block;font-weight:700;font-size:11px;color:var(--muted)}
-.vbtn.done{border-color:var(--ok);}
-.vbtn.done small{color:var(--ok)}
+.vbtn.done{border-color:var(--ok)}.vbtn.done small{color:var(--ok)}
 .vbtn[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mbtn{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:9px 12px}
 .mbtn b{display:block;font-size:15px}.mbtn span{font-size:12px;color:var(--muted)}
 .mbtn[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft)}
 .bars{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,140px) 64px;gap:8px 12px;align-items:center;font-size:14px}
-.bar{height:9px;background:var(--sunk);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px}
+.bar{height:9px;background:var(--sunk);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
 .bars .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
 .chart{width:100%;height:auto;display:block}
-/* quiz */
 .qhead{display:flex;justify-content:space-between;gap:10px;font-weight:800;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .prog{height:6px;background:var(--sunk);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--brand);transition:width .25s}
 .qtext{font-size:19px;font-weight:700;margin:12px 0 16px;white-space:pre-line}
@@ -134,28 +210,31 @@ input,select{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border
 .rv{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
 .rv .q{font-weight:700;white-space:pre-line}
 .rv .a{font-size:15px;margin-top:6px}
-.modal{position:fixed;inset:0;background:rgba(10,15,20,.55);display:grid;place-items:center;padding:16px;z-index:50}
-.modal .card{width:min(440px,100%)}
+.modal{position:fixed;inset:0;background:rgba(10,15,20,.55);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.modal .card{width:min(480px,100%)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;z-index:60}
 .creds{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--sunk);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:15px}
-footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:13px}
-@media (max-width:520px){.logo{font-size:17px}.logo small{display:none}.map{grid-template-columns:repeat(6,1fr)}.modes{grid-template-columns:1fr}.qtext{font-size:17px}.big{font-size:52px}.who{display:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.fields{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:14px;background:var(--surface)}
+@media (max-width:720px){.navlinks{display:none}}
+@media (max-width:520px){.logo{font-size:17px}.logo small{display:none}.map{grid-template-columns:repeat(6,1fr)}.modes{grid-template-columns:1fr}.qtext{font-size:17px}.big{font-size:52px}.who{display:none}.sec{padding-block:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="nav gutter"><div class="wrap">
   <a class="logo" href="#" id="logoLink"><span class="mark">Ә</span><span>Олимпиада KZ<small>қазақ тілі мен әдебиеті</small></span></a>
+  <nav class="navlinks" id="navLinks"><a href="#" data-sec="why">Артықшылықтар</a><a href="#" data-sec="grades">Сыныптар</a><a href="#" data-sec="price">Бағасы</a><a href="#" data-sec="faq">Сұрақтар</a></nav>
   <span class="spacer"></span>
   <div class="who" id="whoBox" hidden><b id="whoName"></b><span id="whoRole"></span></div>
   <button class="btn ghost small" id="navLogin">Кіру</button>
   <button class="btn ghost small" id="navPass" hidden>Құпиясөз</button>
   <button class="btn ghost small" id="navOut" hidden>Шығу</button>
 </div></header>
-
-<main class="gutter"><div class="wrap" id="view"></div></main>
-<footer class="gutter"><div class="wrap row"><span>© Олимпиада KZ · мектеп оқулықтары негізінде құрастырылған тесттер</span><span class="spacer"></span><span>Нәтижелер серверде сақталады</span></div></footer>
-
+<div id="landingRoot"></div>
+<main class="gutter" id="appMain"><div class="wrap" id="view"></div></main>
+<footer class="gutter"><div class="wrap row"><span>© Олимпиада KZ · мектеп оқулықтары негізінде құрастырылған олимпиадалық тесттер</span><span class="spacer"></span><span id="footContact"></span></div></footer>
 <script>
 const API="https://ztotmwujibowwisztoxf.supabase.co/rest/v1/rpc/";
 const KEY="sb_publishable_05woT_TtEMmtY9HPGK4JaA_7KDrh-uP";
@@ -184,27 +263,47 @@ function genPass(n=8){const a="abcdefghjkmnpqrstuvwxyz23456789";let s="";const r
 function translit(name){const m={а:"a",ә:"a",б:"b",в:"v",г:"g",ғ:"g",д:"d",е:"e",ё:"e",ж:"zh",з:"z",и:"i",й:"i",к:"k",қ:"q",л:"l",м:"m",н:"n",ң:"n",о:"o",ө:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ұ:"u",ү:"u",ф:"f",х:"h",һ:"h",ц:"c",ч:"ch",ш:"sh",щ:"sh",ы:"y",і:"i",э:"e",ю:"yu",я:"ya",ь:"",ъ:""};
   return name.toLowerCase().split(/\s+/).filter(Boolean).slice(0,2).map(w=>[...w].map(c=>m[c]??(/[a-z0-9]/.test(c)?c:"")).join("")).join(".").slice(0,24)}
 
+Object.assign(ERR,{LIMIT:"Оқушы саны шегіне жетті. Тарифтегі шектеу: бір мұғалімге 3 оқушы.",SUBSCRIPTION:"Жазылым мерзімі аяқталған. Мұғалім жазылымды ұзартқан соң тест қайта ашылады.",
+  ADMIN_ONLY:"Бұл әрекетті тек әкімші жасай алады.",BLOCKED:"Бұл аккаунт уақытша бұғатталған. Әкімшіге хабарласыңыз.",TOO_MANY:"Қазір өтінім көп түсіп жатыр. Біраздан соң қайталаңыз.",
+  BAD_INPUT:"Деректер толық емес немесе қате. Тексеріп, қайта жіберіңіз.",NO_TEACHER:"Мұғалім табылмады.",FORBIDDEN:"Рұқсат жоқ."});
+const money=n=>(+n||0).toLocaleString("ru-RU").replace(/,/g," ")+" ₸";
+function fmtDay(d){if(!d)return"—";const [y,m,dd]=String(d).slice(0,10).split("-");return `${dd}.${m}.${y}`}
+function daysLeft(d){if(!d)return -1;const t=new Date();const a=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());const [y,m,dd]=String(d).slice(0,10).split("-").map(Number);return Math.round((Date.UTC(y,m-1,dd)-a)/864e5)}
+function waLink(phone,text){let p=String(phone||"").replace(/\D/g,"");if(p.length===11&&p[0]==="8")p="7"+p.slice(1);if(p.length===10)p="7"+p;return p?`https://wa.me/${p}?text=${encodeURIComponent(text||"")}`:""}
+function plural(n,w){return n+" "+w}
+const ROLE={teacher:"Мұғалім",student:"Оқушы",admin:"Әкімші"};
+const home=()=>S?(S.role==="admin"?"admin":S.role==="teacher"?"teacher":"dash"):"";
+let PUB=null;
+async function pub(){if(PUB)return PUB;try{PUB=await rpc("public_info",{})}catch(e){PUB={tests:[]}}PUB.tests=PUB.tests||[];return PUB}
+
 /* ---------- навигация ---------- */
 function setNav(){
   const on=!!S;
-  $("#navLogin").hidden=on; $("#navOut").hidden=!on; $("#navPass").hidden=!on; $("#whoBox").hidden=!on;
-  if(on){$("#whoName").textContent=S.name;$("#whoRole").textContent=S.role==="teacher"?"Мұғалім":"Оқушы"}
+  $("#navLogin").hidden=on; $("#navOut").hidden=!on; $("#navPass").hidden=!on; $("#whoBox").hidden=!on; $("#navLinks").hidden=on;
+  if(on){$("#whoName").textContent=S.name;$("#whoRole").textContent=(ROLE[S.role]===S.name?"":ROLE[S.role]||"")}
 }
 function logoutLocal(){S=null;LS.del("okz-session");setNav()}
 $("#navLogin").onclick=()=>go("login");
 $("#navOut").onclick=async()=>{try{await rpc("logout",{p_token:S.token})}catch(e){}logoutLocal();go("")};
 $("#navPass").onclick=()=>passModal();
-$("#logoLink").onclick=e=>{e.preventDefault();go(S?(S.role==="teacher"?"teacher":"dash"):"")};
+$("#logoLink").onclick=e=>{e.preventDefault();go(home())};
+document.querySelectorAll("#navLinks a").forEach(a=>a.onclick=e=>{e.preventDefault();scrollSec(a.dataset.sec)});
+function scrollSec(id){const go2=()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})};
+  if(location.hash.slice(1)!==""||!$("#landingRoot").innerHTML){history.pushState(null,"",location.pathname);route().then(()=>setTimeout(go2,60))}else go2()}
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
 window.addEventListener("hashchange",route);
 
 let QZ=null, timer=null;
+function showLanding(on){$("#landingRoot").hidden=!on;$("#appMain").hidden=on;if(!on)$("#landingRoot").innerHTML=""}
 async function route(){
   setNav(); clearInterval(timer);
   const h=location.hash.slice(1);
   window.scrollTo(0,0);
+  pub().then(p=>{$("#footContact").textContent=p.contact_phone?"Байланыс: "+p.contact_phone:""});
   try{
-    if(!S){ if(h==="login") return viewLogin(); return viewLanding(); }
+    if(!S){ if(h==="login"){showLanding(false);return viewLogin()} showLanding(true); return viewLanding(); }
+    showLanding(false);
+    if(S.role==="admin") return viewAdmin(h.startsWith("admin-")?h.slice(6):"teachers");
     if(S.role==="teacher"){
       if(h.startsWith("st-")) return viewTeacherStudent(h.slice(3));
       if(h.startsWith("rv-")) return viewReview(h.slice(3));
@@ -212,56 +311,149 @@ async function route(){
     }
     if(h.startsWith("rv-")) return viewReview(h.slice(3));
     if(h==="quiz"&&QZ) return renderQuiz();
-    return viewDash();
+    return viewStudent();
   }catch(e){$("#view").innerHTML=`<div class="card"><b>${esc(e.message)}</b></div>`}
 }
 
-/* ---------- басты бет ---------- */
-function viewLanding(){
-  $("#view").innerHTML=`
-  <section class="hero"><div class="herogrid">
+/* ---------- сататын басты бет ---------- */
+const IC={
+ book:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM20 19v3H6a2 2 0 0 1 0-4"/></svg>`,
+ target:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+ chart:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
+ bulb:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>`,
+ phone:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>`,
+ users:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg>`};
+async function viewLanding(){
+  const p=await pub();
+  const T=p.tests, nQ=T.reduce((s,t)=>s+(+t.n_questions||0),0), nV=T.reduce((s,t)=>s+(+t.n_variants||0),0);
+  const pm=+p.price_month||0, py=+p.price_year||0, save=Math.max(0,pm*12-py), trial=+p.trial_days||0;
+  const kaspi=p.kaspi_phone?`<div class="num">${esc(p.kaspi_phone)}</div><div style="opacity:.9;font-weight:700">${esc(p.kaspi_name||"")}</div>`:`<p style="margin-top:10px;font-weight:700">Kaspi нөмірін өтінім қалдырғаннан кейін жібереміз.</p>`;
+  $("#landingRoot").innerHTML=`
+  <section class="hero gutter"><div class="orn"></div><div class="wrap">
     <div>
-      <div class="runes" aria-hidden="true">𐰜𐰇𐰠𐱅𐰃𐰏𐰃𐰤 · ә ғ қ ң ө ұ ү һ і · 𐱅𐰇𐰼𐰜 · ә ғ қ ң ө ұ ү һ і</div>
-      <h1 style="margin-top:14px">Олимпиадаға <em>оқулықпен</em> дайындал</h1>
-      <p class="lead">Қазақ тілі мен әдебиетінен мектеп оқулықтары негізінде құрастырылған тесттер. Әр оқушының жеке кабинеті бар: тапсырған тесттері жойылмайды, балдың өсуі мен тақырып бойынша күшті және әлсіз жақтары көрсетіледі.</p>
-      <div class="row" style="margin-top:22px"><button class="btn" id="hLogin">Кабинетке кіру</button><a class="btn ghost" href="#for-teachers">Мұғалімдерге</a></div>
+      <span class="tag">🏆 5–8 сыныптар · қазақ тілі мен әдебиеті</span>
+      <h1>Оқушыңызды олимпиадаға <em>жүйелі</em> дайындаңыз</h1>
+      <p class="lead">Оқулық негізінде құрастырылған олимпиада форматындағы тесттер: 30 сұрақ, 50 ұпай, әр сұраққа түсініктеме. Мұғалім оқушының әлсіз тақырыбын бірден көреді.</p>
+      <div class="cta"><a class="btn accent lg" href="#" ${trial?'data-plan="trial"':'data-sec="order"'}>${trial?`${trial} күн тегін сынап көру`:"Өтінім қалдыру"}</a><a class="btn light lg" href="#" data-sec="price">Бағасын көру</a></div>
+      <div class="trust"><span>Дайын олимпиада көшірілмеген</span><span>Телефоннан да ашылады</span><span>Kaspi арқылы төлем</span></div>
     </div>
-    <div class="card stack" style="gap:12px">
-      <div class="eyebrow">Платформада</div>
-      <div class="tiles">
-        <div class="tile"><b>744</b><span>тексерілген сұрақ</span></div>
-        <div class="tile"><b>24</b><span>қайталанбайтын нұсқа</span></div>
-        <div class="tile"><b>7</b><span>оқулық негізінде</span></div>
-        <div class="tile"><b>30</b><span>сұрақ бір нұсқада</span></div>
-      </div>
-      <p class="muted" style="margin:0;font-size:14px">Әр сұрақтың түсініктемесінде оқулықтағы дерек пен қай оқулық екені көрсетіледі.</p>
+    <div class="mock" aria-hidden="true">
+      <div class="mtop"><span>7-сынып · 3-нұсқа · жаттығу</span><span>12 / 30</span></div>
+      <div class="mprog"><i></i></div>
+      <div class="mq">Абайдың қара сөздері барлығы нешеу?</div>
+      <div class="mo"><b>A</b>38</div><div class="mo"><b>B</b>41</div><div class="mo ok"><b>C</b>45</div><div class="mo"><b>D</b>52</div><div class="mo"><b>E</b>30</div>
+      <div class="mx"><b>Дұрыс!</b> Абай 45 қара сөз жазған. Бұл сұрақ — 1 ұпай.</div>
     </div>
   </div></section>
-  <section class="stack" style="margin-top:8px">
-    <h2>Пәндер</h2>
-    <div class="subjects">
-      <div class="subj lit"><span class="chip">7 сынып</span><h3 style="margin-top:8px">Қазақ әдебиеті</h3><p class="muted">1–2 тоқсан: «Қыз Жібек», Орхон-Енисей ескерткіштері, жыраулар поэзиясы, Шортанбай, Сүйінбай, Жамбыл. 451 сұрақ, 15 нұсқа.</p></div>
-      <div class="subj"><span class="chip blue">6–7 сынып</span><h3 style="margin-top:8px">Қазақ тілі</h3><p class="muted">Теориялық ережелер: емле, екпін, үндестік заңы, есімдік, етіс, есімше, көсемше, тыныс белгілері. 293 сұрақ, 9 нұсқа.</p></div>
-      <div class="subj"><span class="chip">5 сынып · олимпиада</span><h3 style="margin-top:8px">Қазақ тілі мен әдебиеті</h3><p class="muted">Олимпиада форматы: 30 сұрақ, 5 жауап нұсқасы, 50 ұпай. Бүкіл оқу жылы: фонетика, лексика, морфология, ауыз әдебиеті, ақын-жазушылар. 247 сұрақ, 8 нұсқа.</p></div>
-      <div class="subj"><span class="chip">6 сынып · олимпиада</span><h3 style="margin-top:8px">Қазақ тілі мен әдебиеті</h3><p class="muted">Олимпиада форматы, бүкіл оқу жылы: емле, екпін, лексика, есімдік, етіс, үстеу, тыныс белгілері; Фараби, Доспамбет, Абай, Торайғыров, Мұратбеков, Бөкей. 242 сұрақ, 8 нұсқа.</p></div>
-      <div class="subj"><span class="chip">7 сынып · олимпиада</span><h3 style="margin-top:8px">Қазақ тілі мен әдебиеті</h3><p class="muted">Олимпиада форматы, бүкіл оқу жылы: Орхон-Енисей, «Қыз Жібек», жыраулар, Мағжан, Әуезов, Қайсенов; есімше, көсемше, шылау, еліктеу сөз, одағай, оқшау сөздер. 297 сұрақ, 8 нұсқа.</p></div>
-      <div class="subj"><span class="chip">8 сынып · олимпиада</span><h3 style="margin-top:8px">Қазақ тілі мен әдебиеті</h3><p class="muted">Олимпиада форматы, бүкіл оқу жылы: Қорқыт, Ясауи, Шалкиіз, Ақтамберді, Мұрат, Шәкәрім, Міржақып, Момышұлы, Мақатаев; сөз тіркесі, сөйлем мүшелері, жай сөйлем түрлері. 240 сұрақ, 8 нұсқа.</p></div>
+  <div class="gutter"><div class="wrap stats">
+    <div><b>${nQ||"1000+"}</b><span>олимпиадалық сұрақ</span></div>
+    <div><b>${nV||32}</b><span>дайын нұсқа</span></div>
+    <div><b>${T.length||4}</b><span>сынып: 5, 6, 7, 8</span></div>
+    <div><b>30 · 50</b><span>сұрақ · ұпай, нағыз формат</span></div>
+  </div></div>
+  <section class="sec gutter" id="why"><div class="wrap">
+    <div class="eyebrow">Неге Олимпиада KZ</div>
+    <h2>Дайындыққа кететін уақытыңызды үнемдейді</h2>
+    <p class="sub">Тест іздеп, басып шығарып, тексеріп отырудың қажеті жоқ. Оқушы өзі тапсырады, жүйе өзі тексереді, сіз тек нәтижені талдайсыз.</p>
+    <div class="benefits">
+      <div class="benefit"><div class="ic">${IC.book}</div><h3>Оқулық негізінде</h3><p>Сұрақтар 5–8 сыныптардың қазақ тілі мен әдебиеті оқулықтарынан, бүкіл оқу жылын қамтиды.</p></div>
+      <div class="benefit"><div class="ic">${IC.target}</div><h3>Олимпиада форматы</h3><p>5 жауап нұсқасы, қиындығы бойынша 1, 2 және 3 ұпайлық сұрақтар. Оқушы нағыз олимпиаданың ырғағына үйренеді.</p></div>
+      <div class="benefit"><div class="ic">${IC.bulb}</div><h3>Әр сұраққа түсініктеме</h3><p>Жаттығу режимінде оқушы қатесін бірден көреді, дұрыс жауаптың себебін оқиды.</p></div>
+      <div class="benefit"><div class="ic">${IC.chart}</div><h3>Нәтиже талдауы</h3><p>Әр оқушының динамикасы, тақырыптар бойынша пайызы және әлсіз тұстары бір бетте.</p></div>
+      <div class="benefit"><div class="ic">${IC.users}</div><h3>Мұғалім кабинеті</h3><p>Оқушыларды өзіңіз қосасыз, логин-құпиясөзді бересіз, кім қашан тапсырғанын көресіз.</p></div>
+      <div class="benefit"><div class="ic">${IC.phone}</div><h3>Кез келген құрылғыдан</h3><p>Ештеңе орнатудың қажеті жоқ: телефон, планшет, компьютер. Тек интернет болса жеткілікті.</p></div>
     </div>
-  </section>
-  <section class="stack" style="margin-top:28px">
-    <h2>Қалай жұмыс істейді</h2>
-    <div class="feat">
-      <div class="card"><div class="num">1</div><h3>Мұғалім оқушыны қосады</h3><p class="muted">Оқушыға логин мен құпиясөз беріледі. Тіркеу бір минут алады.</p></div>
-      <div class="card"><div class="num">2</div><h3>Оқушы тест тапсырады</h3><p class="muted">«Сынақ» режимі олимпиаданы қайталайды, «Жаттығу» режимінде әр жауаптан кейін түсініктеме шығады.</p></div>
-      <div class="card"><div class="num">3</div><h3>Нәтиже сақталып, талданады</h3><p class="muted">Балдың өсу графигі, тақырыптар бойынша пайыз, әр қатенің дұрыс жауабы мен оқулықтағы дерегі.</p></div>
+  </div></section>
+  <section class="sec alt gutter" id="format"><div class="wrap">
+    <div class="eyebrow">Тест құрылымы</div>
+    <h2>Бір нұсқа = 30 сұрақ, 50 ұпай</h2>
+    <p class="sub">Әр нұсқадағы сұрақтар тақырыптар бойынша теңгерілген: фонетика, лексика, морфология, синтаксис, әдебиет теориясы, авторлар мен шығармалар.</p>
+    <div class="format">
+      <div><b>15 × 1</b><p><strong>Негізгі деңгей.</strong> Ереже мен фактіні білу: автор, шығарма, термин.</p></div>
+      <div><b>10 × 2</b><p><strong>Орта деңгей.</strong> Талдау: сөз құрамы, сөйлем мүшесі, көркемдегіш құрал.</p></div>
+      <div><b>5 × 3</b><p><strong>Олимпиада деңгейі.</strong> Бірнеше білімді байланыстыратын күрделі тапсырма.</p></div>
     </div>
-  </section>
-  <section id="for-teachers" class="card" style="margin-top:28px">
-    <div class="eyebrow">Мұғалімдерге</div>
-    <h2 style="margin-top:6px">Оқушыларыңызды дайындаңыз</h2>
-    <p class="muted" style="max-width:60ch">Мұғалім кабинеті арқылы оқушыларды қосып, әрқайсысының барлық тапсырған тесттерін, орташа балын және әлсіз тақырыптарын көресіз. Қосылу үшін платформа иесіне хабарласыңыз.</p>
-  </section>`;
+    <div class="row" style="margin-top:20px;gap:8px"><span class="chip blue">Сынақ режимі — жауап соңында ашылады</span><span class="chip">Жаттығу режимі — бірден түсініктеме</span><span class="chip green">Уақыт пен ұпай сақталады</span></div>
+  </div></section>
+  <section class="sec gutter" id="grades"><div class="wrap">
+    <div class="eyebrow">Сыныптар</div>
+    <h2>Әр сыныпқа жеке тест жинағы</h2>
+    <div class="grades">${(T.length?T:[5,6,7,8].map(g=>({grade:g,title:g+"-сынып олимпиадасы",n_questions:"~240",n_variants:8}))).map(t=>`
+      <div class="grade"><div class="gn">${t.grade}</div><h3>${esc(t.title)}</h3><p>${t.n_questions} сұрақ · ${t.n_variants} нұсқа · бүкіл оқу жылы</p></div>`).join("")}</div>
+  </div></section>
+  <section class="sec alt gutter" id="how"><div class="wrap">
+    <div class="eyebrow">Қалай бастаймын</div>
+    <h2>Төрт қадам</h2>
+    <div class="steps">
+      <div class="step"><h3>Өтінім қалдырасыз</h3><p>Төмендегі формаға атыңыз бен телефоныңызды жазасыз.</p></div>
+      <div class="step"><h3>Kaspi арқылы төлейсіз</h3><p>Тарифті таңдап, Kaspi-ге аударасыз. Чекті WhatsApp-қа жібересіз.</p></div>
+      <div class="step"><h3>Логин аласыз</h3><p>Мұғалім кабинетіне кіретін логин мен құпиясөзді жібереміз.</p></div>
+      <div class="step"><h3>Оқушыларды қосасыз</h3><p>3 оқушыға дейін тіркеп, дайындықты бастайсыз.</p></div>
+    </div>
+  </div></section>
+  <section class="sec gutter" id="price"><div class="wrap">
+    <div class="eyebrow">Бағасы</div>
+    <h2>Қарапайым тариф</h2>
+    <p class="sub">Екі тарифте де мүмкіндіктер бірдей. Айырмасы тек мерзімде.</p>
+    <div class="plans">
+      <div class="plan"><div><b style="font-size:18px">Айлық</b><p class="muted">Олимпиада алдындағы қарқынды дайындыққа</p></div>
+        <div class="price">${money(pm)}<small> / ай</small></div>
+        <ul><li>5–8 сыныптардың барлық тестері</li><li>3 оқушыға дейін</li><li>Түсініктеме мен талдау</li><li>Мұғалім кабинеті</li></ul>
+        <a class="btn ghost" href="#" data-plan="month">Айлықты таңдау</a></div>
+      <div class="plan best"><div><b style="font-size:18px">Жылдық</b><p class="muted">Бүкіл оқу жылына</p></div>
+        <div class="price">${money(py)}<small> / жыл</small></div>
+        <ul><li>Айлықтағы барлық мүмкіндік</li><li>12 ай бойы қолжетімді</li>${save?`<li><b>${money(save)} үнемдейсіз</b></li>`:""}<li>Олимпиада маусымына толық жетеді</li></ul>
+        <a class="btn accent" href="#" data-plan="year">Жылдықты таңдау</a></div>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:14px">Бір мұғалім аккаунтына 3 оқушыға дейін тіркеледі. Көбірек оқушы керек болса, өтінімде жазыңыз.</p>
+  </div></section>
+  <section class="sec alt gutter" id="order"><div class="wrap">
+    <div class="eyebrow">Өтінім және төлем</div>
+    <h2>Бастау үшін өтінім қалдырыңыз</h2>
+    <div class="pay">
+      <form class="card stack" id="leadF" style="gap:14px">
+        <div><label for="ldName">Аты-жөніңіз</label><input id="ldName" autocomplete="name" required placeholder="Мысалы: Айгүл Серікқызы"></div>
+        <div><label for="ldPhone">Телефон (WhatsApp)</label><input id="ldPhone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 7__ ___ __ __"></div>
+        <div><label for="ldSchool">Мектеп, қала</label><input id="ldSchool" placeholder="Мысалы: №12 мектеп, Шымкент"></div>
+        <div><label for="ldPlan">Тариф</label><select id="ldPlan">${trial?`<option value="trial">${trial} күн тегін сынау</option>`:""}<option value="month">Айлық — ${money(pm)}</option><option value="year" selected>Жылдық — ${money(py)}</option></select></div>
+        <div><label for="ldMsg">Қосымша (міндетті емес)</label><textarea id="ldMsg" placeholder="Сұрағыңыз болса, жазыңыз"></textarea></div>
+        <div class="err" id="ldErr"></div>
+        <button class="btn accent lg" type="submit" id="ldBtn">Өтінім жіберу</button>
+        <p class="muted" style="font-size:13px">Телефоныңыз тек сізбен байланысу үшін қолданылады.</p>
+      </form>
+      <div class="stack">
+        <div class="kaspi"><h3>Kaspi арқылы төлеу</h3>${kaspi}
+          <ol><li>Kaspi қосымшасында «Аударымдар» бөлімін ашыңыз.</li><li>Жоғарыдағы нөмірге тариф сомасын аударыңыз.</li><li>Түсініктемеге аты-жөніңізді жазыңыз.</li><li>Чекті WhatsApp-қа жіберіңіз — кабинет ашылады.</li></ol></div>
+        <div class="card"><b>Төлемнен кейін</b><p class="muted" style="margin-top:6px">Төлемді тексерген соң логин мен құпиясөзді WhatsApp арқылы жібереміз. Мерзім біткенде кабинеттегі деректер мен нәтижелер сақталады, тек ұзарту керек.</p>
+          ${p.contact_phone&&waLink(p.contact_phone)?`<a class="btn ghost" style="margin-top:12px" target="_blank" rel="noopener" href="${waLink(p.contact_phone,"Сәлеметсіз бе! Олимпиада KZ туралы сұрағым бар.")}">WhatsApp-қа жазу</a>`:""}</div>
+      </div>
+    </div>
+  </div></section>
+  <section class="sec gutter" id="faq"><div class="wrap">
+    <div class="eyebrow">Жиі қойылатын сұрақтар</div>
+    <h2>Сұрақтарыңызға жауап</h2>
+    <div class="faq">
+      <details><summary>Сұрақтар қайдан алынған?</summary><p>Барлық сұрақ 5–8 сыныптардың қазақ тілі мен қазақ әдебиеті оқулықтары негізінде жаңадан құрастырылған. Бұрынғы олимпиадалардың тапсырмалары көшірілмеген, тек форматы сақталған.</p></details>
+      <details><summary>Неше оқушы қоса аламын?</summary><p>Бір мұғалім аккаунтына 3 оқушыға дейін. Оқушыларды кабинетте өзіңіз қосасыз, әрқайсысына жеке логин беріледі.</p></details>
+      <details><summary>Оқушы тестті неше рет тапсыра алады?</summary><p>Шектеу жоқ. Әр сыныпта 8 нұсқа бар, оларды қайта-қайта тапсыруға болады. Ең жақсы нәтиже мен барлық әрекет сақталады.</p></details>
+      <details><summary>Төлем қалай жасалады?</summary><p>Kaspi аударымы арқылы. Өтінім қалдырасыз, аударасыз, чекті жібересіз. Тексерген соң кабинетіңіз ашылады.</p></details>
+      <details><summary>Мерзім біткенде не болады?</summary><p>Деректер өшпейді. Тек тест тапсыру уақытша жабылады. Жазылымды ұзартқан бойда бәрі қайта ашылады.</p></details>
+      <details><summary>Телефоннан ашыла ма?</summary><p>Иә. Сайт телефонға, планшетке және компьютерге бейімделген. Ештеңе орнатудың қажеті жоқ.</p></details>
+    </div>
+  </div></section>
+  <section class="sec gutter" style="padding-top:0"><div class="wrap"><div class="final">
+    <h2>Олимпиада жақын. Дайындықты бүгін бастаңыз.</h2>
+    <p style="opacity:.88;margin-top:10px">Өтінім қалдырыңыз, кабинетіңізді ашып береміз.</p>
+    <div class="row" style="justify-content:center;margin-top:20px"><a class="btn accent lg" href="#" data-sec="order">Өтінім қалдыру</a><button class="btn light lg" id="hLogin">Кабинетке кіру</button></div>
+  </div></div></section>`;
+  const R=$("#landingRoot");
+  R.querySelectorAll("[data-sec]").forEach(a=>a.onclick=e=>{e.preventDefault();scrollSec(a.dataset.sec)});
+  R.querySelectorAll("[data-plan]").forEach(a=>a.onclick=e=>{e.preventDefault();$("#ldPlan").value=a.dataset.plan;scrollSec("order");setTimeout(()=>$("#ldName").focus({preventScroll:true}),400)});
   $("#hLogin").onclick=()=>go("login");
+  $("#leadF").onsubmit=async e=>{e.preventDefault();$("#ldErr").textContent="";const b=$("#ldBtn");b.disabled=true;
+    try{await rpc("lead_create",{p_name:$("#ldName").value,p_phone:$("#ldPhone").value,p_school:$("#ldSchool").value,p_plan:$("#ldPlan").value,p_message:$("#ldMsg").value});
+      $("#leadF").innerHTML=`<div class="stack" style="gap:10px;text-align:center;padding:20px 0"><div style="font-size:44px">✅</div><h3>Өтінім қабылданды!</h3><p class="muted">Жақын арада WhatsApp арқылы хабарласамыз. ${p.kaspi_phone?"Қаласаңыз, қазір Kaspi арқылы төлеп, чекті жібере аласыз.":""}</p></div>`}
+    catch(err){$("#ldErr").textContent=err.message;b.disabled=false}};
 }
 
 /* ---------- кіру ---------- */
@@ -274,11 +466,12 @@ function viewLogin(){
       <div class="err" id="lErr"></div>
       <button class="btn" id="lBtn" type="submit">Кіру</button>
     </form>
-    <p class="muted" style="margin:0;font-size:14px">Логин мен құпиясөзді мұғаліміңіз береді.</p></div>`;
+    <p class="muted" style="margin:0;font-size:14px">Оқушыға логинді мұғалімі береді. Мұғалімдер логинді төлемнен кейін алады. <a href="#" id="lBuy">Қалай алуға болады?</a></p></div>`;
   $("#lLogin").focus();
+  $("#lBuy").onclick=e=>{e.preventDefault();scrollSec("order")};
   $("#lf").onsubmit=async e=>{e.preventDefault();$("#lErr").textContent="";$("#lBtn").disabled=true;
     try{const d=await rpc("login",{p_login:$("#lLogin").value,p_password:$("#lPass").value});
-      S={token:d.token,role:d.role,name:d.name};LS.set("okz-session",S);go(d.role==="teacher"?"teacher":"dash")}
+      S={token:d.token,role:d.role,name:d.name};LS.set("okz-session",S);go(home())}
     catch(err){$("#lErr").textContent=err.message;$("#lBtn").disabled=false}};
 }
 
@@ -295,7 +488,6 @@ function passModal(){
     try{await rpc("change_password",{p_token:S.token,p_old:m.querySelector("#pOld").value,p_new:m.querySelector("#pNew").value});m.remove();toast("Құпиясөз өзгертілді")}
     catch(err){m.querySelector("#pErr").textContent=err.message}};
 }
-
 /* ---------- графиктер ---------- */
 function lineChart(points){ // points: [{pct, label}] ескіден жаңаға
   if(points.length<2) return `<p class="muted" style="margin:0">График кемінде екі тест тапсырғаннан кейін шығады.</p>`;
@@ -444,31 +636,64 @@ function showReview(r,fresh){
   if($("#toDash"))$("#toDash").onclick=()=>go("dash");
 }
 
+
+/* ---------- оқушы ---------- */
+async function viewStudent(){
+  await viewDash();
+  const m=await rpc("me",{p_token:S.token}).catch(()=>null);
+  if(m&&m.active===false){const b=document.createElement("div");b.className="banner bad";
+    b.innerHTML=`<span class="grow">Мұғаліміңіздің жазылым мерзімі аяқталған, сондықтан жаңа тест уақытша жабық. Нәтижелерің сақталған. Мұғаліміңізге (${esc(m.teacher||"")}) хабарлас.</span>`;
+    const st=$("#view .stack");if(st)st.insertBefore(b,st.children[1])}
+}
+
 /* ---------- мұғалім ---------- */
+async function subBanner(me){
+  const left=daysLeft(me.active_until), p=await pub();
+  const payTxt=p.kaspi_phone?` Kaspi: <b>${esc(p.kaspi_phone)}</b>${p.kaspi_name?" ("+esc(p.kaspi_name)+")":""} · айлық ${money(p.price_month)}, жылдық ${money(p.price_year)}.`:"";
+  const wa=p.contact_phone?waLink(p.contact_phone,`Сәлеметсіз бе! Мен ${me.name}, логин: ${me.login}. Олимпиада KZ жазылымын ұзартқым келеді.`):"";
+  const btn=wa?`<a class="btn small" target="_blank" rel="noopener" href="${wa}">Ұзарту</a>`:"";
+  if(!me.active) return `<div class="banner bad"><span class="grow">${me.active_until&&left<0?"Жазылым мерзімі "+fmtDay(me.active_until)+" күні аяқталды.":"Жазылым белсенді емес."} Оқушылар жаңа тест бастай алмайды. Деректер сақталған.${payTxt}</span>${btn}</div>`;
+  if(left<=7) return `<div class="banner warn"><span class="grow">Жазылым ${fmtDay(me.active_until)} дейін · ${left} күн қалды. Үзіліс болмас үшін алдын ала ұзартыңыз.${payTxt}</span>${btn}</div>`;
+  return `<div class="banner ok"><span class="grow">Жазылым белсенді: ${fmtDay(me.active_until)} дейін (${left} күн).</span></div>`;
+}
 async function viewTeacher(){
   $("#view").innerHTML=`<p class="muted">Жүктелуде…</p>`;
-  const d=await rpc("teacher_overview",{p_token:S.token});
-  const st=d.students||[];
+  const [d,me]=await Promise.all([rpc("teacher_overview",{p_token:S.token}),rpc("me",{p_token:S.token})]);
+  const st=d.students||[], max=+me.max_students||3, full=st.length>=max;
+  const withA=st.filter(x=>x.attempts);
   $("#view").innerHTML=`<div class="stack">
-   <div><div class="eyebrow">Мұғалім кабинеті</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">${esc(S.name)}</h1></div>
-   <div class="tiles"><div class="tile"><b>${st.length}</b><span>оқушы</span></div><div class="tile"><b>${st.reduce((s,x)=>s+(x.attempts||0),0)}</b><span>тапсырылған тест</span></div>
-     <div class="tile"><b>${st.filter(x=>x.attempts).length?Math.round(st.filter(x=>x.attempts).reduce((s,x)=>s+(+x.avg_pct||0),0)/st.filter(x=>x.attempts).length):0}%</b><span>орташа нәтиже</span></div></div>
-   <div class="card"><div class="row"><h3 style="font-size:18px">Оқушылар</h3><span class="spacer"></span><button class="btn small" id="addSt">+ Оқушы қосу</button></div>
+   <div><div class="eyebrow">Мұғалім кабинеті${me.school?" · "+esc(me.school):""}</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">${esc(S.name)}</h1></div>
+   ${await subBanner(me)}
+   <div class="tiles"><div class="tile"><b>${st.length}<span style="font-size:18px;color:var(--muted)"> / ${max}</span></b><span>оқушы орны</span></div><div class="tile"><b>${st.reduce((s,x)=>s+(x.attempts||0),0)}</b><span>тапсырылған тест</span></div>
+     <div class="tile"><b>${withA.length?Math.round(withA.reduce((s,x)=>s+(+x.avg_pct||0),0)/withA.length):0}%</b><span>орташа нәтиже</span></div></div>
+   <div class="card"><div class="row"><h3 style="font-size:18px">Оқушылар</h3><div class="meter" style="max-width:160px"><i style="width:${Math.min(100,100*st.length/max)}%"></i></div><span class="muted" style="font-size:14px;font-weight:700">${st.length} / ${max}</span><span class="spacer"></span>
+       <button class="btn small" id="addSt" ${full||!me.active?"disabled":""}>+ Оқушы қосу</button></div>
+     ${full?`<p class="muted" style="font-size:14px;margin-top:8px">Тарифтегі 3 оқушы орны толды. Оқушыны ауыстыру керек болса, әкімшіге хабарласыңыз.</p>`:""}
+     ${!me.active?`<p class="muted" style="font-size:14px;margin-top:8px">Жазылым белсенді болғанда ғана оқушы қосуға болады.</p>`:""}
      ${st.length?`<div class="scroll" style="margin-top:10px"><table class="table"><thead><tr><th>Аты-жөні</th><th>Логин</th><th>Сынып</th><th>Тест</th><th>Орташа</th><th>Ең жақсы</th><th>Соңғы</th><th></th></tr></thead><tbody>`+
       st.map(x=>`<tr><td><a href="#st-${x.id}"><b>${esc(x.name)}</b></a></td><td>${esc(x.login)}</td><td>${x.grade||"—"}</td><td>${x.attempts||0}</td><td>${x.attempts?`<span class="pill ${pillCls(+x.avg_pct)}">${x.avg_pct}%</span>`:"—"}</td><td>${x.attempts?x.best_pct+"%":"—"}</td><td>${fmtDate(x.last)}</td><td><a href="#st-${x.id}">Ашу</a></td></tr>`).join("")+`</tbody></table></div>`
-      :`<p class="muted">Әлі оқушы жоқ. «Оқушы қосу» батырмасын басыңыз.</p>`}</div>
+      :`<p class="muted" style="margin-top:8px">Әлі оқушы жоқ. «Оқушы қосу» батырмасын басыңыз.</p>`}</div>
    <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Соңғы тапсырылған тесттер</h3>
      ${(d.recent||[]).length?`<div class="scroll"><table class="table"><thead><tr><th>Күні</th><th>Оқушы</th><th>Тест</th><th>Нұсқа</th><th>Балл</th><th></th></tr></thead><tbody>`+
       d.recent.map(a=>{const p=pct(a.score,a.total);return `<tr><td>${fmtDate(a.finished_at)}</td><td>${esc(a.name)}</td><td>${esc(a.test_title)}</td><td>${a.variant}</td><td><span class="pill ${pillCls(p)}">${a.score}/${a.total}</span></td><td><a href="#rv-${a.id}">Талдау</a></td></tr>`}).join("")+`</tbody></table></div>`:`<p class="muted" style="margin:0">Әлі нәтиже жоқ.</p>`}</div></div>`;
   $("#addSt").onclick=addStudentModal;
 }
+function credsBox(m,text,phone){
+  const wa=phone?waLink(phone,text):"";
+  return `<div class="creds" id="cr">${esc(text)}</div><div class="row"><button class="btn" id="cp" type="button">Көшіру</button>${wa?`<a class="btn ghost" target="_blank" rel="noopener" href="${wa}">WhatsApp-қа жіберу</a>`:""}<button class="btn ghost" id="ok" type="button">Дайын</button></div>`;
+}
+function bindCreds(m,done){
+  m.querySelector("#cp").onclick=()=>{navigator.clipboard.writeText(m.querySelector("#cr").textContent).then(()=>toast("Көшірілді")).catch(()=>{const r=document.createRange();r.selectNodeContents(m.querySelector("#cr"));getSelection().removeAllRanges();getSelection().addRange(r)})};
+  m.querySelector("#ok").onclick=()=>{m.remove();done&&done()};
+}
 function addStudentModal(){
   const m=document.createElement("div");m.className="modal";const pw=genPass();
   m.innerHTML=`<form class="card stack" style="gap:14px"><h3>Оқушы қосу</h3>
     <div><label for="aName">Аты-жөні</label><input id="aName" required placeholder="Мысалы: Әлинұр Серікұлы"></div>
-    <div class="row" style="gap:12px;flex-wrap:nowrap"><div style="flex:1"><label for="aGrade">Сынып</label><select id="aGrade">${[5,6,7,8,9,10,11].map(g=>`<option ${g===7?"selected":""}>${g}</option>`).join("")}</select></div>
+    <div class="row" style="gap:12px;flex-wrap:nowrap"><div style="flex:1"><label for="aGrade">Сынып</label><select id="aGrade">${[5,6,7,8].map(g=>`<option ${g===7?"selected":""}>${g}</option>`).join("")}</select></div>
     <div style="flex:2"><label for="aLogin">Логин</label><input id="aLogin" required autocapitalize="off" spellcheck="false"></div></div>
     <div><label for="aPass">Құпиясөз</label><input id="aPass" required value="${pw}"></div>
+    <p class="muted" style="font-size:13px">Назар аударыңыз: қосылған оқушыны мұғалім өзі өшіре алмайды. Аты-жөнін дұрыс жазыңыз.</p>
     <div class="err" id="aErr"></div>
     <div class="row"><button class="btn" type="submit">Қосу</button><button class="btn ghost" type="button" id="aCancel">Бас тарту</button></div></form>`;
   document.body.appendChild(m);
@@ -478,11 +703,8 @@ function addStudentModal(){
   m.querySelector("form").onsubmit=async e=>{e.preventDefault();
     const login=lg.value.trim().toLowerCase(), pass=m.querySelector("#aPass").value;
     try{await rpc("teacher_create_student",{p_token:S.token,p_full_name:nm.value,p_grade:+m.querySelector("#aGrade").value,p_login:login,p_password:pass});
-      m.innerHTML=`<div class="card stack" style="gap:12px"><h3>Оқушы қосылды</h3><p class="muted" style="margin:0">Мына деректерді оқушыға беріңіз. Құпиясөз кейін қайта көрсетілмейді, қажет болса жаңасын орнатасыз.</p>
-        <div class="creds" id="cr">Сайт: ${esc(location.origin+location.pathname)}\nЛогин: ${esc(login)}\nҚұпиясөз: ${esc(pass)}</div>
-        <div class="row"><button class="btn" id="cp">Көшіру</button><button class="btn ghost" id="ok">Дайын</button></div></div>`;
-      m.querySelector("#cp").onclick=()=>{navigator.clipboard.writeText(m.querySelector("#cr").textContent).then(()=>toast("Көшірілді")).catch(()=>{const r=document.createRange();r.selectNodeContents(m.querySelector("#cr"));getSelection().removeAllRanges();getSelection().addRange(r)})};
-      m.querySelector("#ok").onclick=()=>{m.remove();route()};}
+      m.innerHTML=`<div class="card stack" style="gap:12px"><h3>Оқушы қосылды</h3><p class="muted" style="margin:0">Мына деректерді оқушыға беріңіз. Құпиясөз кейін қайта көрсетілмейді, қажет болса жаңасын орнатасыз.</p>${credsBox(m,`Сайт: ${location.origin+location.pathname}\nЛогин: ${login}\nҚұпиясөз: ${pass}`)}</div>`;
+      bindCreds(m,route)}
     catch(err){m.querySelector("#aErr").textContent=err.message}};
 }
 async function viewTeacherStudent(id){
@@ -491,13 +713,180 @@ async function viewTeacherStudent(id){
   $("#view").innerHTML=`<div class="stack">
    <div class="row"><a class="btn ghost small" href="#teacher">← Оқушылар</a></div>
    <div class="row" style="align-items:flex-end"><div><div class="eyebrow">Оқушы · ${st.student.grade||"—"} сынып · логин: ${esc(st.student.login)}</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">${esc(st.student.name)}</h1></div><span class="spacer"></span>
-     <button class="btn ghost small" id="rp">Жаңа құпиясөз</button><button class="btn danger small" id="dl">Жою</button></div>
+     <button class="btn ghost small" id="rp">Жаңа құпиясөз</button></div>
    ${statsBlock(st,true)}</div>`;
   $("#rp").onclick=async()=>{const pw=genPass();if(!await ask(`${st.student.name} үшін жаңа құпиясөз: ${pw}\nОрнатайын ба?`))return;
     try{await rpc("teacher_reset_password",{p_token:S.token,p_student:id,p_password:pw});await info("Жаңа құпиясөз орнатылды",`Логин: ${st.student.login}\nҚұпиясөз: ${pw}`)}catch(e){toast(e.message)}};
-  $("#dl").onclick=async()=>{if(!await ask(`${st.student.name} және оның барлық нәтижесі жойылады. Бұл әрекетті қайтару мүмкін емес. Жоямын ба?`))return;
-    try{await rpc("teacher_delete_student",{p_token:S.token,p_student:id});toast("Оқушы жойылды");go("teacher")}catch(e){toast(e.message)}};
 }
+
+/* ---------- әкімші панелі ---------- */
+let AD=null, adQ="", adF="all";
+const LEAD_ST={new:["Жаңа","chip"],contacted:["Хабарласылды","chip blue"],paid:["Төледі","chip green"],rejected:["Бас тартты","chip gray"]};
+const PLAN={month:"Айлық",year:"Жылдық",trial:"Сынақ",custom:"Басқа"};
+async function viewAdmin(tab){
+  if(!["teachers","leads","payments","settings"].includes(tab))tab="teachers";
+  $("#view").innerHTML=`<p class="muted">Жүктелуде…</p>`;
+  AD=await rpc("admin_overview",{p_token:S.token});
+  const c=AD.counts;
+  $("#view").innerHTML=`<div class="stack">
+    <div class="row" style="align-items:flex-end"><div><div class="eyebrow">Әкімші панелі</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">Басқару</h1></div><span class="spacer"></span>
+      <button class="btn" id="adNew">+ Мұғалім қосу</button></div>
+    <div class="tiles">
+      <div class="tile"><b>${c.active}<span style="font-size:18px;color:var(--muted)"> / ${c.teachers}</span></b><span>белсенді мұғалім</span></div>
+      <div class="tile"><b>${c.students}</b><span>оқушы</span></div>
+      <div class="tile"><b>${c.attempts_7d}</b><span>тест · соңғы 7 күн</span></div>
+      <div class="tile"><b>${c.new_leads}</b><span>жаңа өтінім</span></div>
+      <div class="tile"><b>${money(c.revenue_30d)}</b><span>түсім · 30 күн</span></div>
+      <div class="tile"><b>${money(c.revenue)}</b><span>барлық түсім</span></div>
+    </div>
+    <div class="card stack" style="gap:14px">
+      <div class="tabs" role="tablist">${[["teachers","Мұғалімдер"],["leads","Өтінімдер"],["payments","Төлемдер"],["settings","Баптаулар"]].map(([k,t])=>`<button class="tab" role="tab" data-t="${k}" aria-selected="${k===tab}">${t}${k==="leads"&&c.new_leads?`<span class="badge">${c.new_leads}</span>`:""}</button>`).join("")}</div>
+      <div id="adBody"></div></div></div>`;
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go("admin-"+b.dataset.t));
+  $("#adNew").onclick=()=>teacherCreateModal();
+  ({teachers:adTeachers,leads:adLeads,payments:adPayments,settings:adSettings})[tab]();
+}
+function adTeachers(){
+  const box=$("#adBody");
+  box.innerHTML=`<div class="row"><input id="adQ" placeholder="Іздеу: аты, логин, мектеп, телефон" style="flex:1;min-width:200px" value="${esc(adQ)}">
+    <select id="adF" style="width:auto">${[["all","Барлығы"],["active","Белсенді"],["soon","7 күнде бітеді"],["expired","Мерзімі біткен"],["blocked","Бұғатталған"]].map(([k,t])=>`<option value="${k}" ${k===adF?"selected":""}>${t}</option>`).join("")}</select></div><div id="adT"></div>`;
+  const draw=()=>{
+    const q=adQ.toLowerCase();
+    const rows=AD.teachers.filter(t=>{const l=daysLeft(t.active_until);
+      if(adF==="active"&&!t.active)return false; if(adF==="soon"&&!(t.active&&l<=7))return false;
+      if(adF==="expired"&&(t.active||t.blocked))return false; if(adF==="blocked"&&!t.blocked)return false;
+      return !q||[t.full_name,t.login,t.school,t.phone].some(v=>String(v||"").toLowerCase().includes(q))});
+    $("#adT").innerHTML=rows.length?`<div class="scroll"><table class="table"><thead><tr><th>Мұғалім</th><th>Логин</th><th>Мерзімі</th><th>Оқушы</th><th>Төлеген</th><th>Соңғы белсенділік</th><th></th></tr></thead><tbody>`+
+      rows.map(t=>{const l=daysLeft(t.active_until);const s=t.blocked?`<span class="chip red">бұғатталған</span>`:t.active?`<span class="chip ${l<=7?"":"green"}">${fmtDay(t.active_until)} · ${l} күн</span>`:`<span class="chip red">${t.active_until?"бітті "+fmtDay(t.active_until):"белсенді емес"}</span>`;
+        return `<tr><td><b>${esc(t.full_name)}</b><div class="muted" style="font-size:13px">${esc([t.school,t.phone].filter(Boolean).join(" · "))}</div>${t.note?`<div class="muted" style="font-size:12px">📝 ${esc(t.note)}</div>`:""}</td>
+        <td>${esc(t.login)}</td><td>${s}</td><td>${t.n_students} / ${t.max_students}</td><td>${money(t.paid)}</td><td>${fmtDate(t.last_activity)}</td>
+        <td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn small" data-a="ext" data-id="${t.id}">Ұзарту</button><button class="btn ghost small" data-a="more" data-id="${t.id}">Тағы</button></div></td></tr>`}).join("")+`</tbody></table></div>`
+      :`<p class="muted" style="margin-top:8px">${AD.teachers.length?"Сүзгіге сай мұғалім жоқ.":"Әлі мұғалім жоқ. «Мұғалім қосу» батырмасын басыңыз."}</p>`;
+    $("#adT").querySelectorAll("button[data-a]").forEach(b=>b.onclick=()=>{const t=AD.teachers.find(x=>x.id===b.dataset.id);b.dataset.a==="ext"?extendModal(t):teacherMenu(t)});
+  };
+  $("#adQ").oninput=e=>{adQ=e.target.value;draw()}; $("#adF").onchange=e=>{adF=e.target.value;draw()}; draw();
+}
+function planPicker(prefix,withTrial){
+  const s=AD.settings||{};const tr=+s.trial_days||3;
+  return `<div class="fields"><div><label for="${prefix}Plan">Тариф</label><select id="${prefix}Plan">
+     ${withTrial?`<option value="trial" data-d="${tr}" data-a="0">Тегін сынақ · ${tr} күн</option>`:""}
+     <option value="month" data-d="30" data-a="${+s.price_month||0}">Айлық · 30 күн · ${money(s.price_month)}</option>
+     <option value="year" data-d="365" data-a="${+s.price_year||0}" ${withTrial?"":"selected"}>Жылдық · 365 күн · ${money(s.price_year)}</option>
+     <option value="custom" data-d="" data-a="">Басқа мерзім</option></select></div>
+   <div><label for="${prefix}Days">Күн саны</label><input id="${prefix}Days" type="number" min="-3650" max="3650" required></div>
+   <div><label for="${prefix}Amt">Төленген сома, ₸</label><input id="${prefix}Amt" type="number" min="0" step="100" required></div>
+   <div><label for="${prefix}Note">Ескертпе</label><input id="${prefix}Note" placeholder="Мысалы: Kaspi чек 12.11"></div></div>`;
+}
+function bindPlan(m,prefix){const sel=m.querySelector("#"+prefix+"Plan"),d=m.querySelector("#"+prefix+"Days"),a=m.querySelector("#"+prefix+"Amt");
+  const f=()=>{const o=sel.selectedOptions[0];if(o.dataset.d!==""){d.value=o.dataset.d;a.value=o.dataset.a}};sel.onchange=f;f()}
+function teacherCreateModal(pre){
+  pre=pre||{};const m=document.createElement("div");m.className="modal";const pw=genPass(10);
+  m.innerHTML=`<form class="card stack" style="gap:14px;width:min(560px,100%)"><h3>Жаңа мұғалім</h3>
+    <div class="fields"><div><label for="tName">Аты-жөні</label><input id="tName" required value="${esc(pre.full_name||"")}"></div>
+      <div><label for="tPhone">Телефон</label><input id="tPhone" type="tel" value="${esc(pre.phone||"")}"></div>
+      <div style="grid-column:1/-1"><label for="tSchool">Мектеп, қала</label><input id="tSchool" value="${esc(pre.school||"")}"></div>
+      <div><label for="tLogin">Логин</label><input id="tLogin" required autocapitalize="off" spellcheck="false"></div>
+      <div><label for="tPass">Құпиясөз</label><input id="tPass" required value="${pw}"></div></div>
+    ${planPicker("t",true)}
+    <div class="err" id="tErr"></div>
+    <div class="row"><button class="btn" type="submit">Тіркеу</button><button class="btn ghost" type="button" id="tCancel">Бас тарту</button></div></form>`;
+  document.body.appendChild(m);
+  const nm=m.querySelector("#tName"),lg=m.querySelector("#tLogin");let touched=false;
+  const auto=()=>{if(!touched)lg.value=translit(nm.value)};auto();
+  lg.oninput=()=>touched=true; nm.oninput=auto;
+  bindPlan(m,"t"); if(pre.plan&&m.querySelector(`#tPlan option[value="${pre.plan}"]`)){m.querySelector("#tPlan").value=pre.plan;m.querySelector("#tPlan").onchange()}
+  m.querySelector("#tCancel").onclick=()=>m.remove();
+  m.querySelector("form").onsubmit=async e=>{e.preventDefault();m.querySelector("#tErr").textContent="";
+    const login=lg.value.trim().toLowerCase(),pass=m.querySelector("#tPass").value,phone=m.querySelector("#tPhone").value,amt=+m.querySelector("#tAmt").value||0;
+    try{const r=await rpc("admin_create_teacher",{p_token:S.token,p_full_name:nm.value,p_school:m.querySelector("#tSchool").value,p_phone:phone,p_login:login,p_password:pass,
+        p_days:+m.querySelector("#tDays").value||0,p_amount:amt,p_plan:m.querySelector("#tPlan").value});
+      if(pre.lead){await rpc("admin_set_lead",{p_token:S.token,p_lead:pre.lead,p_status:amt>0?"paid":"contacted"}).catch(()=>{})}
+      const text=`Сәлеметсіз бе, ${nm.value.trim()}!\nОлимпиада KZ мұғалім кабинеті ашылды.\nСайт: ${location.origin+location.pathname}\nЛогин: ${login}\nҚұпиясөз: ${pass}\nМерзімі: ${fmtDay(r.active_until)} дейін.\nКіргеннен кейін құпиясөзді өзгертуге болады. 3 оқушыға дейін қоса аласыз.`;
+      m.innerHTML=`<div class="card stack" style="gap:12px;width:min(560px,100%)"><h3>Мұғалім тіркелді</h3><p class="muted" style="margin:0">Мына хабарламаны мұғалімге жіберіңіз. Құпиясөз кейін қайта көрсетілмейді.</p>${credsBox(m,text,phone)}</div>`;
+      bindCreds(m,route)}
+    catch(err){m.querySelector("#tErr").textContent=err.message}};
+}
+function extendModal(t){
+  const m=document.createElement("div");m.className="modal";
+  m.innerHTML=`<form class="card stack" style="gap:14px;width:min(560px,100%)"><h3>Мерзімді ұзарту · төлем тіркеу</h3>
+    <p class="muted">${esc(t.full_name)} · қазіргі мерзім: <b>${fmtDay(t.active_until)}</b>${t.active?` (${daysLeft(t.active_until)} күн қалды)`:" (бітті)"}. Қосылатын күндер ${t.active?"осы күннің соңынан":"бүгіннен бастап"} есептеледі. Қате енгізсеңіз, теріс күн санымен түзетуге болады.</p>
+    ${planPicker("e",false)}
+    <div class="err" id="eErr"></div>
+    <div class="row"><button class="btn" type="submit">Сақтау</button><button class="btn ghost" type="button" id="eCancel">Бас тарту</button></div></form>`;
+  document.body.appendChild(m);bindPlan(m,"e");
+  m.querySelector("#eCancel").onclick=()=>m.remove();
+  m.querySelector("form").onsubmit=async e=>{e.preventDefault();
+    try{const r=await rpc("admin_extend",{p_token:S.token,p_teacher:t.id,p_days:+m.querySelector("#eDays").value,p_amount:+m.querySelector("#eAmt").value||0,p_plan:m.querySelector("#ePlan").value,p_note:m.querySelector("#eNote").value});
+      m.remove();toast("Мерзім: "+fmtDay(r.active_until)+" дейін");route()}
+    catch(err){m.querySelector("#eErr").textContent=err.message}};
+}
+function teacherMenu(t){
+  const m=document.createElement("div");m.className="modal";
+  m.innerHTML=`<div class="card stack" style="gap:12px;width:min(560px,100%)"><div class="row"><h3>${esc(t.full_name)}</h3><span class="spacer"></span><button class="btn ghost small" id="mX">Жабу</button></div>
+    <div class="muted" style="font-size:14px">Логин: <b>${esc(t.login)}</b> · тіркелген: ${fmtDay(t.created_at)} · төлеген: ${money(t.paid)}</div>
+    <form class="stack" id="uF" style="gap:12px"><div class="fields">
+      <div><label for="uName">Аты-жөні</label><input id="uName" value="${esc(t.full_name)}"></div>
+      <div><label for="uPhone">Телефон</label><input id="uPhone" value="${esc(t.phone||"")}"></div>
+      <div style="grid-column:1/-1"><label for="uSchool">Мектеп</label><input id="uSchool" value="${esc(t.school||"")}"></div>
+      <div><label for="uMax">Оқушы шегі</label><input id="uMax" type="number" min="0" max="200" value="${t.max_students}"></div>
+      <div><label for="uNote">Ескертпе (тек сізге)</label><input id="uNote" value="${esc(t.note||"")}"></div></div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="uBlk" style="width:auto" ${t.blocked?"checked":""}> Бұғаттау (кіре алмайды)</label>
+      <div class="err" id="uErr"></div><div class="row"><button class="btn" type="submit">Сақтау</button>${t.phone?`<a class="btn ghost" target="_blank" rel="noopener" href="${waLink(t.phone,"Сәлеметсіз бе, "+t.full_name+"!")}">WhatsApp</a>`:""}</div></form>
+    <div class="row" style="border-top:1px solid var(--line);padding-top:12px"><button class="btn ghost small" id="mPw">Жаңа құпиясөз</button><button class="btn ghost small" id="mSt">Оқушылары (${t.n_students})</button></div>
+    <div id="mStBox"></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector("#mX").onclick=()=>m.remove();
+  m.querySelector("#uF").onsubmit=async e=>{e.preventDefault();
+    try{await rpc("admin_update_teacher",{p_token:S.token,p_teacher:t.id,p_full_name:m.querySelector("#uName").value,p_school:m.querySelector("#uSchool").value,p_phone:m.querySelector("#uPhone").value,
+        p_max_students:+m.querySelector("#uMax").value,p_blocked:m.querySelector("#uBlk").checked,p_note:m.querySelector("#uNote").value});m.remove();toast("Сақталды");route()}
+    catch(err){m.querySelector("#uErr").textContent=err.message}};
+  m.querySelector("#mPw").onclick=async()=>{const pw=genPass(10);if(!await ask(`${t.full_name} үшін жаңа құпиясөз: ${pw}\nЕскі құпиясөз жұмыс істемей қалады. Орнатайын ба?`))return;
+    try{await rpc("admin_reset_teacher_password",{p_token:S.token,p_teacher:t.id,p_password:pw});
+      const text=`Олимпиада KZ\nСайт: ${location.origin+location.pathname}\nЛогин: ${t.login}\nЖаңа құпиясөз: ${pw}`;
+      const box=m.querySelector("#mStBox");box.innerHTML=`<b>Жаңа құпиясөз орнатылды</b>${credsBox(m,text,t.phone)}`;bindCreds(m,route)}catch(e){toast(e.message)}};
+  m.querySelector("#mSt").onclick=async()=>{const box=m.querySelector("#mStBox");box.innerHTML=`<p class="muted">Жүктелуде…</p>`;
+    const list=await rpc("admin_teacher_students",{p_token:S.token,p_teacher:t.id});
+    box.innerHTML=list.length?`<table class="table"><tbody>${list.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="muted" style="font-size:13px">${esc(s.login)} · ${s.grade||"—"} сынып · ${s.attempts} тест</div></td><td style="text-align:right"><button class="btn danger small" data-id="${s.id}">Өшіру</button></td></tr>`).join("")}</tbody></table>`:`<p class="muted">Оқушы жоқ.</p>`;
+    box.querySelectorAll("button[data-id]").forEach(b=>b.onclick=async()=>{const s=list.find(x=>x.id===b.dataset.id);
+      if(!await ask(`${s.name} және оның барлық нәтижесі өшіріледі. Мұғалімде бір орын босайды. Қайтару мүмкін емес. Өшіремін бе?`))return;
+      try{await rpc("admin_delete_student",{p_token:S.token,p_student:s.id});toast("Өшірілді");b.closest("tr").remove();t.n_students--}catch(e){toast(e.message)}})};
+}
+function adLeads(){
+  const L=AD.leads;
+  $("#adBody").innerHTML=L.length?`<div class="scroll"><table class="table"><thead><tr><th>Күні</th><th>Аты-жөні</th><th>Телефон</th><th>Мектеп</th><th>Тариф</th><th>Мәртебе</th><th></th></tr></thead><tbody>`+
+    L.map(l=>`<tr><td>${fmtDate(l.created_at)}</td><td><b>${esc(l.full_name)}</b>${l.message?`<div class="muted" style="font-size:13px;max-width:280px">${esc(l.message)}</div>`:""}</td>
+      <td><a target="_blank" rel="noopener" href="${waLink(l.phone,`Сәлеметсіз бе, ${l.full_name}! Олимпиада KZ-ге қалдырған өтініміңіз бойынша жазып отырмын.`)}">${esc(l.phone)}</a></td>
+      <td>${esc(l.school||"")}</td><td>${PLAN[l.plan]||esc(l.plan||"")}</td>
+      <td><select data-id="${l.id}" style="width:auto;padding:6px 8px">${Object.entries(LEAD_ST).map(([k,[t]])=>`<option value="${k}" ${k===l.status?"selected":""}>${t}</option>`).join("")}</select></td>
+      <td><button class="btn small" data-reg="${l.id}">Тіркеу</button></td></tr>`).join("")+`</tbody></table></div>`
+    :`<p class="muted">Әлі өтінім жоқ. Басты беттегі формадан түскен өтінімдер осында шығады.</p>`;
+  $("#adBody").querySelectorAll("select[data-id]").forEach(s=>s.onchange=async()=>{try{await rpc("admin_set_lead",{p_token:S.token,p_lead:s.dataset.id,p_status:s.value});toast("Сақталды")}catch(e){toast(e.message)}});
+  $("#adBody").querySelectorAll("button[data-reg]").forEach(b=>b.onclick=()=>{const l=L.find(x=>x.id===b.dataset.reg);teacherCreateModal({full_name:l.full_name,phone:l.phone,school:l.school,plan:l.plan,lead:l.id})});
+}
+function adPayments(){
+  const P=AD.payments;
+  $("#adBody").innerHTML=P.length?`<div class="scroll"><table class="table"><thead><tr><th>Күні</th><th>Мұғалім</th><th>Тариф</th><th>Күн</th><th>Сома</th><th>Жаңа мерзім</th><th>Ескертпе</th></tr></thead><tbody>`+
+    P.map(p=>`<tr><td>${fmtDate(p.created_at)}</td><td>${esc(p.teacher||"—")}</td><td>${PLAN[p.plan]||esc(p.plan)}</td><td>${p.days}</td><td><b>${money(p.amount)}</b></td><td>${fmtDay(p.active_until)}</td><td class="muted">${esc(p.note||"")}</td></tr>`).join("")+`</tbody></table></div>`
+    :`<p class="muted">Әлі төлем тіркелмеген. Мұғалімді тіркегенде немесе «Ұзарту» басқанда төлем осында жазылады.</p>`;
+}
+function adSettings(){
+  const s=AD.settings||{};
+  $("#adBody").innerHTML=`<form class="stack" id="sF" style="gap:14px;max-width:640px">
+    <p class="muted">Бұл мәліметтер басты бетте, тариф бөлімінде және мұғалім кабинетіндегі «ұзарту» хабарламасында көрсетіледі.</p>
+    <div class="fields">
+      <div><label for="sPm">Айлық баға, ₸</label><input id="sPm" type="number" min="0" value="${esc(s.price_month||"")}"></div>
+      <div><label for="sPy">Жылдық баға, ₸</label><input id="sPy" type="number" min="0" value="${esc(s.price_year||"")}"></div>
+      <div><label for="sKp">Kaspi нөмірі</label><input id="sKp" placeholder="+7 7__ ___ __ __" value="${esc(s.kaspi_phone||"")}"></div>
+      <div><label for="sKn">Kaspi иесінің аты</label><input id="sKn" placeholder="Мысалы: Асан Б." value="${esc(s.kaspi_name||"")}"></div>
+      <div><label for="sCp">Байланыс телефоны (WhatsApp)</label><input id="sCp" value="${esc(s.contact_phone||"")}"></div>
+      <div><label for="sTd">Тегін сынақ, күн (0 — жоқ)</label><input id="sTd" type="number" min="0" max="60" value="${esc(s.trial_days||"0")}"></div></div>
+    <div class="err" id="sErr"></div><div class="row"><button class="btn" type="submit">Сақтау</button></div></form>`;
+  $("#sF").onsubmit=async e=>{e.preventDefault();
+    try{await rpc("admin_set_settings",{p_token:S.token,p_settings:{price_month:String(+$("#sPm").value||0),price_year:String(+$("#sPy").value||0),kaspi_phone:$("#sKp").value.trim(),kaspi_name:$("#sKn").value.trim(),contact_phone:$("#sCp").value.trim(),trial_days:String(+$("#sTd").value||0)}});
+      PUB=null;toast("Баптаулар сақталды");route()}
+    catch(err){$("#sErr").textContent=err.message}};
+}
+
 function ask(text){return new Promise(res=>{const m=document.createElement("div");m.className="modal";
   m.innerHTML=`<div class="card stack" style="gap:14px"><div class="creds" style="font-family:inherit">${esc(text)}</div><div class="row"><button class="btn" id="y">Иә</button><button class="btn ghost" id="n">Жоқ</button></div></div>`;
   document.body.appendChild(m);m.querySelector("#y").onclick=()=>{m.remove();res(true)};m.querySelector("#n").onclick=()=>{m.remove();res(false)}})}

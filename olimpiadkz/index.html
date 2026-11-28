@@ -244,6 +244,51 @@ textarea{min-height:84px;resize:vertical}
 .faq summary::after{content:"+";color:var(--ink);font-size:24px;line-height:1;font-weight:400}
 .faq details[open] summary::after{content:"−"}
 .faq details p{color:var(--muted);margin-top:10px;max-width:68ch}
+/* ---------- теория ---------- */
+.th-cta{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:1.5px solid var(--ink);border-radius:6px;background:var(--ink-soft);color:var(--fg);text-decoration:none}
+.th-cta b{font-family:var(--f-head);font-size:18px;color:var(--ink)}.th-cta span{color:var(--muted);font-size:15px}
+.th-cta:hover{background:var(--paper)}
+.th-sec{margin-top:10px}
+.th-list{list-style:none;margin:14px 0 0;padding:0;border-top:1.5px solid var(--fg);counter-reset:n}
+.th-list li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none}
+.th-list li a:hover{background:var(--ink-soft)}
+.th-list b{font-weight:700}.th-list span{grid-column:1;color:var(--muted);font-size:15px}.th-list em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:13px;color:var(--ink);text-align:right}
+@media (max-width:600px){.th-list em{display:none}}
+.tl{position:relative;height:190px;margin-top:18px;border-bottom:1.5px solid var(--fg)}
+.tl-axis span{position:absolute;bottom:-24px;transform:translateX(-50%);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tl-axis span::before{content:"";position:absolute;left:50%;top:-8px;height:6px;border-left:1.5px solid var(--fg)}
+.tl-dot{position:absolute;transform:translateX(-6px);display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--fg);font-size:13px;font-weight:600;white-space:nowrap}
+.tl-dot i{width:12px;height:12px;border-radius:50%;background:var(--ink);flex:none;box-shadow:0 0 0 3px var(--paper)}
+.tl-dot:hover span{color:var(--ink);text-decoration:underline}
+@media (max-width:700px){.tl{display:none}}
+.th-auth{margin-top:40px}
+@media (max-width:700px){.th-auth{margin-top:14px}}
+.th-page{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.th-head h1{font-size:clamp(28px,4.4vw,44px);margin-top:8px;letter-spacing:-.02em}
+.th-lead{font-size:19px;color:var(--muted);margin-top:12px}
+.th-years{margin-top:8px;font-family:var(--f-head);font-size:20px;color:var(--ink)}.th-years span{font-family:var(--f-body);font-size:15px;color:var(--muted);margin-left:12px}
+.th-page h2{font-size:20px;margin-bottom:10px}
+.th-body{display:flex;flex-direction:column;gap:14px;font-size:17px}
+.th-ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.th-table td,.th-table th{font-variant-numeric:normal}
+.th-olymp{border-left:4px solid var(--ink);padding:4px 0 4px 18px}
+.th-trap{background:var(--red-soft);border-radius:4px;padding:16px 18px;position:relative}
+.th-trap h2{color:var(--red);font-family:var(--f-hand);font-size:30px;font-weight:700;letter-spacing:0;margin-bottom:4px}
+.th-facts{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink);display:flex;flex-direction:column;gap:12px}
+.th-facts li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding-left:16px;position:relative}
+.th-facts li::before{content:"";position:absolute;left:-7px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.th-facts b{font-variant-numeric:tabular-nums;color:var(--ink)}
+@media (max-width:520px){.th-facts li{grid-template-columns:1fr;gap:0}}
+.th-works{margin:0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px 18px}
+.th-works dt{font-weight:700}.th-works dd{margin:0;color:var(--muted)}
+@media (max-width:600px){.th-works{grid-template-columns:1fr;gap:2px}.th-works dd{margin-bottom:10px}}
+.th-quote{margin:0;padding:18px 20px;border-top:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);font-family:var(--f-head);font-size:20px;line-height:1.4}
+.th-quote cite{display:block;font-family:var(--f-body);font-style:normal;font-size:14px;color:var(--muted);margin-top:8px}
+.th-quiz{border:1.5px solid var(--fg);border-radius:2px;padding:22px;background:var(--paper)}
+.tq{margin-top:16px}.tq-q{font-weight:600;margin-bottom:8px}.tq-o{display:flex;flex-direction:column;gap:8px}.tq-e{margin-top:8px;font-size:15px;background:var(--ochre-soft);padding:10px 12px;border-radius:4px}
+.th-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.th-nav a{text-decoration:none;font-weight:600}.th-nav small{display:block;color:var(--muted);font-weight:500}
+.th-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:14px;background:var(--paper)}
 @media (max-width:760px){.navlinks{display:none}}
 @media (max-width:520px){.map{grid-template-columns:repeat(6,1fr)}.modes{grid-template-columns:1fr}.qtext{font-size:17px}.big{font-size:48px}.who{display:none}}
@@ -331,6 +376,8 @@ async function route(){
   try{
     if(!S){ if(h==="login"){showLanding(false);return viewLogin()} showLanding(true); return viewLanding(); }
     showLanding(false);
+    if(h==="theory"||h.startsWith("theory-")) return viewTheory(h.slice(7));
+    if(h.startsWith("th-")) return viewTheoryPage(h.slice(3));
     if(S.role==="admin") return viewAdmin(h.startsWith("admin-")?h.slice(6):"teachers");
     if(S.role==="teacher"){
       if(h.startsWith("st-")) return viewTeacherStudent(h.slice(3));
@@ -494,6 +541,91 @@ function passModal(){
     try{await rpc("change_password",{p_token:S.token,p_old:m.querySelector("#pOld").value,p_new:m.querySelector("#pNew").value});m.remove();toast("Құпиясөз өзгертілді")}
     catch(err){m.querySelector("#pErr").textContent=err.message}};
 }
+
+/* ---------- теория ---------- */
+const TOPIC_NAMES={f:"Фонетика және орфоэпия",l:"Лексика және фразеология",m:"Сөз құрамы және морфология",s:"Синтаксис және тыныс белгілері",e:"Емле",x:"Мәтінмен жұмыс",a:"Ауыз әдебиеті және ежелгі әдебиет",k:"Ақын-жазушылар және шығармалар",t:"Әдебиет теориясы"};
+const TOPIC_BY_NAME=Object.fromEntries(Object.entries(TOPIC_NAMES).map(([k,v])=>[v,k]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+let TH_CACHE=null;
+async function thList(){if(!TH_CACHE)TH_CACHE=await rpc("theory_list",{p_token:S.token,p_grade:null});return TH_CACHE}
+function gradeOfTest(id){const m=String(id||"").match(/(\d+)$/);return m?+m[1]:null}
+function theoryLinks(grade,topicNames){ // әлсіз тақырыптарға сілтеме
+  const codes=[...new Set(topicNames.map(n=>TOPIC_BY_NAME[n]).filter(Boolean))];
+  if(!grade||!codes.length)return "";
+  return `<div class="th-links">${codes.map(c=>`<a class="btn ghost small" href="#theory-${grade}-${c}">Теория: ${esc(TOPIC_NAMES[c])}</a>`).join("")}</div>`;
+}
+async function viewTheory(arg){
+  $("#view").innerHTML=`<p class="muted">Жүктелуде…</p>`;
+  const all=await thList();
+  const grades=[...new Set(all.map(x=>x.grade))].sort((a,b)=>a-b);
+  let [g,t]=String(arg||"").split("-");g=+g||0;
+  if(!grades.includes(g)){let def=null;if(S.role==="student"){const m=await rpc("me",{p_token:S.token}).catch(()=>({}));def=m.grade}g=grades.includes(def)?def:grades[0]}
+  const items=all.filter(x=>x.grade===g), rules=items.filter(x=>x.kind==="rule"), auth=items.filter(x=>x.kind==="author");
+  const topics=[...new Set(rules.map(r=>r.topic))];
+  const back=S.role==="teacher"?"teacher":S.role==="admin"?"admin":"dash";
+  $("#view").innerHTML=`<div class="stack">
+    <div class="row"><a class="btn ghost small" href="#${back}">Кабинетке қайту</a></div>
+    <div><h1 style="font-size:clamp(26px,4vw,38px)">Теория</h1><p class="muted" style="margin-top:6px;max-width:60ch">Олимпиадаға керек ережелер мен ақын-жазушылар туралы деректер. Әр парақтың соңында өзіңді тексеретін шағын тест бар.</p></div>
+    ${grades.length>1?`<div class="gtabs">${grades.map(x=>`<a class="gtab" style="text-decoration:none" href="#theory-${x}" aria-pressed="${x===g}">${x}-сынып</a>`).join("")}</div>`:""}
+    ${grades.length?"":`<div class="card"><p class="muted">Теория бөлімі толтырылып жатыр. Алғашқы парақтар жақында қосылады.</p></div>`}
+    ${rules.length?`<section class="th-sec"><div class="row" style="align-items:baseline"><h2 style="font-size:22px">Білгіш парақтар</h2><span class="muted">${rules.length} тақырып</span></div>
+      <div class="gtabs" id="thTop" style="margin-top:12px"><button class="gtab" data-t="" aria-pressed="${!t}">Барлығы</button>${topics.map(c=>`<button class="gtab" data-t="${c}" aria-pressed="${t===c}">${esc(TOPIC_NAMES[c]||c)}</button>`).join("")}</div>
+      <ol class="th-list" id="thRules"></ol></section>`:""}
+    ${auth.length?`<section class="th-sec"><h2 style="font-size:22px">Ақын-жазушылар</h2><p class="muted" style="margin-top:4px">Сызықтағы орны — туған жылы. Атын басып, картасын ашыңыз.</p>
+      ${timeline(auth)}</section>`:""}
+  </div>`;
+  const drawRules=()=>{const box=$("#thRules");if(!box)return;
+    box.innerHTML=rules.filter(r=>!t||r.topic===t).map(r=>`<li><a href="#th-${r.id}"><b>${esc(r.title)}</b><span>${esc(r.sub||"")}</span><em>${esc(TOPIC_NAMES[r.topic]||"")}</em></a></li>`).join("");
+    document.querySelectorAll("#thTop .gtab").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.t||"")===(t||""))))};
+  document.querySelectorAll("#thTop .gtab").forEach(b=>b.onclick=()=>{t=b.dataset.t||"";history.replaceState(null,"","#theory-"+g+(t?"-"+t:""));drawRules()});
+  drawRules();
+}
+function timeline(auth){
+  const ys=auth.map(a=>a.born).filter(Boolean);const lo=Math.floor(Math.min(...ys)/10)*10, hi=Math.ceil(Math.max(...ys)/10)*10+10;
+  const x=y=>((y-lo)/(hi-lo)*100).toFixed(2);
+  const ticks=[];for(let y=Math.ceil(lo/50)*50;y<=hi;y+=50)ticks.push(y);
+  const sorted=auth.slice().sort((a,b)=>a.born-b.born);
+  return `<div class="tl" aria-hidden="true"><div class="tl-axis">${ticks.map(y=>`<span style="left:${x(y)}%">${y}</span>`).join("")}</div>
+     ${sorted.map((a,i)=>`<a class="tl-dot" href="#th-${a.id}" style="left:${x(a.born)}%;top:${30+(i%4)*34}px"><i></i><span>${esc((w=>/ұлы$|Жабаев/.test(w[w.length-1])?w[0]:w[w.length-1])(a.title.split(" ")))}</span></a>`).join("")}</div>
+   <ol class="th-list th-auth">${sorted.map(a=>`<li><a href="#th-${a.id}"><b>${esc(a.title)}</b><span>${esc(a.sub||"")}</span></a></li>`).join("")}</ol>`;
+}
+function renderBlocks(arr){return arr.map(b=>{
+  if(typeof b==="string")return `<p>${md(b)}</p>`;
+  if(Array.isArray(b))return `<ul class="th-ul">${b.map(x=>`<li>${md(x)}</li>`).join("")}</ul>`;
+  if(b.table){const [h,...rows]=b.table;return `<div class="scroll"><table class="table th-table"><thead><tr>${h.map(c=>`<th>${md(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+  return ""}).join("")}
+function quizBlock(qs){
+  return `<section class="th-quiz"><h2 style="font-size:20px">Өзіңді тексер</h2>${qs.map((q,i)=>`<div class="tq" data-i="${i}"><p class="tq-q">${i+1}. ${md(q.q)}</p><div class="tq-o">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCDE"[k]}</span><span>${md(o)}</span></button>`).join("")}</div><p class="tq-e" hidden></p></div>`).join("")}
+    <p class="muted" id="tqScore" style="margin-top:10px"></p></section>`;
+}
+function bindQuiz(qs){let done=0,ok=0;
+  document.querySelectorAll(".tq").forEach(el=>{const q=qs[+el.dataset.i];
+    el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+      el.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===k)x.classList.add("bad")});
+      const e=el.querySelector(".tq-e");e.hidden=false;e.innerHTML=`<b>${k===q.a?"Дұрыс.":"Қате."}</b> ${md(q.e||"")}`;
+      done++;if(k===q.a)ok++;if(done===qs.length)$("#tqScore").textContent=`Нәтиже: ${ok} / ${qs.length}. ${ok===qs.length?"Тамаша, бұл тақырып меңгерілді.":"Қате кеткен сұрақтың ережесін тағы бір рет оқып шық."}`})})}
+async function viewTheoryPage(id){
+  $("#view").innerHTML=`<p class="muted">Жүктелуде…</p>`;
+  const [p,all]=await Promise.all([rpc("theory_get",{p_token:S.token,p_id:id}),thList()]);
+  const b=p.body, sib=all.filter(x=>x.grade===p.grade&&x.kind===p.kind), i=sib.findIndex(x=>x.id===id), prev=sib[i-1], next=sib[i+1];
+  const nav=`<div class="th-nav">${prev?`<a href="#th-${prev.id}"><small>Алдыңғы</small>${esc(prev.title)}</a>`:"<span></span>"}${next?`<a href="#th-${next.id}" style="text-align:right"><small>Келесі</small>${esc(next.title)}</a>`:"<span></span>"}</div>`;
+  let main;
+  if(p.kind==="rule"){
+    main=`<header class="th-head"><div class="eyebrow">${p.grade}-сынып, ${esc(TOPIC_NAMES[p.topic]||"")}</div><h1>${esc(p.title)}</h1><p class="th-lead">${md(b.lead)}</p></header>
+      <section class="th-body">${renderBlocks(b.rule)}</section>
+      <section class="th-olymp"><h2>Олимпиадада қалай келеді</h2><ul class="th-ul">${b.olymp.map(x=>`<li>${md(x)}</li>`).join("")}</ul></section>
+      <section class="th-trap"><h2>Тұзақ</h2><ul class="th-ul">${b.trap.map(x=>`<li>${md(x)}</li>`).join("")}</ul></section>`;
+  }else{
+    main=`<header class="th-head"><div class="eyebrow">${p.grade}-сынып, ақын-жазушылар</div><h1>${esc(p.title)}</h1><p class="th-years">${esc(b.years||"")}${b.role?`<span>${esc(b.role)}</span>`:""}</p><p class="th-lead">${md(b.lead)}</p></header>
+      ${b.facts&&b.facts.length?`<section><h2>Өмір жолы</h2><ol class="th-facts">${b.facts.map(([y,t])=>`<li><b>${esc(y||"")}</b><span>${md(t)}</span></li>`).join("")}</ol></section>`:""}
+      ${b.works&&b.works.length?`<section><h2>Шығармалары</h2><dl class="th-works">${b.works.map(([w,n])=>`<dt>${esc(w)}</dt><dd>${md(n)}</dd>`).join("")}</dl></section>`:""}
+      ${b.heroes&&b.heroes.length?`<section><h2>Кейіпкерлер</h2><ul class="th-ul">${b.heroes.map(([h,n])=>`<li><b>${esc(h)}</b> — ${md(n)}</li>`).join("")}</ul></section>`:""}
+      ${b.quote?`<blockquote class="th-quote">${esc(b.quote[0])}<cite>${esc(b.quote[1])}</cite></blockquote>`:""}
+      ${b.know?`<section class="th-olymp"><h2>Білесің бе?</h2><p>${md(b.know)}</p></section>`:""}`;
+  }
+  $("#view").innerHTML=`<article class="th-page"><div class="row"><a class="btn ghost small" href="#theory-${p.grade}">Теория тізімі</a></div>${main}${quizBlock(b.quiz||[])}${nav}</article>`;
+  bindQuiz(b.quiz||[]);
+}
 /* ---------- графиктер ---------- */
 function lineChart(points){ // points: [{pct, label}] ескіден жаңаға
   if(points.length<2) return `<p class="muted" style="margin:0">График кемінде екі тест тапсырғаннан кейін шығады.</p>`;
@@ -528,7 +660,7 @@ function statsBlock(st,forTeacher){
   </div>
   <div class="grid2">
     <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Нәтиже динамикасы</h3>${lineChart(pts)}</div>
-    <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Назар аудару керек тақырыптар</h3>${weak.length?`<div class="stack" style="gap:10px">`+weak.map(w=>`<div><div class="row" style="justify-content:space-between"><b style="font-size:15px">${esc(w.topic)}</b><span class="pill ${pillCls(w.p)}">${w.p}%</span></div><div class="muted" style="font-size:13px">${esc(w.test_title)} · ${w.correct}/${w.total} дұрыс</div></div>`).join("")+`</div>`:`<p class="muted" style="margin:0">Әлі дерек аз. Бірнеше тест тапсырған соң әлсіз тақырыптар осында шығады.</p>`}</div>
+    <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Назар аудару керек тақырыптар</h3>${weak.length?`<div class="stack" style="gap:10px">`+weak.map(w=>`<div><div class="row" style="justify-content:space-between"><b style="font-size:15px">${esc(w.topic)}</b><span class="pill ${pillCls(w.p)}">${w.p}%</span></div><div class="muted" style="font-size:13px">${esc(w.test_title)} · ${w.correct}/${w.total} дұрыс${TOPIC_BY_NAME[w.topic]?` · <a href="#theory-0-${TOPIC_BY_NAME[w.topic]}">теорияны оқу</a>`:""}</div></div>`).join("")+`</div>`:`<p class="muted" style="margin:0">Әлі дерек аз. Бірнеше тест тапсырған соң әлсіз тақырыптар осында шығады.</p>`}</div>
   </div>
   ${Object.keys(byTest).map(t=>`<div class="card"><h3 style="font-size:18px;margin-bottom:12px">Тақырыптар бойынша · ${esc(t)}</h3>${topicBars(byTest[t])}</div>`).join("")}
   <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Тапсырылған тесттер</h3>
@@ -629,7 +761,7 @@ function showReview(r,fresh){
      <div class="row" style="gap:22px;margin-top:10px"><div class="big">${r.score}<small>/${r.total}</small></div><span class="muted" style="align-self:center">${r.format==="olymp"?"ұпай":"дұрыс"}</span>
        <div class="stack" style="gap:6px"><span class="pill ${pillCls(p)}" style="font-size:15px">${p}% · баға ${grade(p)}</span><span class="muted">Уақыты: ${fmtDur(r.duration)}</span>${fresh?`<span class="muted">Нәтиже кабинетке сақталды.</span>`:""}</div></div>
      <div class="row" style="margin-top:16px">${back}</div></div>
-   <div class="card"><h3 style="font-size:18px;margin-bottom:12px">Тақырыптар бойынша</h3>${topicBars(r.by_topic||[])}</div>
+   <div class="card"><h3 style="font-size:18px;margin-bottom:12px">Тақырыптар бойынша</h3>${topicBars(r.by_topic||[])}${(()=>{const w=(r.by_topic||[]).filter(x=>pct(x.correct,x.total)<70).map(x=>x.topic);return w.length?`<p class="muted" style="margin-top:14px">Қате көп кеткен тақырыптардың ережесін оқып шығыңыз:</p>`+theoryLinks(gradeOfTest(r.test_id),w):""})()}</div>
    <div class="card"><div class="row"><h3 style="font-size:18px">Жауаптарды талдау</h3><span class="spacer"></span><button class="btn small" id="fW">Тек қателер</button><button class="btn ghost small" id="fA">Барлығы</button></div><div id="rvList"></div></div></div>`;
   const L="ABCDE";
   const draw=()=>{$("#fW").className="btn small"+(onlyWrong?"":" ghost");$("#fA").className="btn small"+(onlyWrong?" ghost":"");
@@ -644,8 +776,10 @@ function showReview(r,fresh){
 
 
 /* ---------- оқушы ---------- */
+function theoryCard(){return `<a class="th-cta" href="#theory"><b>Теория</b><span>Олимпиадаға керек ережелер, ақын-жазушылар картасы және шағын тесттер</span></a>`}
 async function viewStudent(){
   await viewDash();
+  {const h=[...document.querySelectorAll("#view h2")].find(x=>x.textContent.includes("Менің нәтижелерім"));if(h)h.insertAdjacentHTML("beforebegin",theoryCard())}
   const m=await rpc("me",{p_token:S.token}).catch(()=>null);
   if(m&&m.active===false){const b=document.createElement("div");b.className="banner bad";
     b.innerHTML=`<span class="grow">Мұғаліміңіздің жазылым мерзімі аяқталған, сондықтан жаңа тест уақытша жабық. Нәтижелерің сақталған. Мұғаліміңізге (${esc(m.teacher||"")}) хабарлас.</span>`;
@@ -670,6 +804,7 @@ async function viewTeacher(){
   $("#view").innerHTML=`<div class="stack">
    <div><div class="eyebrow">Мұғалім кабинеті${me.school?" · "+esc(me.school):""}</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">${esc(S.name)}</h1></div>
    ${await subBanner(me)}
+   ${theoryCard()}
    <div class="tiles"><div class="tile"><b>${st.length}<span style="font-size:18px;color:var(--muted)"> / ${max}</span></b><span>оқушы орны</span></div><div class="tile"><b>${st.reduce((s,x)=>s+(x.attempts||0),0)}</b><span>тапсырылған тест</span></div>
      <div class="tile"><b>${withA.length?Math.round(withA.reduce((s,x)=>s+(+x.avg_pct||0),0)/withA.length):0}%</b><span>орташа нәтиже</span></div></div>
    <div class="card"><div class="row"><h3 style="font-size:18px">Оқушылар</h3><div class="meter" style="max-width:160px"><i style="width:${Math.min(100,100*st.length/max)}%"></i></div><span class="muted" style="font-size:14px;font-weight:700">${st.length} / ${max}</span><span class="spacer"></span>

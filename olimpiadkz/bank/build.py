@@ -28,18 +28,36 @@ by = collections.defaultdict(list)
 for i, q in enumerate(Q):
     by[q[1]].append(i)
 need = {1: 15, 2: 10, 3: 5}
-nvar = min(len(by[p]) // need[p] for p in need)
+NVAR = int(sys.argv[2]) if len(sys.argv) > 2 else 20
+MAXUSE = 2  # бір сұрақ ең көбі неше нұсқада кездеседі
+for p in need:
+    assert len(by[p]) * MAXUSE >= need[p] * NVAR, f"{p} ұпайлық сұрақ жетпейді: {len(by[p])}, керегі {need[p] * NVAR / MAXUSE:.0f}"
+nvar = NVAR
 
-# стратификацияланған детерминделген бөлу: әр нұсқада тақырыптар әртүрлі болуы үшін тақырып бойынша кезектестіреміз
+# Детерминделген бөлу: алдымен әр сұрақ бір реттен, сосын жетпегені екінші айналымнан.
+# Әр айналымда тақырып бойынша кезектестіреміз, бір нұсқа ішінде қайталау болмайды.
 rng = random.Random(20261128 + g)
 variants = [[] for _ in range(nvar)]
 for p in (1, 2, 3):
-    ids = by[p][:]
-    rng.shuffle(ids)
-    ids.sort(key=lambda i: Q[i][0])           # тақырып бойынша топтау
-    ids = ids[: need[p] * nvar]
-    for k, i in enumerate(ids):              # round-robin: әр тақырып нұсқаларға біркелкі тарайды
-        variants[k % nvar].append(i)
+    seq = []
+    for rnd in range(MAXUSE):
+        ids = by[p][:]
+        rng.shuffle(ids)
+        ids.sort(key=lambda i: Q[i][0])
+        seq += ids
+    seq = seq[: need[p] * nvar]
+    cnt = [0] * nvar
+    k = 0
+    for i in seq:
+        for step in range(nvar):
+            v = (k + step) % nvar
+            if cnt[v] < need[p] and i not in variants[v]:
+                variants[v].append(i); cnt[v] += 1; k = v + 1; break
+        else:
+            raise SystemExit(f"бөлу мүмкін болмады: {p} ұпай")
+    assert all(c == need[p] for c in cnt)
+use = collections.Counter(i for v in variants for i in v)
+assert max(use.values()) <= MAXUSE and all(len(set(v)) == 30 for v in variants)
 
 base = g * 100000
 def s(x):

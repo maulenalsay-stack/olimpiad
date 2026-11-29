@@ -510,8 +510,12 @@ async function viewLanding(){
   R.querySelectorAll("[data-sec]").forEach(a=>a.onclick=e=>{e.preventDefault();scrollSec(a.dataset.sec)});
   R.querySelectorAll("[data-plan]").forEach(a=>a.onclick=e=>{e.preventDefault();const s=$("#ldPlan");if(s.querySelector(`option[value="${a.dataset.plan}"]`))s.value=a.dataset.plan;scrollSec("order");setTimeout(()=>$("#ldName").focus({preventScroll:true}),450)});
   $("#leadF").onsubmit=async e=>{e.preventDefault();$("#ldErr").textContent="";const b=$("#ldBtn");b.disabled=true;
-    try{await rpc("lead_create",{p_name:$("#ldName").value,p_phone:$("#ldPhone").value,p_school:$("#ldRegion").value,p_plan:$("#ldPlan").value,p_message:""});
-      $("#leadF").innerHTML=`<h3>Өтінім жіберілді</h3><p class="muted">Жақын арада WhatsApp арқылы хабарласамыз.${p.kaspi_phone?" Қаласаңыз, қазір Kaspi-ге аударып, чекті жібере аласыз.":""}</p>`}
+    const L={name:$("#ldName").value.trim(),region:$("#ldRegion").value,phone:$("#ldPhone").value.trim(),plan:$("#ldPlan").selectedOptions[0].textContent};
+    try{await rpc("lead_create",{p_name:L.name,p_phone:L.phone,p_school:L.region,p_plan:$("#ldPlan").value,p_message:""});
+      if(p.lead_hook){try{await fetch(p.lead_hook,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(L)})}catch(_){}}
+      const wa=waLink(p.contact_phone,`Сәлеметсіз бе! Олимпиада KZ-ге өтінім қалдырдым.\nМұғалімнің аты-жөні: ${L.name}\nРегион: ${L.region}\nТелефон: ${L.phone}\nТариф: ${L.plan}`);
+      $("#leadF").innerHTML=`<h3>Өтінім жіберілді</h3><p class="muted">${wa?"Қазір WhatsApp ашылады. Дайын хабарламаны жіберіңіз, біз бірден жауап береміз.":"Жақын арада хабарласамыз."}</p>${wa?`<a class="btn accent lg" id="ldWa" href="${wa}" target="_blank" rel="noopener">WhatsApp-қа жіберу</a>`:""}`;
+      if(wa)setTimeout(()=>{location.href=wa},1200)}
     catch(err){$("#ldErr").textContent=err.message;b.disabled=false}};
 }
 
@@ -1048,10 +1052,11 @@ function adSettings(){
       <div><label for="sKp">Kaspi нөмірі</label><input id="sKp" placeholder="+7 7__ ___ __ __" value="${esc(s.kaspi_phone||"")}"></div>
       <div><label for="sKn">Kaspi иесінің аты</label><input id="sKn" placeholder="Мысалы: Асан Б." value="${esc(s.kaspi_name||"")}"></div>
       <div><label for="sCp">Байланыс телефоны (WhatsApp)</label><input id="sCp" value="${esc(s.contact_phone||"")}"></div>
+      <div style="grid-column:1/-1"><label for="sHook">Google кесте: Apps Script сілтемесі</label><input id="sHook" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(s.lead_hook||"")}"><p class="muted" style="font-size:13px;margin-top:4px">Өтінімдер осы сілтеме арқылы «Олимпиада KZ — өтінімдер» кестесіне түседі. Бос болса, тек осы панельде сақталады.</p></div>
 </div>
     <div class="err" id="sErr"></div><div class="row"><button class="btn" type="submit">Сақтау</button></div></form>`;
   $("#sF").onsubmit=async e=>{e.preventDefault();
-    try{await rpc("admin_set_settings",{p_token:S.token,p_settings:{price_month:String(+$("#sPm").value||0),price_3m:String(+$("#sP3").value||0),price_season:String(+$("#sPs").value||0),kaspi_phone:$("#sKp").value.trim(),kaspi_name:$("#sKn").value.trim(),contact_phone:$("#sCp").value.trim(),trial_days:"0"}});
+    try{await rpc("admin_set_settings",{p_token:S.token,p_settings:{price_month:String(+$("#sPm").value||0),price_3m:String(+$("#sP3").value||0),price_season:String(+$("#sPs").value||0),kaspi_phone:$("#sKp").value.trim(),kaspi_name:$("#sKn").value.trim(),contact_phone:$("#sCp").value.trim(),lead_hook:$("#sHook").value.trim(),trial_days:"0"}});
       PUB=null;toast("Баптаулар сақталды");route()}
     catch(err){$("#sErr").textContent=err.message}};
 }

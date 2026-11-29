@@ -387,6 +387,8 @@ async function route(){
       return viewAdmin(h.startsWith("admin-")?h.slice(6):"teachers");
     }
     if(S.role==="teacher"){
+      if(h==="dash") return viewTeacherDash();
+      if(h==="quiz"&&QZ) return renderQuiz();
       if(h.startsWith("st-")) return viewTeacherStudent(h.slice(3));
       if(h.startsWith("rv-")) return viewReview(h.slice(3));
       return viewTeacher();
@@ -778,7 +780,7 @@ async function viewReview(id){
 function showReview(r,fresh){
   if(location.hash.slice(1)!=="rv-"+r.attempt) history.replaceState(null,"","#rv-"+r.attempt);
   const p=pct(r.score,r.total);let onlyWrong=true;
-  const back=S.role==="teacher"?`<button class="btn ghost" onclick="history.back()">← Артқа</button>`:`<button class="btn" id="again">Келесі тест</button><button class="btn ghost" id="toDash">Кабинетке</button>`;
+  const back=(S.role==="teacher"&&!fresh)?`<button class="btn ghost" onclick="history.back()">← Артқа</button>`:`<button class="btn" id="again">Келесі тест</button><button class="btn ghost" id="toDash">Кабинетке</button>`;
   $("#view").innerHTML=`<div class="stack">
    <div class="card"><div class="eyebrow">${esc(r.test_title)} · ${r.variant}-нұсқа · ${r.mode==="prac"?"жаттығу":"сынақ"} · ${fmtDate(r.finished_at)}</div>
      <div class="row" style="gap:22px;margin-top:10px"><div class="big">${r.score}<small>/${r.total}</small></div><span class="muted" style="align-self:center">${r.format==="olymp"?"ұпай":"дұрыс"}</span>
@@ -817,6 +819,14 @@ async function viewAdminDash(){
   st.insertBefore(b,st.children[1]);
   const h=[...document.querySelectorAll("#view h2")].find(x=>x.textContent.includes("Менің нәтижелерім"));if(h)h.insertAdjacentHTML("beforebegin",theoryCard());
 }
+async function viewTeacherDash(){
+  await viewDash();
+  const st=$("#view .stack");if(!st)return;
+  const b=document.createElement("div");b.className="banner ok";
+  b.innerHTML=`<span class="grow">Мұғалім режимі. Тестті өзіңіз тапсырып көре аласыз. Нәтижелеріңіз оқушылардың статистикасына кірмейді және 3 оқушы орнын алмайды.</span><a class="btn small" href="#teacher">Кабинетке қайту</a>`;
+  st.insertBefore(b,st.children[1]);
+  const h=[...document.querySelectorAll("#view h2")].find(x=>x.textContent.includes("Менің нәтижелерім"));if(h)h.insertAdjacentHTML("beforebegin",theoryCard());
+}
 /* ---------- мұғалім ---------- */
 async function subBanner(me){
   const left=daysLeft(me.active_until), p=await pub();
@@ -833,7 +843,7 @@ async function viewTeacher(){
   const st=d.students||[], max=+me.max_students||3, full=st.length>=max;
   const withA=st.filter(x=>x.attempts);
   $("#view").innerHTML=`<div class="stack">
-   <div><div class="eyebrow">Мұғалім кабинеті${me.school?" · "+esc(me.school):""}</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">${esc(S.name)}</h1></div>
+   <div class="row" style="align-items:flex-end"><div><div class="eyebrow">Мұғалім кабинеті${me.school?" · "+esc(me.school):""}</div><h1 style="font-size:clamp(26px,4vw,36px);margin-top:4px">${esc(S.name)}</h1></div><span class="spacer"></span><a class="btn" href="#dash">Өзім тест тапсыру</a></div>
    ${await subBanner(me)}
    ${theoryCard()}
    <div class="tiles"><div class="tile"><b>${st.length}<span style="font-size:18px;color:var(--muted)"> / ${max}</span></b><span>оқушы орны</span></div><div class="tile"><b>${st.reduce((s,x)=>s+(x.attempts||0),0)}</b><span>тапсырылған тест</span></div>

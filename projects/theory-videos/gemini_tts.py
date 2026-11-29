@@ -5,7 +5,8 @@ key = os.environ.get("GEMINI_API_KEY")
 if not key: sys.exit("GEMINI_API_KEY жоқ: ортаның баптауларына қосып, жаңа сессия ашыңыз.")
 text = open(sys.argv[1], encoding="utf-8").read().strip()
 model = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
-body = {"contents": [{"parts": [{"text": "Қазақ тілінде, мұғалімдей анық әрі жылы дауыспен, асықпай оқы:\n\n" + text}]}],
+# Ескерту: мәтін алдына нұсқаулық қоспа — модель оны да дауыстап оқиды (еліктеу сөздер, 2026-11-28).
+body = {"contents": [{"parts": [{"text": text}]}],
         "generationConfig": {"responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Kore"}}}}}
 req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",

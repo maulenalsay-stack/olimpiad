@@ -1,0 +1,47 @@
+<template>
+<style>
+  @font-face{font-family:"Geologica";src:url('assets/fonts/Geologica_wght-800.ttf');font-weight:800}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-500.ttf');font-weight:500}
+  @font-face{font-family:"Golos Text";src:url('assets/fonts/Golos_Text_wght-700.ttf');font-weight:700}
+  @font-face{font-family:"Caveat";src:url('assets/fonts/Caveat_wght-700.ttf');font-weight:700}
+  #root{position:absolute;inset:0;font-family:"Golos Text";color:#18202e}
+  .h{font-family:"Geologica";font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .hand{font-family:"Caveat";font-weight:700;color:#d92d20}
+  .ink{color:#1f3fbf}
+  .muted{color:#5b6579}
+  .chip{position:absolute;padding:18px 40px;border:4px solid #18202e;border-radius:6px;background:#fff;
+        font-family:"Geologica";font-weight:800;font-size:84px;line-height:1;white-space:nowrap}
+  .chip.snd{border-color:#1f3fbf;color:#1f3fbf;box-shadow:10px 10px 0 #e6ecfb}
+  .chip.see{border-color:#d92d20;color:#d92d20;box-shadow:10px 10px 0 #fde8e6}
+  .hl{background:linear-gradient(transparent 55%,#ffe14d 55%);padding:0 6px}
+
+  .rw{position:absolute;left:180px;right:180px;height:200px;border-bottom:3px solid #d6deeb;display:flex;align-items:center;gap:44px}
+  .rw .ic{width:150px;display:flex;justify-content:center;flex:none}
+  .rw b{font-family:"Geologica";font-weight:800;font-size:96px;width:440px}
+  .rw i{font-style:normal;font-family:"Geologica";font-weight:800;font-size:96px;color:#5b6579}
+  .rw span{font-family:"Geologica";font-weight:800;font-size:110px}
+</style>
+<div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+
+<div id="s7-t" class="h" style="position:absolute;left:180px;top:150px;font-size:96px">Есте сақта</div>
+<div id="s7-ul" style="position:absolute;left:180px;top:268px;width:560px;height:8px;background:#d92d20;border-radius:4px;transform-origin:left;rotate:-1deg"></div>
+<div id="s7-r1" class="rw" style="top:380px"><div class="ic"><svg viewBox="0 0 120 150" width="96" height="120"><path d="M30 60 C30 25 55 8 78 12 C102 16 112 40 104 62 C98 78 84 82 80 98 C76 116 64 134 46 130 C34 127 30 116 32 108"
+ fill="none" stroke="#1f3fbf" stroke-width="9" stroke-linecap="round"/><path d="M54 62 C54 44 70 36 82 44 C90 50 88 62 80 68"
+ fill="none" stroke="#1f3fbf" stroke-width="8" stroke-linecap="round"/></svg></div><b>естілсе</b><i>→</i><span class="ink">еліктеуіш</span></div>
+<div id="s7-r2" class="rw" style="top:640px"><div class="ic"><svg viewBox="0 0 200 120" width="140" height="84"><path d="M10 60 Q100 -20 190 60 Q100 140 10 60 Z" fill="#fff" stroke="#d92d20" stroke-width="9" stroke-linejoin="round"/>
+<circle class="pupil" cx="100" cy="60" r="26" fill="#d92d20"/><circle cx="110" cy="50" r="8" fill="#fff"/></svg></div><b>көрінсе</b><i>→</i><span style="color:#d92d20">бейнелеуіш</span></div>
+
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s7-t",{opacity:0,y:20},{opacity:1,y:0,duration:.45,ease:"power3.out"},0.25);
+tl.fromTo("#s7-ul",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},0.6);
+tl.fromTo("#s7-r1",{opacity:0,x:-40},{opacity:1,x:0,duration:.45,ease:"power3.out"},1.5);
+tl.fromTo("#s7-r1 span",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},2.6);
+tl.fromTo("#s7-r2",{opacity:0,x:-40},{opacity:1,x:0,duration:.45,ease:"power3.out"},3.95);
+tl.fromTo("#s7-r2 span",{opacity:0,scale:1.3},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},4.9);
+
+window.__timelines["s7"] = tl;
+</script>
+</template>

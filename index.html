@@ -420,7 +420,7 @@ function sheetHTML(){
 }
 async function viewLanding(){
   const p=await pub();
-  const T=p.tests, nQ=T.reduce((s,t)=>s+(+t.n_questions||0),0), trial=+p.trial_days||0, TF=tariffs(p);
+  const T=p.tests, nQ=T.reduce((s,t)=>s+(+t.n_questions||0),0), TF=tariffs(p);
   const G=T.length?T:[5,6,7,8].map(g=>({grade:g,n_questions:240,n_variants:8}));
   $("#landingRoot").innerHTML=`
   <section class="hero tetrad gutter"><div class="wrap">
@@ -428,7 +428,7 @@ async function viewLanding(){
       <div class="kicker">Қазақ тілі мен әдебиеті, 5–8 сыныптар</div>
       <h1>Олимпиадаға нағыз парақпен дайындалыңыз</h1>
       <p class="lead">Оқулықтар бойынша ${nQ||"1000-нан астам"} сұрақ. Әр нұсқада 30 сұрақ, 50 ұпай, бәрі олимпиададағыдай. Оқушы тапсырады, сайт тексереді, ал сіз оның қай тақырыптан қателесетінін көресіз.</p>
-      <div class="cta"><a class="btn accent lg" href="#" ${trial?'data-plan="trial"':'data-sec="order"'}>${trial?`${trial} күн тегін байқап көру`:"Өтінім қалдыру"}</a><a class="btn ghost lg" href="#" data-sec="price">Бағасын көру</a></div>
+      <div class="cta"><a class="btn accent lg" href="#" data-sec="order">Өтінім қалдыру</a><a class="btn ghost lg" href="#" data-sec="price">Бағасын көру</a></div>
       <p class="note">Kaspi арқылы төлем. Телефоннан да ашылады.</p>
     </div>
     ${sheetHTML()}
@@ -475,7 +475,7 @@ async function viewLanding(){
     <div>
       <h2>Қалай бастаймын</h2>
       <ol class="steps">
-        <li><div><b>Өтінім қалдырасыз</b><span>Атыңыз бен WhatsApp нөміріңізді жазасыз.</span></div></li>
+        <li><div><b>Өтінім қалдырасыз</b><span>Аты-жөніңізді, регионыңызды, нөміріңізді жазып, тарифті таңдайсыз.</span></div></li>
         <li><div><b>Kaspi арқылы төлейсіз</b><span>Тариф сомасын аударып, чекті WhatsApp-қа жібересіз.</span></div></li>
         <li><div><b>Логин аласыз</b><span>Мұғалім кабинетінің логині мен құпиясөзін жібереміз.</span></div></li>
         <li><div><b>Оқушыларды қосасыз</b><span>3 оқушыны тіркеп, дайындықты бастайсыз.</span></div></li>
@@ -485,11 +485,10 @@ async function viewLanding(){
     </div>
     <form class="form stack" id="leadF" style="gap:14px">
       <h3>Өтінім</h3>
-      <div><label for="ldName">Аты-жөніңіз</label><input id="ldName" autocomplete="name" required placeholder="Айгүл Серікқызы"></div>
-      <div><label for="ldPhone">WhatsApp нөмірі</label><input id="ldPhone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 701 234 56 78"></div>
-      <div><label for="ldSchool">Мектеп, қала</label><input id="ldSchool" placeholder="№12 мектеп, Шымкент"></div>
-      <div><label for="ldPlan">Тариф</label><select id="ldPlan">${trial?`<option value="trial">${trial} күн тегін байқау</option>`:""}${TF.map(t=>`<option value="${t.k}" ${t.best?"selected":""}>${t.name}, ${money(t.price)}</option>`).join("")}</select></div>
-      <div><label for="ldMsg">Сұрағыңыз (міндетті емес)</label><textarea id="ldMsg"></textarea></div>
+      <div><label for="ldName">Мұғалімнің аты-жөні</label><input id="ldName" autocomplete="name" required placeholder="Айгүл Серікқызы"></div>
+      <div><label for="ldRegion">Регион</label><select id="ldRegion" required><option value="" selected disabled>Таңдаңыз</option><option>Астана қаласы</option><option>Алматы қаласы</option><option>Шымкент қаласы</option><option>Абай облысы</option><option>Ақмола облысы</option><option>Ақтөбе облысы</option><option>Алматы облысы</option><option>Атырау облысы</option><option>Батыс Қазақстан облысы</option><option>Жамбыл облысы</option><option>Жетісу облысы</option><option>Қарағанды облысы</option><option>Қостанай облысы</option><option>Қызылорда облысы</option><option>Маңғыстау облысы</option><option>Павлодар облысы</option><option>Солтүстік Қазақстан облысы</option><option>Түркістан облысы</option><option>Ұлытау облысы</option><option>Шығыс Қазақстан облысы</option></select></div>
+      <div><label for="ldPhone">Телефон нөмірі (WhatsApp)</label><input id="ldPhone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 701 234 56 78"></div>
+      <div><label for="ldPlan">Тариф</label><select id="ldPlan">${TF.map(t=>`<option value="${t.k}" ${t.best?"selected":""}>${t.name}, ${money(t.price)}</option>`).join("")}</select></div>
       <div class="err" id="ldErr"></div>
       <button class="btn accent lg" type="submit" id="ldBtn">Өтінім жіберу</button>
       <p class="muted" style="font-size:13px">Нөміріңізді тек сізбен байланысу үшін қолданамыз.</p>
@@ -511,8 +510,12 @@ async function viewLanding(){
   R.querySelectorAll("[data-sec]").forEach(a=>a.onclick=e=>{e.preventDefault();scrollSec(a.dataset.sec)});
   R.querySelectorAll("[data-plan]").forEach(a=>a.onclick=e=>{e.preventDefault();const s=$("#ldPlan");if(s.querySelector(`option[value="${a.dataset.plan}"]`))s.value=a.dataset.plan;scrollSec("order");setTimeout(()=>$("#ldName").focus({preventScroll:true}),450)});
   $("#leadF").onsubmit=async e=>{e.preventDefault();$("#ldErr").textContent="";const b=$("#ldBtn");b.disabled=true;
-    try{await rpc("lead_create",{p_name:$("#ldName").value,p_phone:$("#ldPhone").value,p_school:$("#ldSchool").value,p_plan:$("#ldPlan").value,p_message:$("#ldMsg").value});
-      $("#leadF").innerHTML=`<h3>Өтінім жіберілді</h3><p class="muted">Жақын арада WhatsApp арқылы хабарласамыз.${p.kaspi_phone?" Қаласаңыз, қазір Kaspi-ге аударып, чекті жібере аласыз.":""}</p>`}
+    const L={name:$("#ldName").value.trim(),region:$("#ldRegion").value,phone:$("#ldPhone").value.trim(),plan:$("#ldPlan").selectedOptions[0].textContent};
+    try{await rpc("lead_create",{p_name:L.name,p_phone:L.phone,p_school:L.region,p_plan:$("#ldPlan").value,p_message:""});
+      if(p.lead_hook){try{await fetch(p.lead_hook,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(L)})}catch(_){}}
+      const wa=waLink(p.contact_phone,`Сәлеметсіз бе! Олимпиада KZ-ге өтінім қалдырдым.\nМұғалімнің аты-жөні: ${L.name}\nРегион: ${L.region}\nТелефон: ${L.phone}\nТариф: ${L.plan}`);
+      $("#leadF").innerHTML=`<h3>Өтінім жіберілді</h3><p class="muted">${wa?"Қазір WhatsApp ашылады. Дайын хабарламаны жіберіңіз, біз бірден жауап береміз.":"Жақын арада хабарласамыз."}</p>${wa?`<a class="btn accent lg" id="ldWa" href="${wa}" target="_blank" rel="noopener">WhatsApp-қа жіберу</a>`:""}`;
+      if(wa)setTimeout(()=>{location.href=wa},1200)}
     catch(err){$("#ldErr").textContent=err.message;b.disabled=false}};
 }
 
@@ -936,9 +939,8 @@ function adTeachers(){
   $("#adQ").oninput=e=>{adQ=e.target.value;draw()}; $("#adF").onchange=e=>{adF=e.target.value;draw()}; draw();
 }
 function planPicker(prefix,withTrial,baseIso){
-  const s=AD.settings||{};const tr=+s.trial_days||3;const sd=seasonDays(baseIso);
+  const s=AD.settings||{};const sd=seasonDays(baseIso);
   return `<div class="fields"><div><label for="${prefix}Plan">Тариф</label><select id="${prefix}Plan">
-     ${withTrial?`<option value="trial" data-d="${tr}" data-a="0">Тегін байқау, ${tr} күн</option>`:""}
      <option value="month" data-d="30" data-a="${+s.price_month||0}">1 ай, 30 күн, ${money(s.price_month)}</option>
      <option value="q3" data-d="90" data-a="${+s.price_3m||0}" ${withTrial?"":"selected"}>3 ай, 90 күн, ${money(s.price_3m)}</option>
      <option value="season" data-d="${sd}" data-a="${+s.price_season||0}">Маусым, ${fmtDay(seasonEndFrom(baseIso))} дейін (${sd} күн), ${money(s.price_season)}</option>
@@ -954,7 +956,7 @@ function teacherCreateModal(pre){
   m.innerHTML=`<form class="card stack" style="gap:14px;width:min(560px,100%)"><h3>Жаңа мұғалім</h3>
     <div class="fields"><div><label for="tName">Аты-жөні</label><input id="tName" required value="${esc(pre.full_name||"")}"></div>
       <div><label for="tPhone">Телефон</label><input id="tPhone" type="tel" value="${esc(pre.phone||"")}"></div>
-      <div style="grid-column:1/-1"><label for="tSchool">Мектеп, қала</label><input id="tSchool" value="${esc(pre.school||"")}"></div>
+      <div style="grid-column:1/-1"><label for="tSchool">Регион / мектеп</label><input id="tSchool" value="${esc(pre.school||"")}"></div>
       <div><label for="tLogin">Логин</label><input id="tLogin" required autocapitalize="off" spellcheck="false"></div>
       <div><label for="tPass">Құпиясөз</label><input id="tPass" required value="${pw}"></div></div>
     ${planPicker("t",true,isoToday())}
@@ -1023,7 +1025,7 @@ function teacherMenu(t){
 }
 function adLeads(){
   const L=AD.leads;
-  $("#adBody").innerHTML=L.length?`<div class="scroll"><table class="table"><thead><tr><th>Күні</th><th>Аты-жөні</th><th>Телефон</th><th>Мектеп</th><th>Тариф</th><th>Мәртебе</th><th></th></tr></thead><tbody>`+
+  $("#adBody").innerHTML=L.length?`<div class="scroll"><table class="table"><thead><tr><th>Күні</th><th>Аты-жөні</th><th>Телефон</th><th>Регион</th><th>Тариф</th><th>Мәртебе</th><th></th></tr></thead><tbody>`+
     L.map(l=>`<tr><td>${fmtDate(l.created_at)}</td><td><b>${esc(l.full_name)}</b>${l.message?`<div class="muted" style="font-size:13px;max-width:280px">${esc(l.message)}</div>`:""}</td>
       <td><a target="_blank" rel="noopener" href="${waLink(l.phone,`Сәлеметсіз бе, ${l.full_name}! Олимпиада KZ-ге қалдырған өтініміңіз бойынша жазып отырмын.`)}">${esc(l.phone)}</a></td>
       <td>${esc(l.school||"")}</td><td>${PLAN[l.plan]||esc(l.plan||"")}</td>
@@ -1050,10 +1052,11 @@ function adSettings(){
       <div><label for="sKp">Kaspi нөмірі</label><input id="sKp" placeholder="+7 7__ ___ __ __" value="${esc(s.kaspi_phone||"")}"></div>
       <div><label for="sKn">Kaspi иесінің аты</label><input id="sKn" placeholder="Мысалы: Асан Б." value="${esc(s.kaspi_name||"")}"></div>
       <div><label for="sCp">Байланыс телефоны (WhatsApp)</label><input id="sCp" value="${esc(s.contact_phone||"")}"></div>
-      <div><label for="sTd">Тегін сынақ, күн (0 — жоқ)</label><input id="sTd" type="number" min="0" max="60" value="${esc(s.trial_days||"0")}"></div></div>
+      <div style="grid-column:1/-1"><label for="sHook">Google кесте: Apps Script сілтемесі</label><input id="sHook" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(s.lead_hook||"")}"><p class="muted" style="font-size:13px;margin-top:4px">Өтінімдер осы сілтеме арқылы «Олимпиада KZ — өтінімдер» кестесіне түседі. Бос болса, тек осы панельде сақталады.</p></div>
+</div>
     <div class="err" id="sErr"></div><div class="row"><button class="btn" type="submit">Сақтау</button></div></form>`;
   $("#sF").onsubmit=async e=>{e.preventDefault();
-    try{await rpc("admin_set_settings",{p_token:S.token,p_settings:{price_month:String(+$("#sPm").value||0),price_3m:String(+$("#sP3").value||0),price_season:String(+$("#sPs").value||0),kaspi_phone:$("#sKp").value.trim(),kaspi_name:$("#sKn").value.trim(),contact_phone:$("#sCp").value.trim(),trial_days:String(+$("#sTd").value||0)}});
+    try{await rpc("admin_set_settings",{p_token:S.token,p_settings:{price_month:String(+$("#sPm").value||0),price_3m:String(+$("#sP3").value||0),price_season:String(+$("#sPs").value||0),kaspi_phone:$("#sKp").value.trim(),kaspi_name:$("#sKn").value.trim(),contact_phone:$("#sCp").value.trim(),lead_hook:$("#sHook").value.trim(),trial_days:"0"}});
       PUB=null;toast("Баптаулар сақталды");route()}
     catch(err){$("#sErr").textContent=err.message}};
 }

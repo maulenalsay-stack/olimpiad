@@ -11,26 +11,32 @@ def sql(q):
 def s(x): return "'" + x.replace("'", "''") + "'"
 def words(x): return set(re.findall(r"[А-ЯӘҒҚҢӨҰҮҺІа-яәғқңөұүһі0-9–-]{4,}", x.lower()))
 
-ns = {}; exec(open("/home/user/olimp-work/q2/g8_dar.py", encoding="utf-8").read(), ns); DAR = ns["Q"]
+NEWF = [("g8_dar", 851000, "D"), ("g8_ae", 852000, "oldL")]
 DB = sql(f"select id, topic, q, points, options[1] a, expl from questions where test_id = '{TID}' order by id")
 have = {r["q"].strip() for r in DB}
-DAR = [q for q in DAR if q[2].strip() not in have]
-for t, p, text, a, d, e in DAR:
-    assert p in (1, 2, 3) and len(d) == 4 and a not in d and len(set(d)) == 4, text
-assert sql(f"select count(*) c from questions where id >= 851000 and id < 852000")[0]["c"] == 0
-
+INS = []  # (id, q-tuple)
+for name, base, _ in NEWF:
+    ns = {}; exec(open(f"/home/user/olimp-work/q2/{name}.py", encoding="utf-8").read(), ns)
+    used_ids = {r["id"] for r in DB if base <= r["id"] < base + 1000}
+    nxt = max(used_ids) + 1 if used_ids else base
+    for q in ns["Q"]:
+        if q[2].strip() in have: continue
+        t, p_, text, a, d, e = q
+        assert p_ in (1, 2, 3) and len(d) == 4 and a not in d and len(set(d)) == 4, text
+        INS.append((nxt, q)); nxt += 1
 items = []  # (id, topic, points, src, answer, words)
 LANG = set("sexflwm")
 for r in DB:
     i, t, e = r["id"], r["topic"], r["expl"] or ""
-    if i >= 850000:
-        src = "K" if t in "akt" else "Kap"
+    if 851000 <= i < 852000: src = "D"
+    elif 852000 <= i < 853000: src = "oldL"
+    elif i >= 850000: src = "K" if t in "akt" else "Kap"
     elif "Зайкенова" in e: src = "Z"
     elif "Дәрібаев" in e: src = "D"
     else: src = "oldL" if t in LANG else "Z"
     items.append((i, t, r["points"], src, r["a"].strip().lower(), words(r["q"] + " " + r["a"])))
-for k, (t, p, text, a, d, e) in enumerate(DAR):
-    items.append((851000 + k, t, p, "D", a.strip().lower(), words(text + " " + a)))
+for i, (t, p, text, a, d, e) in INS:
+    items.append((i, t, p, "D" if 851000 <= i < 852000 else "oldL", a.strip().lower(), words(text + " " + a)))
 print("көздер:", dict(collections.Counter(x[3] for x in items)))
 
 PATTERN = ["K", "Z", "D", "Kap", "K", "Z", "D", "oldL", "D", "Z", "K", "Kap", "Z", "D", "K", "oldL", "K", "D"]  # 12 әдебиет : 6 тіл
@@ -59,8 +65,8 @@ for p in (1, 2, 3):
 out = ["begin;",
        f"do $$ begin if exists (select 1 from attempts a join students st on st.id = a.student_id where a.test_id = {s(TID)} and a.variant >= {FIRST} "
        f"and not st.is_sandbox and a.student_id not in (select sandbox_student from admins where sandbox_student is not null)) then raise exception 'HAS_REAL_ATTEMPTS'; end if; end $$;"]
-for k, (t, p, text, a, d, e) in enumerate(DAR):
-    out.append(f"insert into questions(id, test_id, topic, q, options, expl, ord, points) values ({851000 + k}, {s(TID)}, {s(t)}, {s(text)}, array[{','.join(s(x) for x in [a] + d)}], {s(e)}, {2000 + k}, {p});")
+for i, (t, p, text, a, d, e) in INS:
+    out.append(f"insert into questions(id, test_id, topic, q, options, expl, ord, points) values ({i}, {s(TID)}, {s(t)}, {s(text)}, array[{','.join(s(x) for x in [a] + d)}], {s(e)}, {i - 849000}, {p});")
 out.append(f"delete from variants where test_id = {s(TID)} and num >= {FIRST};")
 for n, v in enumerate(variants, FIRST):
     assert len(v) == 30 and sum(x[2] for x in v) == 50
@@ -69,7 +75,7 @@ out.append("commit;")
 open("/home/user/olimp-work/sql_bal_8.sql", "w", encoding="utf-8").write("\n".join(out))
 per = [collections.Counter(x[3] for x in v) for v in variants]
 tot = collections.Counter(x[3] for v in variants for x in v)
-print("жаңа Дәрібаев:", len(DAR), "| 21–40 жиыны:", dict(tot))
+print("жаңадан қосылатын:", len(INS), "| 21–40 жиыны:", dict(tot))
 print("1 нұсқа мысалы:", dict(per[0]), "| ең аз K/Z/D:", min(c["K"] for c in per), min(c["Z"] for c in per), min(c["D"] for c in per))
 for p in (1,2,3): print(p, dict(collections.Counter(x[3] for x in items if x[2]==p)))
 for n, c in enumerate(per, FIRST): print(n, dict(sorted(c.items())))

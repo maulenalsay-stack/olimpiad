@@ -5,3 +5,6 @@
 .env
 exports/
 olimpiadkz/*.zip
+
+__pycache__/
+*.pyc

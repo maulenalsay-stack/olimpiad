@@ -91,6 +91,7 @@ th{font-family:var(--head);font-size:12px;text-transform:uppercase;letter-spacin
 .hero h1{font-size:clamp(40px,8.5vw,78px);font-weight:900;letter-spacing:-.01em;margin:10px 0 6px}
 .hero h1 span{color:var(--sun)}
 .hero .tag{font-family:var(--head);font-weight:700;font-size:clamp(16px,2.6vw,21px);color:var(--sky2)}
+.hero .dates{display:inline-block;margin-top:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px;color:#fff}
 .hero p{color:#c9d6ea;margin:14px 0 22px;max-width:34em;font-size:17px}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap}
 .hero .stats{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
@@ -200,7 +201,7 @@ footer{background:var(--navy);color:#9fb2cf;font-size:13px;padding:28px 0;text-a
 </style>
 </head>
 <body>
-<div class="demo-bar hidden" id="demoBar">Демо режим: деректер тек осы құрылғыда сақталады. Рейтингтегі сыныптар — үлгі деректер.</div>
+<div class="demo-bar hidden" id="demoBar">Демо режим: бұл — жүйенің қалай жұмыс істейтінін көрсетуге арналған нұсқа. Рейтингтегі сыныптар мен ұпайлар — үлгі деректер.</div>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#/"><b>ТІЛ</b> CHALLENGE · 35</a>
@@ -228,14 +229,16 @@ footer{background:var(--navy);color:#9fb2cf;font-size:13px;padding:28px 0;text-a
 /* ================= БАПТАУ ================= */
 const CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbzmuwxOgZRCc4SRCK66a-qI2A8kTjPUbfF6hmVdH-b65xyg0wunZ0gk6N7YZyrEEN-uDA/exec", // Apps Script сілтемесі (api.gs). Бос болса — демо режим.
-  start: "",                 // Қосалқы ғана: ашық күндерді сервер (кестедегі «Басталу күні») айтады
+  start: "2026-12-05",       // Жарыстың басталу күні (экранда көрсету үшін; ашық күндерді сервер айтады)
+  end: "2027-01-08",         // аяқталу күні
   school: "Мектеп атауы",
   activeShare: 0.5,          // «белсенді» оқушы: ашылған күндердің кемінде 50%-ын орындаған
   winShare: 0.8,             // жеңу шарты: сыныптың 80%-ы белсенді
 };
 /* ========================================== */
 
-const DEMO = !CONFIG.endpoint;
+const DEMO = !CONFIG.endpoint || /[?&]demo=1\b/.test(location.search);
+const K = DEMO ? "til35demo_" : "til35_"; // демо мен нақты деректер бір-біріне араласпасын
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -253,6 +256,10 @@ const weekOf = d => Math.ceil(d/7);
 const maxFor = d => DAY(d).t === "speak" ? 25 : 20;
 
 let SERVER_OPEN = null; // кестедегі «Басталу күні» бойынша сервер айтқан ашық күндер саны
+function startsIn(){
+  const n = Math.ceil((new Date(CONFIG.start + "T00:00:00") - Date.now()) / 864e5);
+  return n > 0 ? `Басталуына ${n} күн қалды. ` : "";
+}
 function openDays(){
   if (DEMO) return 35;
   if (SERVER_OPEN != null) return SERVER_OPEN;
@@ -376,11 +383,11 @@ function computeRating(db){
 /* ========== API: Google Apps Script немесе демо (localStorage) ========== */
 const Mock = {
   db(){
-    let db = LS.get("til35_db", null);
-    if (!db){ db = { students: [], subs: [], team: [] }; seedDemo(db); LS.set("til35_db", db); }
+    let db = LS.get(K+"db", null);
+    if (!db){ db = { students: [], subs: [], team: [] }; seedDemo(db); LS.set(K+"db", db); }
     return db;
   },
-  save(db){ LS.set("til35_db", db); },
+  save(db){ LS.set(K+"db", db); },
   async call(action, d){
     const db = this.db();
     const me = () => db.students.find(s => s.token === d.token);
@@ -499,7 +506,7 @@ function sunSVG(done = [], today = 0, center = "35"){
 
 /* ========== Беттер ========== */
 function pHome(){
-  const token = LS.get("til35_token", null);
+  const token = LS.get(K+"token", null);
   app.innerHTML = `
   <section class="hero">
     <div class="wrap">
@@ -507,6 +514,7 @@ function pHome(){
         <div class="kicker">Тәуелсіздіктің 35 жылдығына</div>
         <h1>ТІЛ CHALLENGE <span>— 35</span></h1>
         <div class="tag">35 күн · 35 тапсырма · Таза қазақша сөйле!</div>
+        <div class="dates">📅 5 желтоқсан 2026 — 8 қаңтар 2027</div>
         <p>5–9-сынып оқушыларына арналған цифрлық командалық жарыс. Мақсат — тілді білуді тексеру емес, күнделікті сөйлеуде орысша сөздерді орынсыз араластырмай, қазақ тілінің бай сөздік қорын табиғи қолдану.</p>
         <div class="cta">
           ${token ? `<a class="btn sun" href="#/kabinet">Кабинетке өту →</a>` : `<a class="btn sun" href="#/kiru">Тіркелу / Кіру →</a>`}
@@ -627,15 +635,15 @@ function pLogin(){
     const r = mode === "reg" ? await api("register", { name, grade, letter, pin }) : await api("login", { name, cls: grade + letter, pin });
     $("#lBtn").disabled = false;
     if (!r.ok) return err(r.error || "Қате.");
-    LS.set("til35_token", r.token); location.hash = "#/kabinet";
+    LS.set(K+"token", r.token); location.hash = "#/kabinet";
   };
 }
 
 async function loadMe(){
-  const token = LS.get("til35_token", null);
+  const token = LS.get(K+"token", null);
   if (!token){ location.hash = "#/kiru"; return null; }
   const r = await api("me", { token });
-  if (!r.ok){ if (r.error === "AUTH"){ LS.del("til35_token"); location.hash = "#/kiru"; } else app.innerHTML = `<div class="page"><div class="wrap"><p class="err">${esc(r.error)}</p></div></div>`; return null; }
+  if (!r.ok){ if (r.error === "AUTH"){ LS.del(K+"token"); location.hash = "#/kiru"; } else app.innerHTML = `<div class="page"><div class="wrap"><p class="err">${esc(r.error)}</p></div></div>`; return null; }
   return r.me;
 }
 
@@ -676,6 +684,7 @@ async function pCabinet(){
         ${next ? `<div class="card today"><span class="pill sun">Бүгінгі тапсырма · ${next.d}-күн</span>
           <h2>${esc(next.title)}</h2><p class="muted">${next.t === "speak" ? "🎤 Сөйлеу тапсырмасы · 25 ұпай" : "📝 Күнделікті тапсырма · 20 ұпай"}</p>
           <a class="btn sun" style="margin-top:12px" href="#/day/${next.d}">Бастау →</a></div>`
+          : open === 0 ? `<div class="card today"><span class="pill sun">Тіркелдің ✓</span><h2>Жарыс 5 желтоқсанда басталады</h2><p class="muted">${startsIn()}1-күннің тапсырмасы сол күні осы жерде ашылады. Сыныптастарыңды да тіркелуге шақыр — сыныптың ұпайы орташа есептеледі!</p></div>`
           : `<div class="card today"><h2>${done.length >= 35 ? "Барлық 35 сәуле жанды! ☀️" : "Бүгінгі тапсырма орындалды ✓"}</h2><p class="muted">${done.length >= 35 ? "Сен — нағыз тіл чемпионысың." : "Келесі тапсырма ертең ашылады."}</p></div>`}
         ${pending ? `<div class="card"><span class="pill sun">${pending} тапсырма мұғалімнің тексеруінде</span></div>` : ""}
         <div class="card"><h3 style="font-size:16px;margin-bottom:6px">35 күн</h3>
@@ -683,7 +692,7 @@ async function pCabinet(){
           <div class="cal">${cal}</div></div>
       </div>
     </div></div></div>`;
-  $("#logout").onclick = () => { LS.del("til35_token"); location.hash = "#/"; };
+  $("#logout").onclick = () => { LS.del(K+"token"); location.hash = "#/"; };
 }
 
 function shuffled(day, opts){
@@ -800,7 +809,7 @@ async function pDay(arg){
     if (needsAudio && !state.audio) return err.textContent = "Алдымен дауысыңды жаз.";
     const a = analyze(needsAudio ? state.transcript : text);
     btn.disabled = true; btn.textContent = "Жіберілуде…"; err.textContent = "";
-    const r = await api("submit", { token: LS.get("til35_token"), day: d, answers: state.answers, text, transcript: state.transcript,
+    const r = await api("submit", { token: LS.get(K+"token"), day: d, answers: state.answers, text, transcript: state.transcript,
       purity: (needsAudio && !state.transcript) ? null : a.purity, audio: state.audio, mime: state.mime });
     if (!r.ok){ btn.disabled = false; btn.textContent = "Жіберу"; return err.textContent = r.error || "Қате."; }
     const done = me.subs.length + (prev ? 0 : 1);
@@ -820,7 +829,7 @@ async function pRating(){
   app.innerHTML = `<div class="page"><div class="wrap"><p class="muted">Жүктелуде…</p></div></div>`;
   const r = await api("rating");
   if (!r.ok){ app.innerHTML = `<div class="page"><div class="wrap"><p class="err">${esc(r.error)}</p></div></div>`; return; }
-  let lg = LS.get("til35_lg", "junior");
+  let lg = LS.get(K+"lg", "junior");
   const draw = () => {
     const L = r[lg];
     app.innerHTML = `<div class="page"><div class="wrap">
@@ -837,7 +846,7 @@ async function pRating(){
         <thead><tr><th>Орын</th><th>Оқушы</th><th>Сынып</th><th>Ұпай</th></tr></thead>
         <tbody>${L.top.map((s,i) => `<tr class="rank${i+1}"><td>${i+1}</td><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td><b>${s.total}</b></td></tr>`).join("") || `<tr><td colspan="4" class="muted">—</td></tr>`}</tbody></table></div></div>
     </div></div>`;
-    $$(".tabs button").forEach(b => b.onclick = () => { lg = b.dataset.l; LS.set("til35_lg", lg); draw(); });
+    $$(".tabs button").forEach(b => b.onclick = () => { lg = b.dataset.l; LS.set(K+"lg", lg); draw(); });
   };
   draw();
 }
@@ -857,22 +866,22 @@ function pDict(){
 }
 
 async function pTeacher(){
-  const tkey = sessionStorage.getItem("til35_t");
+  const tkey = sessionStorage.getItem(K+"t");
   if (!tkey){
     app.innerHTML = `<div class="page"><div class="wrap" style="max-width:460px"><h1>Мұғалім кабинеті</h1>
       <div class="card"><label for="tp">Мұғалім PIN</label><input type="password" id="tp" inputmode="numeric" placeholder="${DEMO ? "демо: 3535" : ""}">
       <div class="err" id="te"></div><button class="btn navy" style="width:100%;margin-top:10px" id="tb">Кіру</button></div></div></div>`;
-    $("#tb").onclick = async () => { const r = await api("t_login", { pin: $("#tp").value.trim() }); if (!r.ok) return $("#te").textContent = r.error || "Қате"; sessionStorage.setItem("til35_t", r.tkey); pTeacher(); };
+    $("#tb").onclick = async () => { const r = await api("t_login", { pin: $("#tp").value.trim() }); if (!r.ok) return $("#te").textContent = r.error || "Қате"; sessionStorage.setItem(K+"t", r.tkey); pTeacher(); };
     return;
   }
   let tab = "queue";
   const shell = inner => `<div class="page"><div class="wrap" style="max-width:900px"><h1>Мұғалім кабинеті</h1>
     <div class="tabs"><button data-t="queue" class="${tab==="queue"?"on":""}">Тексеру кезегі</button><button data-t="team" class="${tab==="team"?"on":""}">Командалық ұпай</button><button id="tOut">Шығу</button></div>${inner}</div></div>`;
-  const bind = () => { $$(".tabs [data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); }); $("#tOut").onclick = () => { sessionStorage.removeItem("til35_t"); pTeacher(); }; };
+  const bind = () => { $$(".tabs [data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); }); $("#tOut").onclick = () => { sessionStorage.removeItem(K+"t"); pTeacher(); }; };
   async function draw(){
     if (tab === "queue"){
       const r = await api("t_queue", { tkey });
-      if (!r.ok){ sessionStorage.removeItem("til35_t"); return pTeacher(); }
+      if (!r.ok){ sessionStorage.removeItem(K+"t"); return pTeacher(); }
       app.innerHTML = shell(r.items.length ? `<p class="muted">${r.items.length} жұмыс бағалауды күтіп тұр.</p>` + r.items.map(it => {
         const T = DAY(it.day), sp = T.t === "speak";
         const crit = sp ? [["Қазақша сөздерді дұрыс қолдану",8],["Орысша аралас сөздердің аз болуы",7],["Ойдың жүйелілігі",5],["Сөйлеу мәнері",5]]

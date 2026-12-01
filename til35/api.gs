@@ -1,8 +1,7 @@
 // ТІЛ CHALLENGE — 35: сервер (Google Apps Script + Google Sheets + Drive). Тегін.
-// Орнату: README.md қараңыз. Құпия баптаулар кодта емес, Script Properties-те сақталады:
-//   TEACHER_PIN — мұғалімнің PIN-і (міндетті)
-//   SALT        — кез келген ұзын кездейсоқ мәтін (міндетті)
-//   START_DATE  — 1-күннің күні, мысалы 2026-12-02 (міндетті емес)
+// Орнату: кестеде «Тіл Challenge → 1. Баптау» басыңыз (PIN мен басталу күнін сұрайды),
+// сосын Deploy → Web app. Баптаулар кодта емес, Script Properties-те сақталады
+// (TEACHER_PIN, SALT — өздігінен, START_DATE).
 
 const SPEAK_DAYS = [5, 7, 13, 14, 18, 21, 25, 28, 32, 35];
 const ACTIVE_SHARE = 0.5, WIN_SHARE = 0.8;
@@ -51,6 +50,41 @@ function audioFolder_() {
   const f = DriveApp.createFolder('Тіл Challenge 35 — аудио');
   P().setProperty('AUDIO_FOLDER', f.getId());
   return f;
+}
+
+// Кестеде «Тіл Challenge» мәзірі пайда болады
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Тіл Challenge')
+    .addItem('1. Баптау (PIN, басталу күні)', 'setup')
+    .addItem('2. Күйін тексеру', 'status')
+    .addToUi();
+}
+
+function setup() {
+  const ui = SpreadsheetApp.getUi();
+  const pin = ui.prompt('Мұғалім PIN', 'Мұғалім кабинетіне кіретін PIN ойлап табыңыз (кемі 4 сан):', ui.ButtonSet.OK_CANCEL);
+  if (pin.getSelectedButton() !== ui.Button.OK) return;
+  const p = pin.getResponseText().trim();
+  if (!/^\d{4,8}$/.test(p)) { ui.alert('PIN 4–8 саннан тұруы керек.'); return; }
+  const day = ui.prompt('Басталу күні', '1-күннің күні, мысалы 2026-12-02 (бос қалдырсаңыз — 35 күн бірден ашық):', ui.ButtonSet.OK_CANCEL);
+  if (day.getSelectedButton() !== ui.Button.OK) return;
+  const d = day.getResponseText().trim();
+  if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) { ui.alert('Күнді ЖЖЖЖ-АА-КК түрінде жазыңыз.'); return; }
+  const props = P();
+  props.setProperty('TEACHER_PIN', p);
+  if (!props.getProperty('SALT')) props.setProperty('SALT', Utilities.getUuid() + Utilities.getUuid());
+  if (d) props.setProperty('START_DATE', d); else props.deleteProperty('START_DATE');
+  ['students', 'subs', 'team'].forEach(sheet_);
+  audioFolder_();
+  ui.alert('Дайын ✓\n\nЕнді: Deploy → New deployment → Web app\n(Execute as: Me, Who has access: Anyone)\nШыққан /exec сілтемесін Jarvis-ке жіберіңіз.');
+}
+
+function status() {
+  const props = P();
+  SpreadsheetApp.getUi().alert('PIN: ' + (props.getProperty('TEACHER_PIN') ? 'қойылған ✓' : 'ЖОҚ ✗') +
+    '\nБасталу күні: ' + (props.getProperty('START_DATE') || 'жоқ (35 күн ашық)') +
+    '\nАшық күн: ' + openDays_() + '/35' +
+    '\nОқушы: ' + rows_('students').length + ', жауап: ' + rows_('subs').length);
 }
 
 function doGet() { return out({ ok: true, service: 'til35', open: openDays_() }); }

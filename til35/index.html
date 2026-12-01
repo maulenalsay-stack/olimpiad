@@ -223,6 +223,30 @@ th{font-family:var(--head);font-size:12.5px;font-weight:600;color:var(--muted)}
 .cal a.lock{opacity:.35;pointer-events:none}
 .cal a.sp::after{content:"🎤";position:absolute;top:3px;right:4px;font-size:10px}
 .cal-week{grid-column:1/-1;font-size:13px;font-weight:800;margin-top:8px}
+
+/* ---------- Барлық тапсырмалар ---------- */
+.wk-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px;position:sticky;top:70px;z-index:5;padding:8px 0;background:linear-gradient(var(--snow) 75%,transparent)}
+.wk-nav a{text-decoration:none;font-weight:800;font-size:14px;padding:8px 14px;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line);border-left:5px solid var(--c)}
+.wk{margin-top:34px;scroll-margin-top:130px}
+.wk-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.wk-head h2{font-size:clamp(22px,3.4vw,30px)}
+.wk-head small{font-weight:800;color:var(--c)}
+.wk-team{background:#fff;border-radius:16px;padding:12px 16px;margin-bottom:12px;border:2px dashed var(--c);font-weight:700}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;align-items:start}
+@media(max-width:700px){.wk-nav{flex-wrap:nowrap;overflow-x:auto;top:62px;scrollbar-width:none}.wk-nav::-webkit-scrollbar{display:none}.wk-nav a{flex:0 0 auto}.wk{scroll-margin-top:120px}.days{grid-template-columns:1fr}}
+.dcard{background:#fff;border-radius:18px;box-shadow:var(--lift);border-top:5px solid var(--c);overflow:hidden}
+.dcard.indep{border-top-color:var(--sun);box-shadow:0 0 0 3px var(--sun),var(--lift)}
+.dcard summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+.dcard summary::-webkit-details-marker{display:none}
+.dnum{width:52px;height:52px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:900;font-size:20px;line-height:1}
+.dnum small{display:block;font-size:9px;font-weight:700;opacity:.9}
+.dcard h3{font-size:16px;line-height:1.25}
+.dmeta{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:3px}
+.dbody{padding:0 16px 16px}
+.dbody ol{margin:8px 0 0 18px;font-size:14.5px}
+.dbody ol li{margin:6px 0}
+.dbody ol li span{display:block;color:var(--muted);font-size:13px}
+.dcard[open] summary{background:#f7faff}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
 .badge{display:flex;align-items:center;gap:6px;background:var(--snow);border-radius:12px;padding:7px 11px;font-size:13.5px;font-weight:700}
 .badge.off{opacity:.35;filter:grayscale(1)}
@@ -303,6 +327,7 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
     <nav class="nav" id="nav">
       <a href="#/" data-r=""><i>🏠</i>Басты</a>
       <a href="#/kabinet" data-r="kabinet"><i>☀️</i>Кабинет</a>
+      <a href="#/tapsyrmalar" data-r="tapsyrmalar"><i>📋</i>Тапсырмалар</a>
       <a href="#/rating" data-r="rating"><i>🏆</i>Рейтинг</a>
       <a href="#/sozdik" data-r="sozdik"><i>📖</i>Сөздік</a>
       <a href="#/mugalim" data-r="mugalim"><i>🧑‍🏫</i>Мұғалім</a>
@@ -580,7 +605,7 @@ async function api(action, d = {}){
 }
 
 /* ========== Маршрутизатор ========== */
-const routes = { "": pHome, kabinet: pCabinet, day: pDay, rating: pRating, sozdik: pDict, mugalim: pTeacher, kiru: pLogin };
+const routes = { "": pHome, kabinet: pCabinet, day: pDay, rating: pRating, tapsyrmalar: pTasks, sozdik: pDict, mugalim: pTeacher, kiru: pLogin };
 let cleanup = null;
 function router(){
   if (cleanup){ cleanup(); cleanup = null; }
@@ -728,6 +753,7 @@ function pHome(){
     <div class="road">${WEEKS.map((w, k) => `<div class="leg" style="--c:${w.color}" data-reveal="${k * 80}">
       <div class="dots">${Array.from({ length: 7 }, (_, j) => `<i class="${DAY(k * 7 + j + 1).t === "speak" ? "sp" : ""}"></i>`).join("")}</div>
       <small>${w.n}-апта, ${(w.n - 1) * 7 + 1}–${w.n * 7}-күндер</small><h3>${esc(w.title)}</h3></div>`).join("")}</div>
+    <a class="btn navy" style="margin-top:22px" href="#/tapsyrmalar">35 тапсырманың бәрін көру</a>
   </div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap">
@@ -1049,6 +1075,37 @@ async function pRating(){
     $$(".tabs button").forEach(b => b.onclick = () => { lg = b.dataset.l; LS.set(K+"lg", lg); draw(); });
   };
   draw();
+}
+
+const MONTHS = ["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+function dayDate(d){
+  const t = new Date(CONFIG.start + "T00:00:00"); t.setDate(t.getDate() + d - 1);
+  return `${t.getDate()} ${MONTHS[t.getMonth()]}`;
+}
+
+function pTasks(){
+  app.innerHTML = `<div class="page"><div class="wrap">
+    <h1>35 күннің тапсырмалары</h1>
+    <p class="muted" style="max-width:44em">Әр күні бір тапсырма ашылады. Күнделікті тапсырма — 20 ұпай (тест 10, мұғалім 10), сөйлеу тапсырмасы 🎤 — 25 ұпай. Әр аптада бір командалық тапсырма — 50 ұпай. Тапсырманы ашу үшін басыңыз.</p>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm navy" id="openAll">Бәрін ашу</button><button class="btn sm ghost" style="color:var(--night)" id="closeAll">Бәрін жабу</button></div>
+    <nav class="wk-nav" aria-label="Апталар">${WEEKS.map(w => `<a href="#/tapsyrmalar" data-w="${w.n}" style="--c:${w.color}">${w.n}-апта</a>`).join("")}</nav>
+    ${WEEKS.map(w => `<section class="wk" id="wk${w.n}" style="--c:${w.color}">
+      <div class="wk-head"><h2>${w.n}-апта. ${esc(w.title)}</h2><small>${dayDate((w.n-1)*7+1)} — ${dayDate(w.n*7)}</small></div>
+      <div class="wk-team">🤝 Командалық тапсырма (50 ұпай): ${esc(w.team)}</div>
+      <div class="days">${DAYS.slice((w.n-1)*7, w.n*7).map(T => {
+        const sp = T.t === "speak", indep = T.d === 12;
+        return `<details class="dcard${indep ? " indep" : ""}">
+          <summary><div class="dnum">${T.d}<small>күн</small></div>
+            <div><h3>${esc(T.title)}</h3><div class="dmeta">${dayDate(T.d)} · ${sp ? `🎤 Сөйлеу · ${T.sec} сек · 25 ұпай` : `📝 Күнделікті · 20 ұпай${T.mode === "audio" ? " · аудио" : ""}`}${T.baseline ? " · бастапқы өлшем" : ""}${T.final ? " · финал" : ""}</div></div></summary>
+          <div class="dbody">
+            ${T.quiz ? `<b>1-бөлім · тест (сайт тексереді, 10 ұпай)</b><ol>${T.quiz.map((qq, i) => `<li>${esc(qq.q)}<span>${shuffled(T.d*10+i, qq.o).map(oi => esc(qq.o[oi])).join(" · ")}</span></li>`).join("")}</ol>` : ""}
+            <div class="taskbox" style="font-size:15px">${T.quiz ? "<b>2-бөлім (мұғалім бағалайды, 10 ұпай):</b>\n" : ""}${esc(T.task)}</div>
+          </div></details>`; }).join("")}</div>
+    </section>`).join("")}
+  </div></div>`;
+  $("#openAll").onclick = () => $$("details.dcard").forEach(x => x.open = true);
+  $("#closeAll").onclick = () => $$("details.dcard").forEach(x => x.open = false);
+  $$(".wk-nav a").forEach(a => a.onclick = e => { e.preventDefault(); $("#wk" + a.dataset.w).scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });
 }
 
 function pDict(){

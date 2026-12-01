@@ -186,6 +186,16 @@ th{font-family:var(--head);font-size:12.5px;font-weight:600;color:var(--muted)}
 .medal{display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:8px 16px 8px 8px;font-weight:800;box-shadow:var(--lift)}
 .medal i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--snow);font-size:18px}
 
+/* Жоба өтетін мектеп */
+.school{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;perspective:1200px}
+@media(max-width:860px){.school{grid-template-columns:1fr;gap:20px}}
+.school .photo{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(14,42,107,.7);transform-style:preserve-3d;transition:transform .2s ease-out}
+.school .photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.school .photo::after{content:"";position:absolute;inset:0;border-radius:28px;box-shadow:inset 0 0 0 6px rgba(255,199,44,.85);pointer-events:none}
+.school h2{font-size:clamp(24px,3.4vw,34px);margin:12px 0 10px}
+.school blockquote{margin-top:20px;padding:18px 20px;border-radius:18px;background:var(--night);color:#fff;font-family:var(--head);font-weight:700;font-size:clamp(18px,2.2vw,22px);line-height:1.35}
+.school cite{display:block;margin-top:8px;font-family:var(--body);font-style:normal;font-weight:700;font-size:14px;color:var(--sun)}
+
 /* Ұран + ою */
 .slogan{background:var(--night);color:#fff;text-align:center;position:relative;overflow:hidden}
 .slogan blockquote{font-family:var(--head);font-weight:700;font-size:clamp(22px,3.6vw,36px);max-width:22em;margin:0 auto;line-height:1.3;position:relative}
@@ -317,7 +327,7 @@ const CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbzmuwxOgZRCc4SRCK66a-qI2A8kTjPUbfF6hmVdH-b65xyg0wunZ0gk6N7YZyrEEN-uDA/exec", // Apps Script сілтемесі (api.gs). Бос болса — демо режим.
   start: "2026-12-05",       // Жарыстың басталу күні (экранда көрсету үшін; ашық күндерді сервер айтады)
   end: "2027-01-08",         // аяқталу күні
-  school: "Мектеп атауы",
+  school: "А.Байтұрсынұлы атындағы №139 мектеп-гимназия",
   activeShare: 0.5,          // «белсенді» оқушы: ашылған күндердің кемінде 50%-ын орындаған
   winShare: 0.8,             // жеңу шарты: сыныптың 80%-ы белсенді
 };
@@ -676,7 +686,7 @@ function pHome(){
           ${token ? `<a class="btn sun" href="#/kabinet">Кабинетке өту</a>` : `<a class="btn sun" href="#/kiru">Жарысқа тіркелу</a>`}
           <a class="btn ghost" style="color:#fff" href="#trainer">Сөзіңді тексеріп көр</a>
         </div>
-        <div class="dates">Тәуелсіздіктің 35 жылдығына · <b>5 желтоқсан 2026 — 8 қаңтар 2027</b> · <b id="hsStud">—</b> қатысушы</div>
+        <div class="dates">${esc(CONFIG.school)}<br><b>5 желтоқсан 2026 — 8 қаңтар 2027</b> · <b id="hsStud">—</b> қатысушы</div>
       </div>
       <div class="scene"><div class="rig" id="rig">
         <div class="glow"></div>
@@ -739,6 +749,18 @@ function pHome(){
     <div class="medals" data-reveal>${[["🏆","Тіл чемпионы"],["🥈","Тіл білгірі"],["🥉","Тіл көшбасшысы"],["💎","Ең таза сөйлеуші"],["📚","Тұрақты тіркес шебері"],["⚡","Ең белсенді оқушы"],["📈","Сөйлеу мәдениетін ең көп жақсартқан оқушы"]].map(([i, t]) => `<span class="medal"><i>${i}</i>${t}</span>`).join("")}</div>
   </div></section>
 
+  <section class="sec school-sec"><div class="wrap">
+    <div class="school" data-reveal>
+      <div class="photo"><img src="school.webp" alt="${esc(CONFIG.school)} ғимараты" loading="lazy" width="1400" height="788"><div class="shine"></div></div>
+      <div class="about">
+        <span class="pill sun">Жоба өтетін мектеп</span>
+        <h2>${esc(CONFIG.school)}</h2>
+        <p class="muted">«Тіл Challenge — 35» осы мектептің 5–9-сынып оқушылары арасында өтеді. Мектеп қазақ тіл білімінің негізін салған ұлы ағартушының есімімен аталады.</p>
+        <blockquote>«Сөзі жоғалған жұрттың өзі де жоғалады».<cite>Ахмет Байтұрсынұлы</cite></blockquote>
+      </div>
+    </div>
+  </div></section>
+
   <section class="slogan"><div class="ornament"></div><div class="sec"><div class="wrap">
     <blockquote data-reveal>«Тәуелсіздік — мемлекеттік тілдің мәртебесі. Ал тілдің болашағы — оны сауатты әрі күнделікті қолданатын ұрпақ».</blockquote>
   </div></div></section>`;
@@ -750,6 +772,7 @@ function pHome(){
   const stopLetters = lettersCanvas($("#letters"));
   tilt($(".scene"), 9, $("#rig"));
   $$(".league").forEach(el => tilt(el, 6));
+  tilt($(".school .photo"), 5);
   reveal(app);
   lightRays($("#heroSun"), 35);
   cleanup = () => { stopMic && stopMic(); stopLetters(); };

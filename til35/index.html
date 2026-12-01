@@ -228,7 +228,7 @@ footer{background:var(--navy);color:#9fb2cf;font-size:13px;padding:28px 0;text-a
 /* ================= БАПТАУ ================= */
 const CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbzmuwxOgZRCc4SRCK66a-qI2A8kTjPUbfF6hmVdH-b65xyg0wunZ0gk6N7YZyrEEN-uDA/exec", // Apps Script сілтемесі (api.gs). Бос болса — демо режим.
-  start: "2026-12-02",       // 1-күннің күні (ЖЖЖЖ-АА-КК)
+  start: "",                 // Қосалқы ғана: ашық күндерді сервер (кестедегі «Басталу күні») айтады
   school: "Мектеп атауы",
   activeShare: 0.5,          // «белсенді» оқушы: ашылған күндердің кемінде 50%-ын орындаған
   winShare: 0.8,             // жеңу шарты: сыныптың 80%-ы белсенді
@@ -252,8 +252,11 @@ const DAY = d => DAYS[d-1];
 const weekOf = d => Math.ceil(d/7);
 const maxFor = d => DAY(d).t === "speak" ? 25 : 20;
 
+let SERVER_OPEN = null; // кестедегі «Басталу күні» бойынша сервер айтқан ашық күндер саны
 function openDays(){
   if (DEMO) return 35;
+  if (SERVER_OPEN != null) return SERVER_OPEN;
+  if (!CONFIG.start) return 35;
   const s = new Date(CONFIG.start + "T00:00:00");
   const n = Math.floor((Date.now() - s.getTime()) / 864e5) + 1;
   return Math.max(0, Math.min(35, n));
@@ -920,7 +923,8 @@ async function pTeacher(){
 /* ========== Іске қосу ========== */
 $("#fSchool").textContent = CONFIG.school;
 if (DEMO) $("#demoBar").classList.remove("hidden");
-router();
+if (DEMO) router();
+else api("rating").then(r => { if (r.ok && r.stats) SERVER_OPEN = r.stats.open; router(); });
 </script>
 </body>
 </html>
